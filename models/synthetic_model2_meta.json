@@ -1,0 +1,26 @@
+{
+  "disclaimer": "SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.",
+  "source": "SYNTHETIC",
+  "no_real_field_data_available": true,
+  "scale": [
+    0.051433730870485306,
+    0.033851828426122665,
+    0.020431840792298317
+  ],
+  "threshold": 0.94921875,
+  "selected_version": "scratch",
+  "int8_validation": {
+    "threshold": 0.94921875,
+    "recall": 0.9,
+    "true_positive_windows": 54,
+    "positive_windows": 60,
+    "positive_window_runs": 12,
+    "positive_window_runs_caught": 12,
+    "false_alarms": 0,
+    "noise_hours": 0.004166666666666667,
+    "false_alarms_per_noise_hour": 0.0
+  },
+  "lab_datasets_used": [],
+  "input_type": "int8",
+  "output_type": "int8"
+}

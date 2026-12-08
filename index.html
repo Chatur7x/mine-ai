@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mine_ai - README</title>
+</head>
+<body>
+  <h1>mine_ai</h1>
+  <p>Rock activity detection from accelerometer and optional piezo sensor readings.</p>
+
+  <h2>Readings</h2>
+  <p>Select a local CSV file, or open an included example reading.</p>
+  <p><label for="csv">Upload CSV readings:</label> <input id="csv" type="file" accept=".csv,text/csv"></p>
+  <p><a href="data/synthetic/raw/s09.csv">Read sample accelerometer CSV</a></p>
+  <p>This page uses pure HTML. It can select a file or open a CSV, but it cannot read, upload, or analyze a selected file in the browser. Run the local Python pipeline below to analyze readings.</p>
+
+  <h2>Run the full pipeline</h2>
+  <ol>
+    <li>Open PowerShell in the project folder.</li>
+    <li>Activate the Python 3.12 environment:</li>
+  </ol>
+  <pre><code>\.venv312\Scripts\Activate.ps1</code></pre>
+  <ol start="3">
+    <li>Run checks, model training, and held-out evaluation:</li>
+  </ol>
+  <pre><code>python run_all.py --clean-outputs --synthetic-piezo-demo
+python demo\run_demo.py</code></pre>
+  <p>To create the Python environment on another computer, install Python 3.12, then run <code>py -3.12 -m venv .venv312</code>, activate it, and install packages with <code>pip install -r requirements.txt</code>.</p>
+
+  <h2>Current synthetic run</h2>
+  <p>The included demo has 10 generated sensor profiles, 60 labeled BREAK, CRACK, and MOVEMENT events, paired accelerometer and piezo readings, and session-level train, validation, and test splits (6 / 2 / 2 sessions).</p>
+  <p>On the two held-out synthetic sessions, the Random Forest, CNN float, and CNN int8 variants each detected 12 of 12 labeled event runs. Window recall was 0.900 for Random Forest and 0.867 for both CNN variants. The CNN float was selected using validation data.</p>
+  <p><strong>These are synthetic software checks, not real field recordings or accuracy claims.</strong></p>
+  <p><a href="outputs/SUMMARY.md">Read the current run summary</a> | <a href="outputs/synthetic_results.csv">Open model results CSV</a> | <a href="outputs/synthetic_windows.csv">Open window predictions CSV</a></p>
+
+  <h2>Use original sensor data</h2>
+  <ol>
+    <li>Place each accelerometer CSV at <code>data/real/raw/&lt;session&gt;.csv</code>.</li>
+    <li>Use columns <code>t,ax,ay,az</code>. Time <code>t</code> is in seconds and must increase.</li>
+    <li>Put labels in <code>data/real/labels.csv</code> with columns <code>session,start_s,end_s</code>.</li>
+    <li>In <code>config.py</code>, set <code>DATA_SOURCE = "real"</code> and choose distinct whole-session names for <code>TEST_SESSIONS</code> and <code>VAL_SESSIONS</code>.</li>
+    <li>Check the data, then run the full pipeline:</li>
+  </ol>
+  <pre><code>python check_data.py
+python run_all.py --clean-outputs</code></pre>
+  <p>The real-data check requires at least 6 sessions and 50 labeled events. Keep training, validation, and test sessions separate.</p>
+
+  <h2>Terminology</h2>
+  <dl>
+    <dt><strong>Accelerometer</strong></dt><dd>Measures acceleration along three axes (ax, ay, az). Distance is not measured directly.</dd>
+    <dt><strong>Piezo sensor</strong></dt><dd>Produces an electrical signal from vibration or impacts. Its real ADC sample rate and threshold need hardware measurement.</dd>
+    <dt><strong>CSV</strong></dt><dd>A text table where each row is a sample and columns hold time and sensor values.</dd>
+    <dt><strong>Label</strong></dt><dd>A time interval marked with an event type, used as an example during model training.</dd>
+    <dt><strong>Training split</strong></dt><dd>Sessions used to fit model parameters.</dd>
+    <dt><strong>Validation split</strong></dt><dd>Separate sessions used to choose thresholds and select a model.</dd>
+    <dt><strong>Test split</strong></dt><dd>Held-out sessions used once to report final evaluation results.</dd>
+    <dt><strong>Random Forest (RF)</strong></dt><dd>An ensemble of decision trees using features computed from sensor windows.</dd>
+    <dt><strong>CNN</strong></dt><dd>A convolutional neural network that learns patterns from short sensor windows.</dd>
+    <dt><strong>Float and int8</strong></dt><dd>Float is the standard neural model; int8 is a smaller quantized version for efficient inference.</dd>
+    <dt><strong>Recall</strong></dt><dd>The fraction of labeled positive windows detected by the model.</dd>
+    <dt><strong>False alarm</strong></dt><dd>A predicted event during a window that has no matching event label.</dd>
+    <dt><strong>SENSOR_FAULT</strong></dt><dd>A missing, flat, or unhealthy sensor stream; the system should not report it as normal.</dd>
+    <dt><strong>Synthetic data</strong></dt><dd>Computer-generated example readings. It checks software behavior but cannot establish field performance.</dd>
+  </dl>
+
+  <h2>Project files</h2>
+  <ul>
+    <li><code>config.py</code> - sample rate, data source, and session splits.</li>
+    <li><code>dataset.py</code>, <code>features.py</code> - CSV loading, windowing, and signal features.</li>
+    <li><code>train_rf.py</code>, <code>train_cnn.py</code> - model training.</li>
+    <li><code>run_offline.py</code> - held-out evaluation and reports.</li>
+    <li><code>tests/</code> - automated checks.</li>
+    <li><code>data/synthetic/</code> - generated demo CSVs and labels.</li>
+    <li><code>outputs/</code> - current results and predictions.</li>
+    <li><code>models/</code> - trained model files.</li>
+  </ul>
+</body>
+</html>

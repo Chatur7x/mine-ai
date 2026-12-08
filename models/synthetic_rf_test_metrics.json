@@ -1,0 +1,21 @@
+{
+  "source": "SYNTHETIC",
+  "threshold": 0.98,
+  "metrics": {
+    "threshold": 0.98,
+    "recall": 1.0,
+    "true_positive_windows": 16,
+    "positive_windows": 16,
+    "positive_window_runs": 2,
+    "positive_window_runs_caught": 2,
+    "false_alarms": 0,
+    "noise_hours": 0.0008333333333333334,
+    "false_alarms_per_noise_hour": 0.0
+  },
+  "breaks_caught": 4,
+  "break_count": 4,
+  "test_sessions": [
+    "s05",
+    "s06"
+  ]
+}

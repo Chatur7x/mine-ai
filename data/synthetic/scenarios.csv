@@ -1,0 +1,12 @@
+SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.
+session,profile,sample_rate_hz,duration_s,event_types,demo_piezo_threshold_only
+s01,quiet_baseline,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s02,low_rumble,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s03,mechanical_hum,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s04,wind_shake,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s05,loose_mount,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s06,high_noise,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s07,intermittent_bumps,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s08,layered_vibration,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s09,drifting_baseline,1000,40,BREAK;CRACK;MOVEMENT,0.25
+s10,piezo_only_disturbance,1000,40,BREAK;CRACK;MOVEMENT,0.25
