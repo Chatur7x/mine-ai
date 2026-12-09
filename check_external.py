@@ -120,7 +120,9 @@ def main():
     for folder in extras:
         status, detail = inspect_dataset(folder.name, folder)
         if folder.name not in LAB_EXCLUDED:
-            status, detail = "UNREADABLE", "folder is not listed in LAB_DATASETS; no pretraining loader is selected"
+            # Inventory-only folders are not automatically made training sources.
+            # Preserve an accurate missing/inspection result without implying corruption.
+            status, detail = "INSPECTION ONLY", "not configured for training; no loader is selected"
         rows.append((folder.name, status, detail))
     print("\nDATASET STATUS")
     for name, status, detail in rows:
