@@ -6,11 +6,12 @@
   <title>mine_ai</title>
 </head>
 <body>
+  <p><strong>SYNTHETIC DEMO. No real field data. No accuracy claim.</strong></p>
   <h1>mine_ai</h1>
   <p>Rock activity analysis from accelerometer readings.</p>
 
   <h2>Readings</h2>
-  <p><label for="csv">Choose an accelerometer CSV:</label> <input id="csv" type="file" accept=".csv,text/csv"></p>
+  <p><label for="csv">Choose an accelerometer CSV (reference only):</label> <input id="csv" type="file" accept=".csv,text/csv"></p>
   <p><a href="data/synthetic/raw/s09.csv">Open sample readings</a></p>
   <p>CSV format: <code>t,ax,ay,az</code>. Time is in seconds.</p>
   <p>This HTML-only page can select a file and open the sample. It cannot read an uploaded file or run the AI model. Use the local pipeline below to analyze readings.</p>

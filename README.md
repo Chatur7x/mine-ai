@@ -1,4 +1,4 @@
-SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.
+SYNTHETIC DEMO. No real field data. No accuracy claim.
 
 # mine_ai
 
