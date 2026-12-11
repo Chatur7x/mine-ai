@@ -1,0 +1,27 @@
+MODEL-ONLY API DEPLOYMENT (NO HTML)
+
+This API serves the large synthetic int8 CNN as a demo only. It accepts exactly one 1-second window with 1000 rows and three columns [ax, ay, az], at 1000 Hz. Input values are generated arbitrary units. It must not be used as a real mine alarm.
+
+LOCAL RUN
+1. Install Docker Desktop.
+2. In PowerShell at the project root:
+   docker build -t mine-ai-demo .
+   docker run --rm -p 8080:8080 mine-ai-demo
+3. Health check: GET http://localhost:8080/health
+4. Call the API using a generated CSV window:
+   .venv312\Scripts\python.exe tools\call_model_api.py --url http://localhost:8080 --csv data\synthetic\raw\s09.csv --start-s 3
+
+GOOGLE CLOUD RUN
+1. Install Google Cloud CLI, select a project, and authenticate with gcloud.
+2. From the project root, deploy privately:
+   gcloud run deploy mine-ai-demo --source . --region REGION --no-allow-unauthenticated
+3. Use the returned HTTPS service URL. Private Cloud Run services require an authenticated caller identity. Do not make it public for real mine data.
+4. Get an identity token and call the same client:
+   $token = gcloud auth print-identity-token
+   .venv312\Scripts\python.exe tools\call_model_api.py --url SERVICE_URL --token $token --csv data\synthetic\raw\s09.csv --start-s 3
+
+API ROUTES
+GET /health returns readiness, model name, synthetic source, and disclaimer.
+POST /v1/demo/predict returns score, threshold, event_like, and NORMAL/WATCH status. It rejects non-1000-Hz input, wrong shapes, and non-finite values.
+
+The service loads the model once at startup. The endpoint includes no training route and no HTML frontend. The benchmark model was trained only on generated data; field inference requires real sensor sample-rate, units, mounting, and labeled field sessions to be verified first.
