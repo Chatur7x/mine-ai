@@ -10,3 +10,6 @@ outputs_before_*/
 
 # User requested Markdown documentation stay out of GitHub
 *.md
+data/benchmarks/
+models/benchmarks/
+outputs/benchmarks/

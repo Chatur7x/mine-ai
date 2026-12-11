@@ -16,7 +16,7 @@ def _read_input_csv(path):
     path = Path(path)
     with path.open("r", encoding="utf-8-sig") as stream:
         first_line = stream.readline().strip()
-    skip = 1 if first_line.startswith(CSV_ERROR) else 0
+    skip = 1 if first_line.startswith("SYNTHETIC DEMO") else 0
     try:
         return pd.read_csv(path, comment="#", skiprows=skip)
     except pd.errors.EmptyDataError as exc:
@@ -24,6 +24,13 @@ def _read_input_csv(path):
 
 
 def load_labels():
+    """Return event intervals only; NOISE intervals are never counted as events."""
+    events, _noise = load_annotations()
+    return events
+
+
+def load_annotations():
+    """Load explicit EVENT and NOISE intervals, keeping unknown time unlabeled."""
     path = Path(SYNTHETIC_LABELS if DATA_SOURCE == "synthetic" else LABELS)
     if not path.is_file():
         raise FileNotFoundError(f"Labels file not found: {path}. Create it with columns session,start_s,end_s.")
@@ -38,8 +45,27 @@ def load_labels():
             raise ValueError(f"{path}: column {col} contains non-numeric or missing values")
     if (df["end_s"] <= df["start_s"]).any():
         raise ValueError(f"{path}: column end_s must be greater than start_s")
-    return {str(s): list(zip(g.start_s.astype(float), g.end_s.astype(float)))
-            for s, g in df.groupby("session")}
+    if "event_type" not in df.columns:
+        df["event_type"] = "EVENT"
+    df["event_type"] = df["event_type"].fillna("").astype(str).str.strip().str.upper()
+    invalid = ~df["event_type"].isin({"EVENT", "NOISE", "BREAK", "CRACK", "MOVEMENT"})
+    if invalid.any():
+        values = sorted(set(df.loc[invalid, "event_type"]))
+        raise ValueError(f"{path}: unsupported event_type value(s) {values}; use EVENT, documented event names, or NOISE")
+    df["interval_type"] = np.where(df["event_type"].eq("NOISE"), "noise", "event")
+    events, noise = {}, {}
+    for session, group in df.groupby("session"):
+        event_rows = group[group["interval_type"] == "event"]
+        noise_rows = group[group["interval_type"] == "noise"]
+        event_intervals = list(zip(event_rows.start_s.astype(float), event_rows.end_s.astype(float)))
+        noise_intervals = list(zip(noise_rows.start_s.astype(float), noise_rows.end_s.astype(float)))
+        for event_start, event_end in event_intervals:
+            if any(noise_start < event_end and noise_end > event_start
+                   for noise_start, noise_end in noise_intervals):
+                raise ValueError(f"{path}: EVENT and NOISE intervals overlap for session {session!r}")
+        events[str(session)] = event_intervals
+        noise[str(session)] = noise_intervals
+    return events, noise
 
 
 def load_sessions():
@@ -48,7 +74,7 @@ def load_sessions():
     raw_dir = Path(SYNTHETIC_RAW_DIR if DATA_SOURCE == "synthetic" else RAW_DIR)
     if not raw_dir.is_dir():
         raise FileNotFoundError(f"Raw data folder not found: {raw_dir}. Add <session>.csv recordings.")
-    events = load_labels()
+    events, noise = load_annotations()
     paths = sorted(path for path in raw_dir.glob("*.csv") if not path.stem.endswith("_piezo"))
     if not paths:
         raise FileNotFoundError(f"No session CSV files found in {raw_dir}.")
@@ -56,8 +82,8 @@ def load_sessions():
     for path in paths:
         try:
             # Validate each session independently so one malformed file does not hide usable files.
-            windows(path, events.get(path.stem, []))
-            valid[path.stem] = (path, events.get(path.stem, []))
+            windows(path, events.get(path.stem, []), noise.get(path.stem, []))
+            valid[path.stem] = (path, events.get(path.stem, []), noise.get(path.stem, []))
         except (ValueError, TypeError, KeyError) as exc:
             message = f"{path}: {exc}"
             failures.append(message)
@@ -91,7 +117,7 @@ def _parse_accelerometer(path):
     return t, df[["ax", "ay", "az"]].to_numpy(dtype=float)
 
 
-def windows(path, events, return_times=False, return_faults=False):
+def windows(path, events, noise_intervals=None, return_times=False, return_faults=False):
     t, values = _parse_accelerometer(path)
     source_dt = float(np.median(np.diff(t)))
     if source_dt <= 0:
@@ -149,8 +175,10 @@ def windows(path, events, return_times=False, return_faults=False):
     for start in range(0, len(data) - WIN + 1, hop):
         start_s, end_s = start / FS, (start + WIN) / FS
         positive = any(es < end_s and ee > start_s for es, ee in events)
-        near = any(es - 2.0 < end_s and ee + 2.0 > start_s for es, ee in events)
-        if not positive and near:
+        covered_by_noise = (noise_intervals is None or any(
+            ns <= start_s and ne >= end_s for ns, ne in noise_intervals
+        ))
+        if not positive and not covered_by_noise:
             continue
         end = start + WIN
         x_window = data[start:end].copy()
@@ -172,8 +200,9 @@ def windows(path, events, return_times=False, return_faults=False):
 
 def build_all(return_times=False, return_faults=False):
     xs, ys, groups, all_starts, all_faults = [], [], [], [], []
-    for session, (path, events) in load_sessions().items():
-        window_result = windows(path, events, return_times=return_times, return_faults=return_faults)
+    for session, (path, events, noise) in load_sessions().items():
+        window_result = windows(path, events, noise,
+                                return_times=return_times, return_faults=return_faults)
         X, y = window_result[:2]
         if len(y) == 0:
             raise ValueError(f"Session {session} in {path} is too short to make a full window.")

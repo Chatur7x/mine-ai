@@ -24,22 +24,26 @@
   </ol>
   <pre><code>python run_all.py --clean-outputs --synthetic-piezo-demo
 python demo\run_demo.py</code></pre>
+  <p>For small, medium, and large generated-data AI/ML training and held-out checks (10, 50, and 100 sessions):</p>
+  <pre><code>python tools\run_synthetic_benchmarks.py</code></pre>
+  <p>Benchmark outputs are synthetic software checks only. They are not field accuracy or mine-safety validation.</p>
 
   <h2>Current demo</h2>
   <p>10 generated sensor profiles; 60 labeled BREAK, CRACK, and MOVEMENT events; 6 training, 2 validation, and 2 test sessions.</p>
   <p>On the two synthetic test sessions, RF, CNN float, and CNN int8 each detected 12 of 12 labeled event runs. This is a software check, not real-world accuracy.</p>
-  <p><a href="outputs/SUMMARY.md">Run summary</a> · <a href="outputs/synthetic_results.csv">Model results</a> · <a href="outputs/synthetic_windows.csv">Window predictions</a></p>
+  <p><a href="outputs/synthetic_results.csv">Model results</a> · <a href="outputs/synthetic_windows.csv">Window predictions</a></p>
 
   <h2>Use field recordings</h2>
   <ol>
     <li>Save each accelerometer session as <code>data/real/raw/&lt;session&gt;.csv</code>.</li>
-    <li>Save event labels in <code>data/real/labels.csv</code> with columns <code>session,start_s,end_s</code>.</li>
+    <li>Save verified event and quiet-noise intervals in <code>data/real/labels.csv</code> with columns <code>session,start_s,end_s,event_type</code>. Use <code>BREAK</code>, <code>CRACK</code>, <code>MOVEMENT</code>, or <code>EVENT</code> for events and <code>NOISE</code> only for documented quiet/no-event intervals.</li>
     <li>Set <code>DATA_SOURCE = "real"</code> and separate validation and test session names in <code>config.py</code>.</li>
     <li>Check and run:</li>
   </ol>
   <pre><code>python check_data.py
 python run_all.py --clean-outputs</code></pre>
   <p>Use at least 6 sessions and 50 labeled events. Keep test sessions separate from training and validation.</p>
+  <p>Unlabeled time is excluded from training. Negative examples are created only inside explicit <code>NOISE</code> intervals; do not label time as noise unless the recording notes or source documentation confirm it.</p>
 
   <h2>Quick terms</h2>
   <ul>

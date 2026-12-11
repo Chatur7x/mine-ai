@@ -93,6 +93,19 @@ def main():
             labels.append({"session": session, "start_s": start_s,
                            "end_s": start_s + duration, "event_type": event_type})
 
+        # The synthetic fixture knows exactly which spans received inserted events.
+        # Mark only the complementary generated spans as synthetic NOISE examples.
+        cursor = 0.0
+        for start_s, event_type in zip(EVENT_TIMES, EVENT_TYPES):
+            end_s = start_s + {"BREAK": 0.30, "CRACK": 0.10, "MOVEMENT": 0.55}[event_type]
+            if start_s > cursor:
+                labels.append({"session": session, "start_s": cursor,
+                               "end_s": start_s, "event_type": "NOISE"})
+            cursor = end_s
+        if cursor < DURATION_S:
+            labels.append({"session": session, "start_s": cursor,
+                           "end_s": DURATION_S, "event_type": "NOISE"})
+
         if profile == "piezo_only_disturbance":
             spike_at = 37.0
             mask = (t >= spike_at) & (t < spike_at + 0.12)

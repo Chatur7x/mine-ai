@@ -15,15 +15,21 @@ RAW_DIR = "data/real/raw"
 LABELS = "data/real/labels.csv"
 MODEL_DIR = "models"
 
-TEST_SESSIONS = ["s09", "s10"]
-VAL_SESSIONS = ["s07", "s08"]
+def _session_override(name, default):
+    value = os.environ.get(name)
+    return [item.strip() for item in value.split(",") if item.strip()] if value else default
+
+
+TEST_SESSIONS = _session_override("MINE_AI_TEST_SESSIONS", ["s09", "s10"])
+VAL_SESSIONS = _session_override("MINE_AI_VAL_SESSIONS", ["s07", "s08"])
 TARGET_RECALL = 0.90
 MODEL_RECALL_TIE_TOLERANCE = 0.02
 
 # Use "real" only when data/raw and labels.csv contain your field recordings.
-DATA_SOURCE = "synthetic"
-SYNTHETIC_RAW_DIR = "data/synthetic/raw"
-SYNTHETIC_LABELS = "data/synthetic/labels.csv"
+DATA_SOURCE = os.environ.get("MINE_AI_DATA_SOURCE", "synthetic").strip().lower()
+SYNTHETIC_RAW_DIR = os.environ.get("MINE_AI_SYNTHETIC_RAW_DIR", "data/synthetic/raw")
+SYNTHETIC_LABELS = os.environ.get("MINE_AI_SYNTHETIC_LABELS", "data/synthetic/labels.csv")
+MODEL_DIR = os.environ.get("MINE_AI_MODEL_DIR", MODEL_DIR)
 
 # Optional laboratory acoustic-emission pretraining. Public data is never downloaded by code.
 LAB_PRETRAIN = True
