@@ -14,8 +14,8 @@ import time
 import numpy as np
 import serial
 
-from api.app import predict_samples
 from config import FS, HOP_S, WIN
+from train_multimodal import predict_multimodal
 
 FIELD_COUNT = 14
 RATE_CHECK_S = 2.0
@@ -43,13 +43,14 @@ def main():
     if args.baud <= 0:
         parser.error("--baud must be positive")
 
-    samples = deque(maxlen=WIN)
+    accel_samples = deque(maxlen=WIN)
+    piezo_samples = deque(maxlen=WIN)
     arrivals = deque()
     since_prediction = 0
     malformed = 0
     print(f"Connected at {args.port}, {args.baud} baud. Expected stream: {FS} rows/s.")
-    print("Uses linear acceleration columns 4–6. Piezo and peak frequency are telemetry only.")
-    print("SYNTHETIC MODEL: live scores are experimental and not validated for mine events or safety.")
+    print("Uses linear acceleration columns 4–6 and piezoVal column 13 as model inputs.")
+    print("latestPeakFreq is telemetry only. The fusion model is synthetic-trained and not for safety.")
     if args.serve:
         import uvicorn
         from api import app as api_module
@@ -67,11 +68,12 @@ def main():
                 if row is None:
                     malformed += 1
                     continue
-                samples.append(row[3:6])
+                accel_samples.append(row[3:6])
+                piezo_samples.append(row[12])
                 arrivals.append(now)
                 while arrivals and now - arrivals[0] > RATE_CHECK_S:
                     arrivals.popleft()
-                if len(samples) < WIN:
+                if len(accel_samples) < WIN:
                     continue
                 since_prediction += 1
                 hop = max(1, round(FS * HOP_S))
@@ -84,7 +86,8 @@ def main():
                     print(f"WAIT: serial delivery rate about {observed_rate:.1f} rows/s; need ~{FS}. Check ESP32 sampling/output rate.")
                     continue
 
-                result = predict_samples(np.asarray(samples, dtype=np.float32), FS)
+                result = predict_multimodal(np.asarray(accel_samples, dtype=np.float32),
+                                            np.asarray(piezo_samples, dtype=np.float32))
                 piezo_peak = float(row[12])
                 peak_freq = float(row[13])
                 result.update({"piezo_raw": piezo_peak,
@@ -92,8 +95,8 @@ def main():
                                "updated_at_unix_s": time.time()})
                 if args.serve:
                     api_module.LATEST_LIVE_RESULT = result
-                print(f"score={result['score']:.4f} threshold={result['threshold']:.4f} "
-                      f"status={result['status']} piezo_raw={piezo_peak:g} "
+                print(f"model=multimodal_synthetic_RF score={result['score']:.4f} threshold={result['threshold']:.4f} "
+                      f"status={result['status']} piezoVal={piezo_peak:g} "
                       f"piezo_reported_peak_frequency={peak_freq:g} malformed_lines={malformed}")
     except KeyboardInterrupt:
         print("\nStopped.")

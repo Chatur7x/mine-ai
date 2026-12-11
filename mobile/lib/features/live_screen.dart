@@ -140,7 +140,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
             ])),
             const SizedBox(height: 14),
             StrataCard(child: Text(
-              'Synthetic-trained model. Live scores are experimental and are not validated for real rock cracks, mine conditions, or safety decisions. The ESP32 connects to the laptop over USB; this Android screen receives the latest result over the same Wi-Fi/LAN. Piezo is shown as telemetry and is not an AI model input.',
+              'Synthetic-trained two-sensor model. It uses the three linear-acceleration axes and piezoVal; latestPeakFreq is telemetry only. Live scores are experimental and are not validated for real rock cracks, mine conditions, or safety decisions. The ESP32 connects to the laptop over USB; this Android screen receives the latest result over the same Wi-Fi/LAN.',
               style: TextStyle(color: p.muted, fontSize: 12, height: 1.5),
             )),
           ]),

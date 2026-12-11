@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 from api import app as api_module
 from live_esp32 import parse_line
+from train_multimodal import combined_features
 
 
 def test_parse_esp32_printf_fields_in_order():
@@ -18,6 +19,17 @@ def test_parse_esp32_rejects_debug_and_nonfinite_rows():
     assert parse_line(b"ESP32 boot complete\r\n") is None
     assert parse_line(b"1,2,nan,4,5,6,7,8,9,10,11,12,13,14") is None
     assert parse_line(b"1,2,3") is None
+
+
+def test_multimodal_feature_vector_contains_accel_and_piezo_features():
+    t = np.arange(1000) / 1000
+    acceleration = np.column_stack([np.sin(2 * np.pi * 30 * t),
+                                    np.sin(2 * np.pi * 40 * t),
+                                    np.sin(2 * np.pi * 50 * t)])
+    piezo = np.sin(2 * np.pi * 145 * t)
+    vector = combined_features(acceleration, piezo)
+    assert vector.shape == (25,)
+    assert np.isfinite(vector).all()
 
 
 def test_live_endpoint_reports_waiting_then_latest_result(monkeypatch):

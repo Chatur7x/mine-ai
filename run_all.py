@@ -95,6 +95,10 @@ def main():
     run("check_input_robustness.py")
     run("check_data.py")
     run("-m", "pytest", "-q", "tests", status_name="pytest")
+    if DATA_SOURCE == "synthetic":
+        run("train_multimodal.py", status_name="synthetic accelerometer+piezo training/validation/test")
+    else:
+        mark_status("multimodal training", "SKIPPED", "paired field piezo data and verified acquisition settings are unavailable")
     run("train_rf.py")
     try:
         import tensorflow as _tensorflow

@@ -17,10 +17,11 @@ def validate_piezo_config(enabled, sample_rate, spike_threshold):
         raise ValueError("PIEZO_ENABLED is true but PIEZO_SPIKE_THRESHOLD is unset; calibrate it from sensor recordings.")
 
 
-def load_piezo_csv(path):
-    """Read a verified `t,piezo` CSV and check it against configured PIEZO_FS."""
+def load_piezo_csv(path, sample_rate_hz=None):
+    """Read t,piezo CSV and verify against explicit rate or configured PIEZO_FS."""
     path = Path(path)
-    if PIEZO_FS is None:
+    expected_fs = PIEZO_FS if sample_rate_hz is None else float(sample_rate_hz)
+    if expected_fs is None:
         raise ValueError(f"{path}: PIEZO_FS is unset; confirm the ADC sample rate before loading piezo data.")
     try:
         with path.open("r", encoding="utf-8-sig") as stream:
@@ -43,6 +44,6 @@ def load_piezo_csv(path):
     if not np.isfinite(times).all() or not np.isfinite(values).all() or np.any(np.diff(times) <= 0):
         raise ValueError(f"{path}: t and piezo must be finite, and t must strictly increase.")
     measured_fs = 1.0 / np.median(np.diff(times))
-    if not np.isclose(measured_fs, float(PIEZO_FS), rtol=0.05):
-        raise ValueError(f"{path}: measured rate {measured_fs:.3f} Hz does not match configured PIEZO_FS={PIEZO_FS} Hz.")
-    return {"t": times, "piezo": values, "fs": float(PIEZO_FS), "source": str(path)}
+    if not np.isclose(measured_fs, expected_fs, rtol=0.05):
+        raise ValueError(f"{path}: measured rate {measured_fs:.3f} Hz does not match configured PIEZO_FS={expected_fs} Hz.")
+    return {"t": times, "piezo": values, "fs": expected_fs, "source": str(path)}

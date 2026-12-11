@@ -1,0 +1,4 @@
+SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.
+model,validation_threshold,validation_recall,test_recall,test_true_positive_windows,test_positive_windows,test_event_runs_caught,test_event_runs,test_false_alarms_per_noise_hour,selected_by_validation
+accelerometer_only,0.6797431794990788,0.9,0.9,54,60,12,12,0.0,False
+accelerometer_plus_piezo,0.9327903652968959,0.9,0.8333333333333334,50,60,12,12,0.0,True
