@@ -5,18 +5,11 @@ import '../features/probe_detail_screen.dart';
 import '../theme.dart';
 import 'strata_widgets.dart';
 
-/// Unique per source screen so tabs kept alive in an IndexedStack never
-/// register duplicate hero tags.
-String heroTagFor(Probe probe, String source) => 'probe-$source-${probe.id}';
-
-/// Push the full-page device detail (Hero flight from the tapped card).
-void openProbeDetail(BuildContext context, Probe probe, {String? heroTag}) {
+/// Push the full-page device detail.
+void openProbeDetail(BuildContext context, Probe probe) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => ProbeDetailScreen(
-        probeId: probe.id,
-        heroTag: heroTag ?? heroTagFor(probe, 'detail'),
-      ),
+      builder: (_) => ProbeDetailScreen(probeId: probe.id),
     ),
   );
 }
@@ -131,75 +124,67 @@ class ProbeListRow extends StatelessWidget {
 }
 
 /// Larger device box shown after tapping a row. Tapping it opens the
-/// full-page detail (Hero animation).
+/// full-page detail.
 class ProbeExpandedCard extends StatelessWidget {
-  const ProbeExpandedCard({
-    super.key,
-    required this.probe,
-    required this.heroTag,
-  });
+  const ProbeExpandedCard({super.key, required this.probe});
 
   final Probe probe;
-  final String heroTag;
 
   @override
   Widget build(BuildContext context) {
     final p = Theme.of(context).strata;
-    return Hero(
-      tag: heroTag,
-      child: Material(
-        color: Colors.transparent,
-        child: StrataCard(
-          onTap: () => openProbeDetail(context, probe, heroTag: heroTag),
-          child: Row(
-            children: [
-              DeviceDisc(probe: probe, size: 40),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      probe.displayName,
-                      style: TextStyle(
-                        color: p.ink,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
+    return Material(
+      color: Colors.transparent,
+      child: StrataCard(
+        onTap: () => openProbeDetail(context, probe),
+        child: Row(
+          children: [
+            DeviceDisc(probe: probe, size: 40),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    probe.displayName,
+                    style: TextStyle(
+                      color: p.ink,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    probe.location,
+                    style: TextStyle(color: p.muted, fontSize: 12),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Container(
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(
+                          color: p.success,
+                          shape: BoxShape.circle,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      probe.location,
-                      style: TextStyle(color: p.muted, fontSize: 12),
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        Container(
-                          width: 7,
-                          height: 7,
-                          decoration: BoxDecoration(
-                            color: p.success,
-                            shape: BoxShape.circle,
-                          ),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Connected',
+                        style: TextStyle(
+                          color: p.success,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
                         ),
-                        const SizedBox(width: 6),
-                        Text(
-                          'Connected',
-                          style: TextStyle(
-                            color: p.success,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              Icon(Icons.chevron_right, color: p.muted),
-            ],
-          ),
+            ),
+            Icon(Icons.chevron_right, color: p.muted),
+          ],
         ),
       ),
     );

@@ -22,12 +22,12 @@ DISCLAIMER = "SYNTHETIC DEMO ONLY. Not field validated. Not for safety decisions
 
 
 def parse_line(line: bytes):
-    """Parse one ESP32 CSV row; return None for boot/debug text or malformed rows."""
+    """Parse one row; allow NaN only in the unused latestPeakFreq telemetry field."""
     try:
         values = np.asarray([float(value) for value in line.decode("ascii").strip().split(",")], dtype=float)
     except (UnicodeDecodeError, ValueError):
         return None
-    if values.shape != (FIELD_COUNT,) or not np.isfinite(values).all():
+    if values.shape != (FIELD_COUNT,) or not np.isfinite(values[:13]).all():
         return None
     return values
 
@@ -48,6 +48,7 @@ def main():
     live_state = {"latest": None}
     since_prediction = valid_total = malformed = empty_reads = nonempty_total = 0
     last_status = last_rate_warning = time.monotonic()
+    last_live_print = last_status
 
     print(f"Connected at {args.port}, {args.baud} baud. Expected stream: {FS} rows/s.")
     print("Inputs: linear acceleration columns 4–6 and piezoVal column 13; latestPeakFreq is telemetry only.")
@@ -107,7 +108,29 @@ def main():
                         print(f"Serial status: valid={valid_total}, malformed={malformed}, empty timeouts={empty_reads}; rate about {observed:.1f} rows/s.")
                     last_status = now
 
-                if row is None or len(accel_samples) < WIN:
+                if row is None:
+                    continue
+                elapsed = arrivals[-1] - arrivals[0] if len(arrivals) > 1 else 0.0
+                observed_rate = (len(arrivals) - 1) / elapsed if elapsed > 0 else 0.0
+                peak_frequency = float(row[13]) if np.isfinite(row[13]) else None
+                if args.serve:
+                    live_state["latest"] = {
+                        "status": "COLLECTING" if len(accel_samples) < WIN else "RATE_TOO_LOW",
+                        "score": None, "threshold": None, "data_source": "SYNTHETIC",
+                        "linear_acceleration": [float(value) for value in row[3:6]],
+                        "piezo_raw": float(row[12]),
+                        "piezo_reported_peak_frequency": peak_frequency,
+                        "buffer_count": len(accel_samples),
+                        "serial_delivery_rate_hz": observed_rate,
+                        "updated_at_unix_s": time.time(),
+                        "disclaimer": DISCLAIMER,
+                    }
+                if now - last_live_print >= 1.0:
+                    print(f"LIVE: linA=({row[3]:g},{row[4]:g},{row[5]:g}) "
+                          f"piezoVal={row[12]:g} peakFreq={peak_frequency if peak_frequency is not None else 'NaN'} "
+                          f"buffer={len(accel_samples)}/{WIN} delivery_rate~{observed_rate:.1f} rows/s")
+                    last_live_print = now
+                if len(accel_samples) < WIN:
                     continue
                 since_prediction += 1
                 hop = max(1, round(FS * HOP_S))
@@ -115,8 +138,6 @@ def main():
                     continue
                 since_prediction = 0
 
-                elapsed = arrivals[-1] - arrivals[0] if len(arrivals) > 1 else 0.0
-                observed_rate = (len(arrivals) - 1) / elapsed if elapsed > 0 else 0.0
                 if abs(observed_rate - FS) > FS * RATE_TOLERANCE:
                     if now - last_rate_warning >= RATE_CHECK_S:
                         print(f"WAITING: serial delivery about {observed_rate:.1f} rows/s; model expects about {FS}.")
@@ -127,7 +148,10 @@ def main():
                                             np.asarray(piezo_samples, dtype=np.float32))
                 piezo_value = float(row[12])
                 result.update({"piezo_raw": piezo_value,
-                               "piezo_reported_peak_frequency": float(row[13]),
+                               "piezo_reported_peak_frequency": peak_frequency,
+                               "linear_acceleration": [float(value) for value in row[3:6]],
+                               "buffer_count": len(accel_samples),
+                               "serial_delivery_rate_hz": observed_rate,
                                "updated_at_unix_s": time.time()})
                 if args.serve:
                     live_state["latest"] = result

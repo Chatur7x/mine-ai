@@ -86,10 +86,7 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
                         : Padding(
                             key: ValueKey(expanded.id),
                             padding: const EdgeInsets.only(top: 12),
-                            child: ProbeExpandedCard(
-                              probe: expanded,
-                              heroTag: heroTagFor(expanded, 'nodes'),
-                            ),
+                            child: ProbeExpandedCard(probe: expanded),
                           ),
                   ),
                 ],

@@ -1,0 +1,36 @@
+UNDERGROUND ROCKFALL ACTIVITY MONITOR — 3–4 MINUTE DEMO
+
+On-screen note: SYNTHETIC SOFTWARE DEMO — NOT FIELD VALIDATION — NOT A COLLAPSE PREDICTOR
+
+00:00 — A quieter way to watch the rock
+Welcome to the underground rockfall activity monitor. This research prototype turns vibration readings into activity states and sensor health checks. This demo uses generated data only. The system does not predict collapse and has not been validated in an operating mine.
+
+00:19 — The challenge underground
+Underground vibration has many possible sources. A spike may be equipment noise, while a quiet stream may mean the sensor has stopped working. The prototype therefore checks input quality alongside activity, making sensor problems visible in its output.
+
+00:36 — Two signal paths
+The primary input is time and three accelerometer axes. Piezo can add another signal after its hardware sample rate and threshold are measured. It is disabled by default, so this demo makes no claim about uncalibrated hardware.
+
+00:53 — From samples to a state
+Files are checked for expected columns, increasing timestamps and healthy sensor streams. Valid data is analyzed in short windows. The output reports a state and reason, giving reviewers context about both activity and input health.
+
+01:09 — Know when the sensor goes quiet
+Flat readings and long gaps become sensor faults, not normal activity. Short gaps can be handled separately. Malformed columns and timestamps produce named errors, keeping input problems visible instead of reassuring.
+
+01:25 — A useful review vocabulary
+The output uses normal, watch, alert and sensor fault. Activity rules use accelerometer patterns and event counts; calibrated paired sensor events may also contribute. Sensor faults take priority. These are prototype activity labels, not hazard ratings or safety instructions.
+
+01:47 — A synthetic session
+This example groups session windows by state using generated repository data. It demonstrates software workflow and fault handling, not mine measurements. Its state counts do not describe real-world risk.
+
+02:02 — Models are compared carefully
+The project compares Random Forest and convolutional neural network variants. A predeclared validation rule selects by recall, then false alarms per noise hour. Held-out test results are reported afterward and do not drive selection. Synthetic evaluation cannot establish field performance.
+
+02:23 — What the current results mean
+Software checks and synthetic training completed on generated examples. These confirm tested code paths, not accuracy. This run has no real mine recordings and provides no evidence of collapse prediction. Keep the synthetic label visible when sharing results.
+
+02:42 — What field readiness requires
+Field study needs at least six real sessions, fifty labeled breaks, quiet and noise baselines, verified mounting, and calibrated piezo settings if used. Geotechnical and safety specialists should review the measurements and alert logic before a controlled study.
+
+03:00 — Activity monitoring, with honest limits
+This prototype detects sensor activity and reports input health. It is not proven to predict rockfall or collapse, and does not replace geotechnical monitoring or emergency response. Next steps are field evidence, careful calibration and expert review. Thank you.

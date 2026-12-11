@@ -1,14 +1,13 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/probe_repository.dart';
+import '../data/live_repository.dart';
+import '../state/providers.dart';
 import '../theme.dart';
 import '../widgets/strata_widgets.dart';
 
+/// Live-demo tab: polls the laptop API only while this tab is active.
+/// All networking/polling lives in [LiveNotifier].
 class LiveScreen extends ConsumerStatefulWidget {
   const LiveScreen({super.key});
 
@@ -17,133 +16,203 @@ class LiveScreen extends ConsumerStatefulWidget {
 }
 
 class _LiveScreenState extends ConsumerState<LiveScreen> {
-  Timer? _timer;
-  HttpClient? _client;
   late final TextEditingController _endpointController;
-  late String _baseUrl;
-  Map<String, dynamic>? _reading;
-  String? _error;
-  bool _refreshing = false;
 
   @override
   void initState() {
     super.initState();
-    _baseUrl = apiBaseUrl;
-    _endpointController = TextEditingController(text: apiBaseUrl);
-    _client = HttpClient()..connectionTimeout = const Duration(seconds: 2);
-    _refresh();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _refresh());
-  }
-
-  Future<void> _refresh() async {
-    if (_refreshing) return;
-    if (_baseUrl.isEmpty) {
-      if (mounted) setState(() => _error = 'Enter the laptop API address below.');
-      return;
-    }
-    _refreshing = true;
-    try {
-      final uri = Uri.parse(_baseUrl).replace(path: '/v1/live/latest');
-      final request = await _client!.getUrl(uri).timeout(const Duration(seconds: 3));
-      final response = await request.close().timeout(const Duration(seconds: 3));
-      final body = await response.transform(utf8.decoder).join();
-      if (response.statusCode != 200) throw HttpException('HTTP ${response.statusCode}');
-      final data = jsonDecode(body) as Map<String, dynamic>;
-      if (mounted) setState(() { _reading = data; _error = null; });
-    } catch (error) {
-      if (mounted) setState(() => _error = error.toString());
-    } finally {
-      _refreshing = false;
-    }
+    _endpointController = TextEditingController();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _endpointController.text = ref.read(liveProvider).endpoint;
+      ref
+          .read(liveProvider.notifier)
+          .setActive(ref.read(navigationIndexProvider) == 2);
+    });
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
-    _client?.close(force: true);
     _endpointController.dispose();
     super.dispose();
+  }
+
+  String _fmt(double? value) => value == null ? '—' : value.toStringAsFixed(4);
+
+  String _fmtRaw(double? value) {
+    if (value == null) return '—';
+    return value == value.roundToDouble()
+        ? value.toInt().toString()
+        : value.toStringAsFixed(2);
+  }
+
+  String _fmtAcceleration(List<double>? values) => values == null
+      ? '—'
+      : values.map((value) => value.toStringAsFixed(2)).join(', ');
+
+  String _updatedText(LiveReading? reading) {
+    final unixS = reading?.updatedAtUnixS;
+    if (unixS == null) return 'No live prediction yet';
+    final t = DateTime.fromMillisecondsSinceEpoch(unixS * 1000).toLocal();
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${t.year}-${two(t.month)}-${two(t.day)} '
+        '${two(t.hour)}:${two(t.minute)}:${two(t.second)}';
   }
 
   @override
   Widget build(BuildContext context) {
     final p = Theme.of(context).strata;
-    final status = _reading?['status'] as String? ?? 'WAITING';
-    final score = _reading?['score'];
-    final updated = _reading?['updated_at_unix_s'];
-    final updatedText = updated is num
-        ? DateTime.fromMillisecondsSinceEpoch(updated.toInt() * 1000).toLocal().toString()
-        : 'No live prediction yet';
+    final state = ref.watch(liveProvider);
+    final reading = state.reading;
+
+    ref.listen<int>(navigationIndexProvider, (_, index) {
+      ref.read(liveProvider.notifier).setActive(index == 2);
+    });
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
-          child: Row(children: [
-            Expanded(child: Text('Live demo', style: TextStyle(
-              color: p.ink, fontSize: 17, fontWeight: FontWeight.w800))),
-            const DemoChip(),
-            const ThemeToggle(),
-          ]),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Live demo',
+                  style: TextStyle(
+                    color: p.ink,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              const DemoChip(),
+              const ThemeToggle(),
+            ],
+          ),
         ),
         Expanded(
-          child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
-            Row(children: [
-              Expanded(child: TextField(
-                controller: _endpointController,
-                keyboardType: TextInputType.url,
-                decoration: const InputDecoration(
-                  labelText: 'Laptop API address',
-                  hintText: 'http://192.168.1.10:8080',
-                  border: OutlineInputBorder(),
-                  isDense: true,
-                ),
-                onSubmitted: (value) {
-                  _baseUrl = value.trim();
-                  _refresh();
-                },
-              )),
-              const SizedBox(width: 8),
-              IconButton(
-                tooltip: 'Connect to laptop',
-                onPressed: () {
-                  _baseUrl = _endpointController.text.trim();
-                  _refresh();
-                },
-                icon: const Icon(Icons.refresh),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _endpointController,
+                      keyboardType: TextInputType.url,
+                      decoration: const InputDecoration(
+                        labelText: 'Laptop API address',
+                        hintText: 'http://192.168.1.10:8080',
+                        border: OutlineInputBorder(),
+                        isDense: true,
+                      ),
+                      onSubmitted: (value) =>
+                          ref.read(liveProvider.notifier).setEndpoint(value),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: 'Connect to laptop',
+                    icon: const Icon(Icons.refresh),
+                    onPressed: () => ref
+                        .read(liveProvider.notifier)
+                        .setEndpoint(_endpointController.text),
+                  ),
+                ],
               ),
-            ]),
-            const SizedBox(height: 14),
-            StrataCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Expanded(child: Text('LATEST WINDOW', style: TextStyle(
-                  color: p.muted, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1))),
-                Text(status, style: TextStyle(color: p.accent, fontWeight: FontWeight.w800)),
-              ]),
               const SizedBox(height: 14),
-              Text(score is num ? score.toStringAsFixed(4) : '—', style: TextStyle(
-                color: p.ink, fontSize: 34, fontWeight: FontWeight.w800)),
-              const SizedBox(height: 4),
-              Text('Model threshold: ${_reading?['threshold'] ?? '—'}',
-                style: TextStyle(color: p.muted, fontSize: 13)),
-              const SizedBox(height: 16),
-              Text('Piezo raw: ${_reading?['piezo_raw'] ?? '—'}',
-                style: TextStyle(color: p.ink, fontSize: 13)),
-              Text('ESP32-reported peak frequency (unit unverified): ${_reading?['piezo_reported_peak_frequency'] ?? '—'}',
-                style: TextStyle(color: p.ink, fontSize: 13)),
-              const SizedBox(height: 10),
-              Text(updatedText, style: TextStyle(color: p.muted, fontSize: 11)),
-              if (_error != null) ...[
-                const SizedBox(height: 12),
-                Text(_error!, style: TextStyle(color: p.muted, fontSize: 12)),
-              ],
-            ])),
-            const SizedBox(height: 14),
-            StrataCard(child: Text(
-              'Synthetic-trained two-sensor model. It uses the three linear-acceleration axes and piezoVal; latestPeakFreq is telemetry only. Live scores are experimental and are not validated for real rock cracks, mine conditions, or safety decisions. The ESP32 connects to the laptop over USB; this Android screen receives the latest result over the same Wi-Fi/LAN.',
-              style: TextStyle(color: p.muted, fontSize: 12, height: 1.5),
-            )),
-          ]),
+              StrataCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'LATEST WINDOW',
+                            style: TextStyle(
+                              color: p.muted,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          reading?.status ?? 'WAITING',
+                          style: TextStyle(
+                            color: p.accent,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      _fmt(reading?.score),
+                      style: TextStyle(
+                        color: p.ink,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Model threshold: ${_fmt(reading?.threshold)}',
+                      style: TextStyle(color: p.muted, fontSize: 13),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'ESP32 linA (firmware units): '
+                      '${_fmtAcceleration(reading?.linearAcceleration)}',
+                      style: TextStyle(color: p.ink, fontSize: 13),
+                    ),
+                    Text(
+                      'Piezo raw: ${_fmtRaw(reading?.piezoRaw)}',
+                      style: TextStyle(color: p.ink, fontSize: 13),
+                    ),
+                    Text(
+                      'ESP32-reported peak frequency (unit unverified): '
+                      '${_fmtRaw(reading?.piezoPeakFrequency)}',
+                      style: TextStyle(color: p.ink, fontSize: 13),
+                    ),
+                    Text(
+                      'Serial delivery (host estimate): '
+                      '${reading?.serialDeliveryRateHz?.toStringAsFixed(1) ?? '—'} rows/s',
+                      style: TextStyle(color: p.ink, fontSize: 13),
+                    ),
+                    Text(
+                      'Window buffer: ${reading?.bufferCount ?? 0}/1000',
+                      style: TextStyle(color: p.ink, fontSize: 13),
+                    ),
+                    const SizedBox(height: 10),
+                    if (state.error != null)
+                      Text(
+                        state.error!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                          fontSize: 12,
+                        ),
+                      )
+                    else
+                      Text(
+                        _updatedText(reading),
+                        style: TextStyle(color: p.muted, fontSize: 11),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              StrataCard(
+                child: Text(
+                  'Experimental scores from a synthetic-trained model. '
+                  'Not validated for mine safety.',
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.5),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );

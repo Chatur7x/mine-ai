@@ -264,7 +264,6 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
   Matrix4 _fitMatrix() {
     final v = _viewport!;
     final scale = _fitScale;
-    debugPrint('URFSFIT viewport=$v scale=$scale');
     final tx = (v.width - tunnelMapSize * scale) / 2;
     final ty = (v.height - tunnelMapSize * scale) / 2;
     return Matrix4.identity()
@@ -304,10 +303,11 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
     _animateTo(_focusMatrix(probe, factor, dy: dy));
   }
 
-  /// Instant initial focus (detail page; must not fight the Hero flight).
+  /// Initial focus (detail page). Animated like every other move: a
+  /// one-shot direct assignment before layout settles does not stick.
   void _applyFocus(Probe probe) {
     if (_viewport == null) return;
-    _controller.value = _focusMatrix(probe, 1.6);
+    _animateTo(_focusMatrix(probe, 1.6));
   }
 
   void _zoomBy(double factor) {

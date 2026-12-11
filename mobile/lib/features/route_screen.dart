@@ -34,7 +34,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
       _mapKey.currentState?.zoomToProbe(probe, factor: 1.9);
     } else {
       _mapKey.currentState?.zoomToProbe(probe, factor: 2.8);
-      openProbeDetail(context, probe, heroTag: heroTagFor(probe, 'route'));
+      openProbeDetail(context, probe);
     }
   }
 
@@ -123,57 +123,50 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                     duration: const Duration(milliseconds: 220),
                     child: !showCompact
                         ? const SizedBox.shrink(key: ValueKey('compact-none'))
-                        : Hero(
+                        : Material(
                             key: ValueKey('compact-${selected.id}'),
-                            tag: heroTagFor(selected, 'route'),
-                            child: Material(
-                              color: Colors.transparent,
-                              child: StrataCard(
-                                onTap: () => openProbeDetail(
-                                  context,
-                                  selected,
-                                  heroTag: heroTagFor(selected, 'route'),
-                                ),
-                                child: Row(
-                                  children: [
-                                    DeviceDisc(probe: selected, size: 40),
-                                    const SizedBox(width: 14),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            selected.displayName,
-                                            style: TextStyle(
-                                              color: p.ink,
-                                              fontSize: 15,
-                                              fontWeight: FontWeight.w800,
-                                            ),
+                            color: Colors.transparent,
+                            child: StrataCard(
+                              onTap: () => openProbeDetail(context, selected),
+                              child: Row(
+                                children: [
+                                  DeviceDisc(probe: selected, size: 40),
+                                  const SizedBox(width: 14),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          selected.displayName,
+                                          style: TextStyle(
+                                            color: p.ink,
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w800,
                                           ),
-                                          const SizedBox(height: 3),
-                                          Text(
-                                            selected.location,
-                                            style: TextStyle(
-                                              color: p.muted,
-                                              fontSize: 12,
-                                            ),
+                                        ),
+                                        const SizedBox(height: 3),
+                                        Text(
+                                          selected.location,
+                                          style: TextStyle(
+                                            color: p.muted,
+                                            fontSize: 12,
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
-                                    Container(
-                                      width: 8,
-                                      height: 8,
-                                      decoration: BoxDecoration(
-                                        color: p.success,
-                                        shape: BoxShape.circle,
-                                      ),
+                                  ),
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      color: p.success,
+                                      shape: BoxShape.circle,
                                     ),
-                                    const SizedBox(width: 4),
-                                    Icon(Icons.chevron_right, color: p.muted),
-                                  ],
-                                ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Icon(Icons.chevron_right, color: p.muted),
+                                ],
                               ),
                             ),
                           ),

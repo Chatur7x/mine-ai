@@ -1,4 +1,4 @@
-package com.example.stratawatch
+package com.urfs.monitoring
 
 import io.flutter.embedding.android.FlutterActivity
 

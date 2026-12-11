@@ -1,0 +1,27 @@
+MINE SAFETY EARLY WARNING SYSTEM — CONCEPT DOCUMENTARY
+Duration: 02:45 | 3840×2160 | 24 fps
+Persistent note: CONCEPT VISUALIZATION · SYNTHETIC DATA · NOT FIELD VALIDATED
+
+00:00 — THE PROBLEM
+Rock falls in mines can happen in seconds. Most of the time, there is no warning. A changing rock face can be hard to watch by eye alone. This opening shows the problem, not a recorded mine event.
+
+00:20 — THE DEVICE IN THE MINE
+Our concept device sits on rock. A piezo sensor picks up vibration from cracking. An accelerometer measures tilt and movement. An ESP thirty two chip collects and sends data. The accelerometer measures movement.
+
+00:45 — THE DATA JOURNEY · MESH NETWORK
+In the proposed mesh, each device passes data to its neighbors. A mesh is a network with more than one route. If one node fails, the signal can find another path. This is an architectural concept, not a verified feature of the current prototype.
+
+01:10 — LOCAL SERVER AND AI
+At the tunnel entrance, a local server checks signals. An AI model looks for patterns. A graph shows vibration. Machine noise appears dim. Local decisions do not need internet. This server setup is a concept, not a verified feature.
+
+01:35 — THE ALERT · LOCAL FIRST
+If the system finds a danger pattern, a local alarm could sound inside the mine. Workers see the exit path in green. This concept is not field tested. In a real emergency, follow site procedures.
+
+02:00 — THE ANDROID APP · CLOUD
+In this concept, event details sync through cloud to an Android app. The screen shows the zone, readings, event time, and status. The current app demo connects to a laptop over a local network. Cloud operation is not verified.
+
+02:25 — FAILURE PATH AND SAFETY
+One failed node, and the mesh reroutes. A local alarm is proposed for outages. This prototype is not proven to predict rockfall.
+
+02:40 — MINE SAFETY EARLY WARNING SYSTEM
+Mine safety. Early warning.

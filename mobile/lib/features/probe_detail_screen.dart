@@ -8,16 +8,11 @@ import '../widgets/strata_widgets.dart';
 import '../widgets/tunnel_map.dart';
 
 /// Full-screen device view, reached by tapping the focused marker/card
-/// again on the map (Hero flight = the further zoom).
+/// again on the map.
 class ProbeDetailScreen extends ConsumerWidget {
-  const ProbeDetailScreen({
-    super.key,
-    required this.probeId,
-    required this.heroTag,
-  });
+  const ProbeDetailScreen({super.key, required this.probeId});
 
   final String probeId;
-  final String heroTag;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,12 +25,14 @@ class ProbeDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: p.background,
-      body: Stack(
-        children: [
-          if (probes != null && probe != null)
-            Positioned.fill(
-              child: Hero(
-                tag: heroTag,
+      // SizedBox.expand: Scaffold gives loose body constraints, and a
+      // default Stack would shrink-wrap to the top bar instead of
+      // filling the screen.
+      body: SizedBox.expand(
+        child: Stack(
+          children: [
+            if (probes != null && probe != null)
+              Positioned.fill(
                 child: Material(
                   color: Colors.transparent,
                   child: InteractiveTunnelMap(
@@ -49,10 +46,8 @@ class ProbeDetailScreen extends ConsumerWidget {
                       if (tapped.id != probe.id) {
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute<void>(
-                            builder: (_) => ProbeDetailScreen(
-                              probeId: tapped.id,
-                              heroTag: heroTagFor(tapped, 'detail'),
-                            ),
+                            builder: (_) =>
+                                ProbeDetailScreen(probeId: tapped.id),
                           ),
                         );
                       }
@@ -60,88 +55,88 @@ class ProbeDetailScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-            ),
-          SafeArea(
-            bottom: false,
-            child: Row(
-              children: [
-                IconButton(
-                  tooltip: 'Back',
-                  icon: Icon(Icons.arrow_back, color: p.ink),
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
-                Expanded(
-                  child: Text(
-                    probe?.displayName ?? 'Device',
-                    style: TextStyle(
-                      color: p.ink,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w800,
-                    ),
+            SafeArea(
+              bottom: false,
+              child: Row(
+                children: [
+                  IconButton(
+                    tooltip: 'Back',
+                    icon: Icon(Icons.arrow_back, color: p.ink),
+                    onPressed: () => Navigator.of(context).maybePop(),
                   ),
-                ),
-                const DemoChip(),
-                const SizedBox(width: 12),
-              ],
-            ),
-          ),
-          if (probesAsync.isLoading && probes == null)
-            const Center(child: CircularProgressIndicator()),
-          if (probe != null)
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: 16,
-              child: StrataCard(
-                child: Row(
-                  children: [
-                    DeviceDisc(probe: probe, size: 40),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            probe.location,
-                            style: TextStyle(color: p.muted, fontSize: 12),
-                          ),
-                          const SizedBox(height: 6),
-                          Row(
-                            children: [
-                              Container(
-                                width: 7,
-                                height: 7,
-                                decoration: BoxDecoration(
-                                  color: p.success,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Connected',
-                                style: TextStyle(
-                                  color: p.success,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+                  Expanded(
+                    child: Text(
+                      probe?.displayName ?? 'Device',
+                      style: TextStyle(
+                        color: p.ink,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                  ],
+                  ),
+                  const DemoChip(),
+                  const SizedBox(width: 12),
+                ],
+              ),
+            ),
+            if (probesAsync.isLoading && probes == null)
+              const Center(child: CircularProgressIndicator()),
+            if (probe != null)
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 16,
+                child: StrataCard(
+                  child: Row(
+                    children: [
+                      DeviceDisc(probe: probe, size: 40),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              probe.location,
+                              style: TextStyle(color: p.muted, fontSize: 12),
+                            ),
+                            const SizedBox(height: 6),
+                            Row(
+                              children: [
+                                Container(
+                                  width: 7,
+                                  height: 7,
+                                  decoration: BoxDecoration(
+                                    color: p.success,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  'Connected',
+                                  style: TextStyle(
+                                    color: p.success,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          if (probes != null && probe == null)
-            Center(
-              child: Text(
-                'Device not found.',
-                style: TextStyle(color: p.muted, fontSize: 13),
+            if (probes != null && probe == null)
+              Center(
+                child: Text(
+                  'Device not found.',
+                  style: TextStyle(color: p.muted, fontSize: 13),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/database.dart';
+import '../data/live_repository.dart';
 import '../data/models.dart';
 import '../data/probe_repository.dart';
 
@@ -44,3 +47,90 @@ final selectedProbeProvider = Provider<Probe?>((ref) {
 final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.light);
 
 final navigationIndexProvider = StateProvider<int>((ref) => 0);
+
+final liveSourceProvider = Provider<LiveSource>((ref) => HttpLiveSource());
+
+class LiveState {
+  const LiveState({required this.endpoint, this.reading, this.error});
+
+  final String endpoint;
+  final LiveReading? reading;
+  final String? error;
+
+  LiveState copyWith({String? endpoint, LiveReading? reading, String? error}) {
+    return LiveState(
+      endpoint: endpoint ?? this.endpoint,
+      reading: reading ?? this.reading,
+      error: error,
+    );
+  }
+}
+
+/// Polls the live-demo endpoint, but only while the LIVE tab is active.
+class LiveNotifier extends StateNotifier<LiveState> {
+  LiveNotifier(this._source, String initialEndpoint)
+    : super(LiveState(endpoint: initialEndpoint));
+
+  final LiveSource _source;
+  Timer? _timer;
+  bool _active = false;
+  bool _inFlight = false;
+
+  static const _interval = Duration(seconds: 2);
+
+  void setActive(bool active) {
+    if (!active) {
+      _active = false;
+      _timer?.cancel();
+      _timer = null;
+      return;
+    }
+    if (_active) return;
+    _active = true;
+    unawaited(pollNow());
+    _timer?.cancel();
+    _timer = Timer.periodic(_interval, (_) => unawaited(pollNow()));
+  }
+
+  void setEndpoint(String raw) {
+    final endpoint = raw.trim().replaceAll(RegExp(r'/+$'), '');
+    state = state.copyWith(
+      endpoint: endpoint,
+      error: endpoint.isEmpty ? 'Enter the laptop API address.' : null,
+    );
+    if (endpoint.isNotEmpty && _active) unawaited(pollNow());
+  }
+
+  Future<void> pollNow() async {
+    if (_inFlight || !_active) return;
+    if (state.endpoint.isEmpty) {
+      state = state.copyWith(error: 'Enter the laptop API address.');
+      return;
+    }
+    _inFlight = true;
+    try {
+      final reading = await _source.fetchLatest(state.endpoint);
+      if (mounted) state = state.copyWith(reading: reading, error: null);
+    } on FormatException catch (e) {
+      if (mounted) state = state.copyWith(error: e.message);
+    } on LiveApiException catch (e) {
+      if (mounted) state = state.copyWith(error: e.message);
+    } catch (_) {
+      if (mounted) {
+        state = state.copyWith(error: 'Could not reach the laptop API.');
+      }
+    } finally {
+      _inFlight = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+}
+
+final liveProvider = StateNotifierProvider<LiveNotifier, LiveState>(
+  (ref) => LiveNotifier(ref.watch(liveSourceProvider), apiBaseUrl),
+);

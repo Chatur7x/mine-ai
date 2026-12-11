@@ -21,6 +21,12 @@ def test_parse_esp32_rejects_debug_and_nonfinite_rows():
     assert parse_line(b"1,2,3") is None
 
 
+def test_parse_esp32_allows_nan_only_for_unused_peak_frequency():
+    row = parse_line(b"1,2,3,4,5,6,7,8,9,10,11,12,13,nan\n")
+    assert row is not None
+    assert np.isnan(row[13])
+
+
 def test_multimodal_feature_vector_contains_accel_and_piezo_features():
     t = np.arange(1000) / 1000
     acceleration = np.column_stack([np.sin(2 * np.pi * 30 * t),
