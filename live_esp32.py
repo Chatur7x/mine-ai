@@ -6,8 +6,14 @@ from __future__ import annotations
 
 import argparse
 from collections import deque
+import json
+import os
+from pathlib import Path
 from threading import Thread
 import time
+from urllib import error as urlerror
+from urllib import parse as urlparse
+from urllib import request as urlrequest
 
 import numpy as np
 import serial
@@ -18,6 +24,8 @@ from train_multimodal import predict_multimodal
 FIELD_COUNT = 14
 RATE_CHECK_S = 2.0
 RATE_TOLERANCE = 0.05
+SUPABASE_POST_INTERVAL_S = 5.0
+SUPABASE_DEFAULT_TABLE = "sensor_readings"
 DISCLAIMER = "SYNTHETIC DEMO ONLY. Not field validated. Not for safety decisions."
 
 
@@ -32,20 +40,95 @@ def parse_line(line: bytes):
     return values
 
 
+def build_supabase_payload(row):
+    """Map one ESP32 row onto the existing Supabase table columns.
+
+    Column assignment: linAx->ax, linAy->ay, linAz->az, pitch->pitch,
+    roll->roll, yaw->yaw, piezoRaw->piezo. Only these columns are sent, so
+    the insert fails neither on unknown columns nor on NOT NULL columns
+    that have database defaults (e.g. id/created_at).
+    """
+    return {
+        "pitch": float(row[0]),
+        "roll": float(row[1]),
+        "yaw": float(row[2]),
+        "ax": float(row[3]),    # linAx (linear acceleration X), not raw ax column 7
+        "ay": float(row[4]),    # linAy
+        "az": float(row[5]),    # linAz
+        "piezo": float(row[12]),  # piezoVal / piezoRaw
+    }
+
+
+def load_env_file(path=None):
+    """Load KEY=VALUE pairs from a sibling .env file; real env vars win."""
+    env_path = Path(path) if path else Path(__file__).with_name(".env")
+    try:
+        lines = env_path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        os.environ.setdefault(name.strip(), value.strip().strip("'\""))
+
+
+def post_to_supabase(payload, *, url, key, table=SUPABASE_DEFAULT_TABLE, timeout=10):
+    """POST one row to the Supabase REST API using only the standard library.
+
+    Returns True on success. On failure the error is printed and False is
+    returned, so a network/Supabase outage never stops the serial loop.
+    """
+    request = urlrequest.Request(
+        f"{url.rstrip('/')}/rest/v1/{urlparse.quote(table, safe='')}",
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={
+            "apikey": key,
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal",
+        },
+    )
+    try:
+        with urlrequest.urlopen(request, timeout=timeout) as response:
+            response.read()
+    except (urlerror.URLError, TimeoutError, OSError) as exc:
+        print(f"WARNING: Supabase post failed: {exc}", flush=True)
+        return False
+    return True
+
+
 def main():
+    load_env_file()
     parser = argparse.ArgumentParser(description="Live ESP32 inference (synthetic model; experimental only).")
     parser.add_argument("--port", required=True, help="Serial port, e.g. COM7 or /dev/ttyUSB0")
     parser.add_argument("--baud", type=int, default=1_000_000)
     parser.add_argument("--serve", action="store_true", help="serve latest prediction to the Android app over LAN")
     parser.add_argument("--http-port", type=int, default=8080)
+    parser.add_argument("--supabase", action="store_true",
+                        help="POST the latest sensor reading to Supabase every --supabase-interval seconds "
+                             "(needs SUPABASE_URL and SUPABASE_ANON_KEY env vars, or a sibling .env file)")
+    parser.add_argument("--supabase-interval", type=float, default=SUPABASE_POST_INTERVAL_S,
+                        help="seconds between Supabase posts (default: 5)")
+    parser.add_argument("--supabase-table", default=os.environ.get("SUPABASE_TABLE", SUPABASE_DEFAULT_TABLE),
+                        help="Supabase table to insert into (default: sensor_readings)")
     args = parser.parse_args()
     if args.baud <= 0 or args.http_port <= 0:
         parser.error("--baud and --http-port must be positive")
+    if args.supabase_interval <= 0:
+        parser.error("--supabase-interval must be positive")
+    supabase_url = os.environ.get("SUPABASE_URL", "").strip()
+    supabase_key = os.environ.get("SUPABASE_ANON_KEY", "").strip()
+    if args.supabase and not (supabase_url and supabase_key):
+        parser.error("--supabase needs SUPABASE_URL and SUPABASE_ANON_KEY env vars set, or a sibling .env file")
 
     accel_samples = deque(maxlen=WIN)
     piezo_samples = deque(maxlen=WIN)
     arrivals = deque()
     live_state = {"latest": None}
+    last_supabase_post = None
     since_prediction = valid_total = malformed = empty_reads = nonempty_total = 0
     last_status = last_rate_warning = time.monotonic()
     last_live_print = last_status
@@ -53,6 +136,9 @@ def main():
     print(f"Connected at {args.port}, {args.baud} baud. Expected stream: {FS} rows/s.")
     print("Inputs: linear acceleration columns 4–6 and piezoVal column 13; latestPeakFreq is telemetry only.")
     print("The paired model was trained on synthetic signals; live results are unvalidated and not for safety.")
+    if args.supabase:
+        print(f"Supabase: posting latest reading to '{args.supabase_table}' at {supabase_url} "
+              f"every {args.supabase_interval:g}s.")
     if args.serve:
         import uvicorn
         from fastapi import FastAPI
@@ -113,6 +199,15 @@ def main():
                 elapsed = arrivals[-1] - arrivals[0] if len(arrivals) > 1 else 0.0
                 observed_rate = (len(arrivals) - 1) / elapsed if elapsed > 0 else 0.0
                 peak_frequency = float(row[13]) if np.isfinite(row[13]) else None
+                if args.supabase and (last_supabase_post is None
+                                       or now - last_supabase_post >= args.supabase_interval):
+                    # Post in a thread so a slow network never stalls serial reads at FS rows/s.
+                    payload = build_supabase_payload(row)
+                    Thread(target=post_to_supabase,
+                           kwargs={"payload": payload, "url": supabase_url, "key": supabase_key,
+                                   "table": args.supabase_table},
+                           daemon=True).start()
+                    last_supabase_post = now
                 if args.serve:
                     live_state["latest"] = {
                         "status": "COLLECTING" if len(accel_samples) < WIN else "RATE_TOO_LOW",

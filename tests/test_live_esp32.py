@@ -1,9 +1,13 @@
 """Checks for the numeric ESP32 serial format and the live status endpoint."""
+import json
+from urllib.error import URLError
+
 import numpy as np
 from fastapi.testclient import TestClient
 
+import live_esp32
 from api import app as api_module
-from live_esp32 import parse_line
+from live_esp32 import build_supabase_payload, load_env_file, parse_line, post_to_supabase
 from train_multimodal import combined_features
 
 
@@ -25,6 +29,68 @@ def test_parse_esp32_allows_nan_only_for_unused_peak_frequency():
     row = parse_line(b"1,2,3,4,5,6,7,8,9,10,11,12,13,nan\n")
     assert row is not None
     assert np.isnan(row[13])
+
+
+def test_build_supabase_payload_maps_to_existing_table_columns():
+    # Row fields: pitch,roll,yaw,linAx,linAy,linAz,ax,ay,az,gx,gy,gz,piezoVal,latestPeakFreq
+    row = parse_line(b"1,2,3,4,5,6,7,8,9,10,11,12,13,14")
+    payload = build_supabase_payload(row)
+    # linAx/linAy/linAz -> ax/ay/az (not the raw ax/ay/az columns 7-9), piezoVal -> piezo.
+    assert payload == {"pitch": 1.0, "roll": 2.0, "yaw": 3.0,
+                       "ax": 4.0, "ay": 5.0, "az": 6.0, "piezo": 13.0}
+    assert set(payload) == {"pitch", "roll", "yaw", "ax", "ay", "az", "piezo"}
+    json.dumps(payload)  # must be JSON-serializable for the REST POST
+
+
+def test_load_env_file_sets_missing_vars_without_overriding(tmp_path, monkeypatch):
+    env_file = tmp_path / ".env"
+    env_file.write_text("# comment\nSUPABASE_URL=https://example.supabase.co\nSUPABASE_ANON_KEY='anon-key'\n")
+    monkeypatch.delenv("SUPABASE_URL", raising=False)
+    monkeypatch.delenv("SUPABASE_ANON_KEY", raising=False)
+    load_env_file(env_file)
+    import os
+    assert os.environ["SUPABASE_URL"] == "https://example.supabase.co"
+    assert os.environ["SUPABASE_ANON_KEY"] == "anon-key"
+    monkeypatch.setenv("SUPABASE_URL", "https://real-env.example.co")
+    load_env_file(env_file)
+    assert os.environ["SUPABASE_URL"] == "https://real-env.example.co"
+
+
+def test_post_to_supabase_posts_json_with_auth_headers(monkeypatch):
+    captured = {}
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b""
+
+    def fake_urlopen(request, timeout=None):
+        captured["url"] = request.full_url
+        captured["method"] = request.get_method()
+        captured["data"] = json.loads(request.data.decode("utf-8"))
+        captured["apikey"] = request.get_header("Apikey")
+        captured["auth"] = request.get_header("Authorization")
+        captured["timeout"] = timeout
+        return FakeResponse()
+
+    monkeypatch.setattr(live_esp32.urlrequest, "urlopen", fake_urlopen)
+    assert post_to_supabase({"pitch": 1.0}, url="https://example.supabase.co/", key="anon-key") is True
+    assert captured["url"] == "https://example.supabase.co/rest/v1/sensor_readings"
+    assert captured["method"] == "POST" and captured["data"] == {"pitch": 1.0}
+    assert captured["apikey"] == "anon-key" and captured["auth"] == "Bearer anon-key"
+
+
+def test_post_to_supabase_failure_returns_false_instead_of_raising(monkeypatch):
+    def failing_urlopen(request, timeout=None):
+        raise URLError("no network")
+
+    monkeypatch.setattr(live_esp32.urlrequest, "urlopen", failing_urlopen)
+    assert post_to_supabase({"pitch": 1.0}, url="https://example.supabase.co", key="anon-key") is False
 
 
 def test_multimodal_feature_vector_contains_accel_and_piezo_features():
