@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 import live_esp32
 from api import app as api_module
-from live_esp32 import build_supabase_payload, load_env_file, parse_line, post_to_supabase
+from live_esp32 import build_supabase_payload, downsample_waveform, load_env_file, parse_line, post_to_supabase
 from train_multimodal import combined_features
 
 
@@ -102,6 +102,16 @@ def test_multimodal_feature_vector_contains_accel_and_piezo_features():
     vector = combined_features(acceleration, piezo)
     assert vector.shape == (25,)
     assert np.isfinite(vector).all()
+
+
+def test_downsample_waveform_caps_points_and_keeps_axes():
+    rows = np.column_stack([np.arange(1000), np.arange(1000) * 2, -np.arange(1000)])
+    waveform = downsample_waveform(rows)
+    assert len(waveform["ax"]) == 120
+    assert len(waveform["ay"]) == 120
+    assert waveform["ax"][0] == 0 and waveform["ax"][-1] == 999
+    assert waveform["az"][-1] == -999
+    assert downsample_waveform([]) == {"ax": [], "ay": [], "az": []}
 
 
 def test_live_endpoint_reports_waiting_then_latest_result(monkeypatch):

@@ -40,6 +40,22 @@ def parse_line(line: bytes):
     return values
 
 
+def downsample_waveform(samples, max_points=120):
+    """Reduce accel rows [ax, ay, az] to at most max_points evenly spaced rows."""
+    rows = list(samples)
+    if not rows:
+        return {"ax": [], "ay": [], "az": []}
+    if len(rows) > max_points:
+        indices = np.linspace(0, len(rows) - 1, max_points).round().astype(int)
+        rows = [rows[i] for i in indices]
+    values = np.asarray(rows, dtype=float)[:, :3]
+    return {
+        "ax": [float(v) for v in values[:, 0]],
+        "ay": [float(v) for v in values[:, 1]],
+        "az": [float(v) for v in values[:, 2]],
+    }
+
+
 def build_supabase_payload(row):
     """Map one ESP32 row onto the existing Supabase table columns.
 
@@ -151,7 +167,8 @@ def main():
                 return {"status": "WAITING", "score": None, "threshold": None,
                         "piezo_raw": None, "piezo_reported_peak_frequency": None,
                         "data_source": "SYNTHETIC", "disclaimer": DISCLAIMER}
-            return live_state["latest"]
+            return {**live_state["latest"],
+                    "waveform": downsample_waveform(accel_samples)}
 
         Thread(target=uvicorn.run, args=(live_app,),
                kwargs={"host": "0.0.0.0", "port": args.http_port, "log_level": "warning"},

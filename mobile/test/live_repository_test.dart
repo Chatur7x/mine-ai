@@ -19,6 +19,22 @@ void main() {
       expect(reading.updatedAtUnixS, isNull);
     });
 
+    test('parses waveform series', () {
+      final reading = LiveReading.fromJson({
+        'status': 'NORMAL',
+        'score': 0.1,
+        'threshold': 0.9,
+        'waveform': {
+          'ax': [0.0, 1.5, -2.0],
+          'ay': [0.1, 0.2],
+          'az': ['bad'],
+        },
+      });
+      expect(reading.waveformAx, [0.0, 1.5, -2.0]);
+      expect(reading.waveformAy, [0.1, 0.2]);
+      expect(reading.waveformAz, isNull);
+    });
+
     test('parses numeric fields and timestamp', () {
       final reading = LiveReading.fromJson({
         'status': 'NORMAL',
@@ -33,6 +49,26 @@ void main() {
       expect(reading.piezoRaw, 1234);
       expect(reading.piezoPeakFrequency, 145.5);
       expect(reading.updatedAtUnixS, 1765536000);
+    });
+  });
+
+  group('healthForReading', () {
+    LiveReading reading(String status, double? score, double? threshold) =>
+        LiveReading(status: status, score: score, threshold: threshold);
+
+    test('maps score vs threshold to OK/WARNING/CRITICAL', () {
+      expect(healthForReading(reading('NORMAL', 0.1, 0.9)), LiveHealth.ok);
+      expect(
+        healthForReading(reading('NORMAL', 0.95, 0.9)),
+        LiveHealth.warning,
+      );
+      expect(healthForReading(reading('WATCH', 0.95, 0.9)), LiveHealth.warning);
+      expect(healthForReading(reading('WATCH', 1.4, 0.9)), LiveHealth.critical);
+      expect(
+        healthForReading(reading('WAITING', null, null)),
+        LiveHealth.unknown,
+      );
+      expect(healthForReading(null), LiveHealth.unknown);
     });
   });
 

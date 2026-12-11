@@ -66,7 +66,9 @@ class LiveState {
   }
 }
 
-/// Polls the live-demo endpoint, but only while the LIVE tab is active.
+/// Polls the live-demo endpoint while the app is foregrounded
+/// (started/stopped by AppShell lifecycle), so map/detail status
+/// pills and graphs stay current on every tab.
 class LiveNotifier extends StateNotifier<LiveState> {
   LiveNotifier(this._source, String initialEndpoint)
     : super(LiveState(endpoint: initialEndpoint));
@@ -78,6 +80,12 @@ class LiveNotifier extends StateNotifier<LiveState> {
 
   static const _interval = Duration(seconds: 2);
 
+  void _startTimer() {
+    _timer?.cancel();
+    if (state.endpoint.isEmpty) return;
+    _timer = Timer.periodic(_interval, (_) => unawaited(pollNow()));
+  }
+
   void setActive(bool active) {
     if (!active) {
       _active = false;
@@ -88,8 +96,7 @@ class LiveNotifier extends StateNotifier<LiveState> {
     if (_active) return;
     _active = true;
     unawaited(pollNow());
-    _timer?.cancel();
-    _timer = Timer.periodic(_interval, (_) => unawaited(pollNow()));
+    _startTimer();
   }
 
   void setEndpoint(String raw) {
@@ -98,7 +105,10 @@ class LiveNotifier extends StateNotifier<LiveState> {
       endpoint: endpoint,
       error: endpoint.isEmpty ? 'Enter the laptop API address.' : null,
     );
-    if (endpoint.isNotEmpty && _active) unawaited(pollNow());
+    if (endpoint.isNotEmpty && _active) {
+      _startTimer();
+      unawaited(pollNow());
+    }
   }
 
   Future<void> pollNow() async {

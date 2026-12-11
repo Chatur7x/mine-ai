@@ -1,8 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stratawatch/data/live_repository.dart';
 import 'package:stratawatch/data/probe_repository.dart';
 import 'package:stratawatch/main.dart';
 import 'package:stratawatch/state/providers.dart';
+import 'package:stratawatch/theme.dart';
+import 'package:stratawatch/widgets/waveform_chart.dart';
 
 void main() {
   testWidgets('shows map first, then devices list on tab tap', (tester) async {
@@ -36,5 +40,39 @@ void main() {
 
     expect(find.text('Live demo'), findsOneWidget);
     expect(find.text('Laptop API address'), findsOneWidget);
+  });
+
+  testWidgets('waveform chart renders legend and empty state', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: strataLightTheme(),
+        home: const Scaffold(
+          body: WaveformChart(
+            reading: LiveReading(
+              status: 'NORMAL',
+              score: 0.1,
+              threshold: 0.9,
+              waveformAx: [0, 1, -1, 0.5],
+              waveformAy: [0.2, 0.2, 0.2, 0.2],
+              waveformAz: [-0.5, 0.5, -0.5, 0.5],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('ax'), findsOneWidget);
+    expect(find.text('ay'), findsOneWidget);
+    expect(find.text('az'), findsOneWidget);
+    expect(find.text('No live prediction yet'), findsNothing);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: strataLightTheme(),
+        home: const Scaffold(body: WaveformChart(reading: null)),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('No live prediction yet'), findsOneWidget);
   });
 }

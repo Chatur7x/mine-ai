@@ -30,13 +30,50 @@ class UrfsApp extends ConsumerWidget {
 /// Floating bottom navigation (Map / Devices / Live).
 /// IndexedStack keeps each screen — including the map camera —
 /// alive while switching tabs.
-class AppShell extends ConsumerWidget {
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
 
+  @override
+  ConsumerState<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends ConsumerState<AppShell>
+    with WidgetsBindingObserver {
   static const _destinations = ['MAP', 'DEVICES', 'LIVE'];
 
+  late final LiveNotifier _liveNotifier;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    _liveNotifier = ref.read(liveProvider.notifier);
+    WidgetsBinding.instance.addObserver(this);
+    // App-level live polling: node status/graph need data on every tab,
+    // not just LIVE. Paused automatically when the app is backgrounded.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _liveNotifier.setActive(true);
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _liveNotifier.setActive(true);
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _liveNotifier.setActive(false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _liveNotifier.setActive(false);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final p = Theme.of(context).strata;
     final index = ref.watch(navigationIndexProvider);
 

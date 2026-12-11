@@ -196,14 +196,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                                       ],
                                     ),
                                   ),
-                                  Container(
-                                    width: 8,
-                                    height: 8,
-                                    decoration: BoxDecoration(
-                                      color: p.success,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
+                                  const LiveStatusPill(),
                                   const SizedBox(width: 4),
                                   Icon(Icons.chevron_right, color: p.muted),
                                 ],

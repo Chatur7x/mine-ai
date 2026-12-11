@@ -5,9 +5,10 @@ import '../data/live_repository.dart';
 import '../state/providers.dart';
 import '../theme.dart';
 import '../widgets/strata_widgets.dart';
+import '../widgets/waveform_chart.dart';
 
-/// Live-demo tab: polls the laptop API only while this tab is active.
-/// All networking/polling lives in [LiveNotifier].
+/// Live-demo tab. Polling is app-level (see AppShell); this tab only
+/// sets the endpoint and renders [LiveState].
 class LiveScreen extends ConsumerStatefulWidget {
   const LiveScreen({super.key});
 
@@ -25,9 +26,6 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _endpointController.text = ref.read(liveProvider).endpoint;
-      ref
-          .read(liveProvider.notifier)
-          .setActive(ref.read(navigationIndexProvider) == 2);
     });
   }
 
@@ -77,10 +75,6 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
     final p = Theme.of(context).strata;
     final state = ref.watch(liveProvider);
     final reading = state.reading;
-
-    ref.listen<int>(navigationIndexProvider, (_, index) {
-      ref.read(liveProvider.notifier).setActive(index == 2);
-    });
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -213,6 +207,25 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
                         _updatedText(reading),
                         style: TextStyle(color: p.muted, fontSize: 11),
                       ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              StrataCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'WAVEFORM',
+                      style: TextStyle(
+                        color: p.muted,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    WaveformChart(reading: reading),
                   ],
                 ),
               ),

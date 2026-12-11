@@ -1,9 +1,61 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/live_repository.dart';
 import '../data/models.dart';
 import '../features/probe_detail_screen.dart';
+import '../state/providers.dart';
 import '../theme.dart';
 import 'strata_widgets.dart';
+
+/// Live-stream health pill: OK / WARNING / CRITICAL from the latest
+/// reading's score vs threshold, or "No live data" when none is available.
+class LiveStatusPill extends ConsumerWidget {
+  const LiveStatusPill({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = Theme.of(context).strata;
+    final health = healthForReading(ref.watch(liveProvider).reading);
+    final (color, label) = switch (health) {
+      LiveHealth.ok => (p.success, health.label),
+      LiveHealth.warning => (p.gold, health.label),
+      LiveHealth.critical => (
+        Theme.of(context).colorScheme.error,
+        health.label,
+      ),
+      LiveHealth.unknown => (p.muted, health.label),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: p.surfaceAlt,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: p.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.6,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// Push the full-page device detail.
 void openProbeDetail(BuildContext context, Probe probe) {
@@ -99,21 +151,14 @@ class ProbeListRow extends StatelessWidget {
                   ],
                 ),
               ),
+              const LiveStatusPill(),
+              const SizedBox(width: 6),
               Icon(
                 isExpanded
                     ? Icons.keyboard_arrow_up
                     : Icons.keyboard_arrow_down,
                 size: 18,
                 color: p.muted,
-              ),
-              const SizedBox(width: 6),
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: p.success,
-                  shape: BoxShape.circle,
-                ),
               ),
             ],
           ),
@@ -161,22 +206,11 @@ class ProbeExpandedCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      Container(
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          color: p.success,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
+                      const LiveStatusPill(),
+                      const SizedBox(width: 8),
                       Text(
                         'Connected',
-                        style: TextStyle(
-                          color: p.success,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: TextStyle(color: p.muted, fontSize: 12),
                       ),
                     ],
                   ),
