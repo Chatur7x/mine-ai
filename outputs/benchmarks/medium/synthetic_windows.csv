@@ -1,0 +1,1563 @@
+SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.
+# No real field data was available.
+session,time_s,state,event,accel_ok,piezo_ok,confirmed,reason
+b041,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b041,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b041,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b041,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b041,3.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b041,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,8.25,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b041,8.5,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b041,8.75,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b041,9.0,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b041,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,14.25,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b041,14.5,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b041,14.75,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b041,15.0,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b041,15.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b041,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,20.25,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b041,20.5,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b041,20.75,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b041,21.0,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b041,21.25,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b041,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,26.25,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b041,26.5,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b041,26.75,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b041,27.0,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b041,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,32.25,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b041,32.5,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b041,32.75,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b041,33.0,ALERT,BREAK,yes,disabled,no,27 break-like windows in 10 minutes
+b041,33.25,ALERT,BREAK,yes,disabled,no,28 break-like windows in 10 minutes
+b041,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b041,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b042,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b042,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b042,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b042,3.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,8.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b042,8.5,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b042,8.75,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b042,9.0,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b042,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,14.25,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b042,14.5,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b042,14.75,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b042,15.0,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b042,15.25,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b042,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,20.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b042,20.5,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b042,20.75,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b042,21.0,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b042,21.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,26.25,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b042,26.5,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b042,26.75,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b042,27.0,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b042,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,32.25,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b042,32.5,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b042,32.75,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b042,33.0,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b042,33.25,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b042,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b042,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b043,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b043,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b043,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b043,3.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b043,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,8.25,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b043,8.5,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b043,8.75,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b043,9.0,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b043,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,14.25,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b043,14.5,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b043,14.75,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b043,15.0,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b043,15.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b043,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,20.25,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b043,20.5,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b043,20.75,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b043,21.0,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b043,21.25,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b043,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,26.25,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b043,26.5,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b043,26.75,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b043,27.0,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b043,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,32.25,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b043,32.5,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b043,32.75,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b043,33.0,ALERT,BREAK,yes,disabled,no,27 break-like windows in 10 minutes
+b043,33.25,ALERT,BREAK,yes,disabled,no,28 break-like windows in 10 minutes
+b043,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b043,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b044,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b044,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b044,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b044,3.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,8.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b044,8.5,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b044,8.75,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b044,9.0,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b044,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,14.25,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b044,14.5,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b044,14.75,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b044,15.0,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b044,15.25,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b044,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,20.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b044,20.5,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b044,20.75,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b044,21.0,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b044,21.25,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b044,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,26.25,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b044,26.5,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b044,26.75,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b044,27.0,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b044,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,32.25,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b044,32.5,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b044,32.75,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b044,33.0,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b044,33.25,ALERT,BREAK,yes,disabled,no,27 break-like windows in 10 minutes
+b044,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b044,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b045,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b045,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b045,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b045,3.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,8.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b045,8.5,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b045,8.75,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b045,9.0,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b045,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,14.25,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b045,14.5,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b045,14.75,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b045,15.0,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b045,15.25,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b045,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,20.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b045,20.5,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b045,20.75,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b045,21.0,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b045,21.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,26.25,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b045,26.5,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b045,26.75,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b045,27.0,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b045,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,32.25,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b045,32.5,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b045,32.75,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b045,33.0,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b045,33.25,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b045,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b045,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b046,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b046,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b046,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b046,3.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,8.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b046,8.5,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b046,8.75,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b046,9.0,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b046,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,14.25,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b046,14.5,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b046,14.75,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b046,15.0,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b046,15.25,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b046,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,20.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b046,20.5,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b046,20.75,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b046,21.0,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b046,21.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,26.25,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b046,26.5,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b046,26.75,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b046,27.0,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b046,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,32.25,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b046,32.5,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b046,32.75,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b046,33.0,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b046,33.25,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b046,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b046,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b047,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b047,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b047,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b047,3.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,8.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b047,8.5,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b047,8.75,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b047,9.0,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b047,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,14.25,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b047,14.5,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b047,14.75,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b047,15.0,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b047,15.25,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b047,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,20.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b047,20.5,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b047,20.75,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b047,21.0,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b047,21.25,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b047,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,26.25,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b047,26.5,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b047,26.75,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b047,27.0,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b047,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,32.25,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b047,32.5,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b047,32.75,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b047,33.0,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b047,33.25,ALERT,BREAK,yes,disabled,no,27 break-like windows in 10 minutes
+b047,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b047,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b048,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b048,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b048,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b048,3.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,8.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b048,8.5,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b048,8.75,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b048,9.0,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b048,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,14.25,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b048,14.5,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b048,14.75,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b048,15.0,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b048,15.25,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b048,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,20.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b048,20.5,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b048,20.75,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b048,21.0,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b048,21.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,26.25,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b048,26.5,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b048,26.75,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b048,27.0,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b048,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,32.25,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b048,32.5,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b048,32.75,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b048,33.0,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b048,33.25,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b048,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b048,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b049,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b049,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b049,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b049,3.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,8.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b049,8.5,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b049,8.75,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b049,9.0,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b049,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,14.25,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b049,14.5,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b049,14.75,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b049,15.0,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b049,15.25,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b049,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,20.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b049,20.5,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b049,20.75,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b049,21.0,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b049,21.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,26.25,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b049,26.5,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b049,26.75,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b049,27.0,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b049,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,32.25,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b049,32.5,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b049,32.75,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b049,33.0,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b049,33.25,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b049,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b049,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,0.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,0.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,0.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,0.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,1.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,1.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,1.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,1.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,2.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,2.25,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b050,2.5,WATCH,BREAK,yes,disabled,no,break-like accelerometer activity; piezo disabled
+b050,2.75,WATCH,BREAK,yes,disabled,no,3 break-like windows in 10 minutes
+b050,3.0,WATCH,BREAK,yes,disabled,no,4 break-like windows in 10 minutes
+b050,3.25,ALERT,BREAK,yes,disabled,no,5 break-like windows in 10 minutes
+b050,3.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,3.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,4.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,4.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,4.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,4.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,5.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,5.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,5.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,5.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,6.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,6.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,6.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,6.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,7.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,7.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,7.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,7.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,8.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,8.25,ALERT,BREAK,yes,disabled,no,6 break-like windows in 10 minutes
+b050,8.5,ALERT,BREAK,yes,disabled,no,7 break-like windows in 10 minutes
+b050,8.75,ALERT,BREAK,yes,disabled,no,8 break-like windows in 10 minutes
+b050,9.0,ALERT,BREAK,yes,disabled,no,9 break-like windows in 10 minutes
+b050,9.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,9.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,9.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,10.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,10.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,10.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,10.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,11.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,11.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,11.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,11.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,12.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,12.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,12.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,12.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,13.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,13.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,13.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,13.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,14.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,14.25,ALERT,BREAK,yes,disabled,no,10 break-like windows in 10 minutes
+b050,14.5,ALERT,BREAK,yes,disabled,no,11 break-like windows in 10 minutes
+b050,14.75,ALERT,BREAK,yes,disabled,no,12 break-like windows in 10 minutes
+b050,15.0,ALERT,BREAK,yes,disabled,no,13 break-like windows in 10 minutes
+b050,15.25,ALERT,BREAK,yes,disabled,no,14 break-like windows in 10 minutes
+b050,15.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,15.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,16.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,16.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,16.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,16.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,17.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,17.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,17.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,17.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,18.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,18.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,18.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,18.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,19.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,19.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,19.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,19.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,20.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,20.25,ALERT,BREAK,yes,disabled,no,15 break-like windows in 10 minutes
+b050,20.5,ALERT,BREAK,yes,disabled,no,16 break-like windows in 10 minutes
+b050,20.75,ALERT,BREAK,yes,disabled,no,17 break-like windows in 10 minutes
+b050,21.0,ALERT,BREAK,yes,disabled,no,18 break-like windows in 10 minutes
+b050,21.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,21.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,21.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,22.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,22.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,22.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,22.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,23.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,23.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,23.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,23.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,24.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,24.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,24.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,24.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,25.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,25.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,25.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,25.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,26.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,26.25,ALERT,BREAK,yes,disabled,no,19 break-like windows in 10 minutes
+b050,26.5,ALERT,BREAK,yes,disabled,no,20 break-like windows in 10 minutes
+b050,26.75,ALERT,BREAK,yes,disabled,no,21 break-like windows in 10 minutes
+b050,27.0,ALERT,BREAK,yes,disabled,no,22 break-like windows in 10 minutes
+b050,27.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,27.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,27.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,28.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,28.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,28.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,28.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,29.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,29.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,29.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,29.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,30.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,30.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,30.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,30.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,31.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,31.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,31.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,31.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,32.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,32.25,ALERT,BREAK,yes,disabled,no,23 break-like windows in 10 minutes
+b050,32.5,ALERT,BREAK,yes,disabled,no,24 break-like windows in 10 minutes
+b050,32.75,ALERT,BREAK,yes,disabled,no,25 break-like windows in 10 minutes
+b050,33.0,ALERT,BREAK,yes,disabled,no,26 break-like windows in 10 minutes
+b050,33.25,ALERT,BREAK,yes,disabled,no,27 break-like windows in 10 minutes
+b050,33.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,33.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,34.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,34.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,34.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,34.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,35.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,35.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,35.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,35.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,36.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,36.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,36.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,36.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,37.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,37.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,37.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,37.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,38.0,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,38.25,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,38.5,NORMAL,NONE,yes,disabled,no,no break-like activity detected
+b050,38.75,NORMAL,NONE,yes,disabled,no,no break-like activity detected

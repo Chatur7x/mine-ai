@@ -1,0 +1,50 @@
+{
+  "disclaimer": "SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.",
+  "source": "SYNTHETIC",
+  "no_real_field_data_available": true,
+  "lab_pretraining_succeeded": false,
+  "lab_datasets_used": [],
+  "lab_dataset_details": [],
+  "selected_version": "scratch",
+  "versions": {
+    "scratch": {
+      "model_path": "models\\benchmarks\\small\\cnn_from_scratch.keras",
+      "threshold": 0.97625333070755,
+      "validation": {
+        "threshold": 0.97625333070755,
+        "recall": 0.9,
+        "true_positive_windows": 54,
+        "positive_windows": 60,
+        "positive_window_runs": 12,
+        "positive_window_runs_caught": 12,
+        "false_alarms": 0,
+        "noise_hours": 0.0175,
+        "false_alarms_per_noise_hour": 0.0
+      }
+    }
+  },
+  "field_scale": [
+    0.0347900465130806,
+    0.024201499298214912,
+    0.017332101240754128
+  ],
+  "split_sessions": {
+    "train": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06"
+    ],
+    "validation": [
+      "s07",
+      "s08"
+    ],
+    "test": [
+      "s09",
+      "s10"
+    ]
+  },
+  "selection_rule": "Choose highest validation recall; if candidates are within 0.02 recall, choose fewer validation false alarms per noise hour; if still tied, prefer scratch for the CNN variant. TEST data is not used for selection."
+}

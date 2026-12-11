@@ -1,0 +1,183 @@
+SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.
+# No real field data was available.
+session,t_s,model,probability,status,severity
+b041,2.25,Model 1 RF,1.0,WATCH,WATCH
+b041,8.25,Model 1 RF,1.0,WATCH,WATCH
+b041,14.25,Model 1 RF,1.0,WATCH,WATCH
+b041,20.25,Model 1 RF,1.0,WATCH,WATCH
+b041,26.25,Model 1 RF,1.0,WATCH,WATCH
+b041,32.25,Model 1 RF,1.0,WATCH,WATCH
+b042,2.25,Model 1 RF,1.0,WATCH,WATCH
+b042,8.25,Model 1 RF,1.0,WATCH,WATCH
+b042,14.25,Model 1 RF,1.0,WATCH,WATCH
+b042,20.25,Model 1 RF,1.0,WATCH,WATCH
+b042,26.25,Model 1 RF,1.0,WATCH,WATCH
+b042,32.25,Model 1 RF,1.0,WATCH,WATCH
+b043,2.25,Model 1 RF,1.0,WATCH,WATCH
+b043,8.25,Model 1 RF,1.0,WATCH,WATCH
+b043,14.25,Model 1 RF,1.0,WATCH,WATCH
+b043,20.25,Model 1 RF,1.0,WATCH,WATCH
+b043,26.25,Model 1 RF,1.0,WATCH,WATCH
+b043,32.25,Model 1 RF,1.0,WATCH,WATCH
+b044,2.25,Model 1 RF,1.0,WATCH,WATCH
+b044,8.25,Model 1 RF,1.0,WATCH,WATCH
+b044,14.25,Model 1 RF,1.0,WATCH,WATCH
+b044,20.25,Model 1 RF,1.0,WATCH,WATCH
+b044,26.25,Model 1 RF,1.0,WATCH,WATCH
+b044,32.25,Model 1 RF,1.0,WATCH,WATCH
+b045,2.25,Model 1 RF,1.0,WATCH,WATCH
+b045,8.25,Model 1 RF,1.0,WATCH,WATCH
+b045,14.25,Model 1 RF,1.0,WATCH,WATCH
+b045,20.25,Model 1 RF,1.0,WATCH,WATCH
+b045,26.25,Model 1 RF,1.0,WATCH,WATCH
+b045,32.25,Model 1 RF,1.0,WATCH,WATCH
+b046,2.25,Model 1 RF,1.0,WATCH,WATCH
+b046,8.25,Model 1 RF,1.0,WATCH,WATCH
+b046,14.25,Model 1 RF,1.0,WATCH,WATCH
+b046,20.25,Model 1 RF,1.0,WATCH,WATCH
+b046,26.25,Model 1 RF,1.0,WATCH,WATCH
+b046,32.25,Model 1 RF,1.0,WATCH,WATCH
+b047,2.25,Model 1 RF,1.0,WATCH,WATCH
+b047,8.25,Model 1 RF,1.0,WATCH,WATCH
+b047,14.25,Model 1 RF,1.0,WATCH,WATCH
+b047,20.25,Model 1 RF,1.0,WATCH,WATCH
+b047,26.25,Model 1 RF,1.0,WATCH,WATCH
+b047,32.25,Model 1 RF,1.0,WATCH,WATCH
+b048,2.25,Model 1 RF,1.0,WATCH,WATCH
+b048,8.25,Model 1 RF,1.0,WATCH,WATCH
+b048,14.25,Model 1 RF,1.0,WATCH,WATCH
+b048,20.25,Model 1 RF,1.0,WATCH,WATCH
+b048,26.25,Model 1 RF,1.0,WATCH,WATCH
+b048,32.25,Model 1 RF,1.0,WATCH,WATCH
+b049,2.25,Model 1 RF,1.0,WATCH,WATCH
+b049,8.25,Model 1 RF,1.0,WATCH,WATCH
+b049,14.25,Model 1 RF,1.0,WATCH,WATCH
+b049,20.25,Model 1 RF,1.0,WATCH,WATCH
+b049,26.25,Model 1 RF,1.0,WATCH,WATCH
+b049,32.25,Model 1 RF,1.0,WATCH,WATCH
+b050,2.25,Model 1 RF,1.0,WATCH,WATCH
+b050,8.25,Model 1 RF,1.0,WATCH,WATCH
+b050,14.25,Model 1 RF,1.0,WATCH,WATCH
+b050,20.25,Model 1 RF,1.0,WATCH,WATCH
+b050,26.25,Model 1 RF,1.0,WATCH,WATCH
+b050,32.25,Model 1 RF,1.0,WATCH,WATCH
+b041,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b041,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b041,14.25,CNN from scratch (float),1.0,WATCH,WATCH
+b041,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b041,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b041,32.25,CNN from scratch (float),1.0,WATCH,WATCH
+b042,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b042,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b042,14.25,CNN from scratch (float),1.0,WATCH,WATCH
+b042,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b042,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b042,32.25,CNN from scratch (float),0.9999999403953552,WATCH,WATCH
+b043,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b043,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b043,14.25,CNN from scratch (float),1.0,WATCH,WATCH
+b043,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b043,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b043,32.25,CNN from scratch (float),1.0,WATCH,WATCH
+b044,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b044,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b044,14.25,CNN from scratch (float),1.0,WATCH,WATCH
+b044,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b044,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b044,32.25,CNN from scratch (float),1.0,WATCH,WATCH
+b045,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b045,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b045,14.25,CNN from scratch (float),0.9999999403953552,WATCH,WATCH
+b045,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b045,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b045,32.25,CNN from scratch (float),0.9999998807907104,WATCH,WATCH
+b046,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b046,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b046,14.5,CNN from scratch (float),0.9999934434890747,WATCH,WATCH
+b046,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b046,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b046,32.25,CNN from scratch (float),0.9999986886978149,WATCH,WATCH
+b047,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b047,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b047,14.25,CNN from scratch (float),1.0,WATCH,WATCH
+b047,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b047,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b047,32.25,CNN from scratch (float),1.0,WATCH,WATCH
+b048,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b048,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b048,14.25,CNN from scratch (float),0.9999996423721313,WATCH,WATCH
+b048,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b048,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b048,32.25,CNN from scratch (float),0.9999999403953552,WATCH,WATCH
+b049,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b049,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b049,14.25,CNN from scratch (float),1.0,WATCH,WATCH
+b049,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b049,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b049,32.25,CNN from scratch (float),1.0,WATCH,WATCH
+b050,2.25,CNN from scratch (float),1.0,WATCH,WATCH
+b050,8.25,CNN from scratch (float),1.0,WATCH,WATCH
+b050,14.25,CNN from scratch (float),1.0,WATCH,WATCH
+b050,20.25,CNN from scratch (float),1.0,WATCH,WATCH
+b050,26.25,CNN from scratch (float),1.0,WATCH,WATCH
+b050,32.25,CNN from scratch (float),1.0,WATCH,WATCH
+b041,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b041,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b041,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b041,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b041,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b041,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b042,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b042,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b042,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b042,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b042,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b042,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b043,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b043,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b043,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b043,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b043,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b043,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b044,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b044,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b044,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b044,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b044,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b044,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b045,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b045,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b045,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b045,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b045,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b045,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b046,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b046,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b046,14.5,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b046,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b046,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b046,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b047,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b047,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b047,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b047,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b047,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b047,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b048,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b048,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b048,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b048,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b048,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b048,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b049,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b049,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b049,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b049,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b049,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b049,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b050,2.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b050,8.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b050,14.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b050,20.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b050,26.25,CNN from scratch (int8),0.99609375,WATCH,WATCH
+b050,32.25,CNN from scratch (int8),0.99609375,WATCH,WATCH

@@ -1,0 +1,6 @@
+SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.
+# No real field data was available.
+model,threshold,recall,breaks_caught,break_count,false_alarms_per_noise_hour,selected
+CNN from scratch (float),0.9999966621398926,0.895,120,120,0.0,False
+CNN from scratch (int8),0.99609375,0.9316666666666666,120,120,0.0,True
+Model 1 RF,0.8609519204565643,0.89,120,120,0.0,False

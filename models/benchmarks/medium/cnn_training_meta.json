@@ -1,0 +1,90 @@
+{
+  "disclaimer": "SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.",
+  "source": "SYNTHETIC",
+  "no_real_field_data_available": true,
+  "lab_pretraining_succeeded": false,
+  "lab_datasets_used": [],
+  "lab_dataset_details": [],
+  "selected_version": "scratch",
+  "versions": {
+    "scratch": {
+      "model_path": "models\\benchmarks\\medium\\cnn_from_scratch.keras",
+      "threshold": 0.9971382021903992,
+      "validation": {
+        "threshold": 0.9971382021903992,
+        "recall": 0.9,
+        "true_positive_windows": 270,
+        "positive_windows": 300,
+        "positive_window_runs": 60,
+        "positive_window_runs_caught": 60,
+        "false_alarms": 0,
+        "noise_hours": 0.08750000000000002,
+        "false_alarms_per_noise_hour": 0.0
+      }
+    }
+  },
+  "field_scale": [
+    0.034216348081827164,
+    0.0237186960875988,
+    0.01674884371459484
+  ],
+  "split_sessions": {
+    "train": [
+      "b001",
+      "b002",
+      "b003",
+      "b004",
+      "b005",
+      "b006",
+      "b007",
+      "b008",
+      "b009",
+      "b010",
+      "b011",
+      "b012",
+      "b013",
+      "b014",
+      "b015",
+      "b016",
+      "b017",
+      "b018",
+      "b019",
+      "b020",
+      "b021",
+      "b022",
+      "b023",
+      "b024",
+      "b025",
+      "b026",
+      "b027",
+      "b028",
+      "b029",
+      "b030"
+    ],
+    "validation": [
+      "b031",
+      "b032",
+      "b033",
+      "b034",
+      "b035",
+      "b036",
+      "b037",
+      "b038",
+      "b039",
+      "b040"
+    ],
+    "test": [
+      "b041",
+      "b042",
+      "b043",
+      "b044",
+      "b045",
+      "b046",
+      "b047",
+      "b048",
+      "b049",
+      "b050"
+    ]
+  },
+  "selection_rule": "Choose highest validation recall; if candidates are within 0.02 recall, choose fewer validation false alarms per noise hour; if still tied, prefer scratch for the CNN variant. TEST data is not used for selection."
+}
