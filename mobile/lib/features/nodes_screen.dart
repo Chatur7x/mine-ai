@@ -70,10 +70,13 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 children: [
                   for (var i = 0; i < probes.length; i++) ...[
-                    ProbeListRow(
-                      probe: probes[i],
-                      isExpanded: probes[i].id == _expandedId,
-                      onTap: () => _toggleProbe(probes[i]),
+                    _StaggerItem(
+                      index: i,
+                      child: ProbeListRow(
+                        probe: probes[i],
+                        isExpanded: probes[i].id == _expandedId,
+                        onTap: () => _toggleProbe(probes[i]),
+                      ),
                     ),
                     if (i != probes.length - 1) const SizedBox(height: 12),
                   ],
@@ -95,6 +98,31 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Fade + rise entrance, staggered by list index (plays once on mount).
+class _StaggerItem extends StatelessWidget {
+  const _StaggerItem({required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 300 + index * 80),
+      curve: Curves.easeOut,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(
+          offset: Offset(0, 10 * (1 - t)),
+          child: child,
+        ),
+      ),
+      child: child,
     );
   }
 }

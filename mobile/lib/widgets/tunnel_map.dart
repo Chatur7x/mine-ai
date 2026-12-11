@@ -12,6 +12,25 @@ import '../theme.dart';
 const double tunnelMapSize = 360;
 const double tunnelMapHeight = 640;
 
+/// Which map is shown: the route schematic or the mine plan.
+enum MapKind { route, minePlan }
+
+/// Mine-plan world width (height shares [tunnelMapHeight]).
+const double tunnelPlanSize = 420;
+
+/// Device position in the selected map's coordinate space.
+Offset probePointFor(Probe probe, MapKind kind) {
+  return switch (kind) {
+    MapKind.route => Offset(probe.mapX, probe.mapY),
+    MapKind.minePlan => switch (probe.id) {
+      'p01' => const Offset(105, 430),
+      'p02' => const Offset(250, 290),
+      'p03' => const Offset(330, 150),
+      _ => const Offset(210, 320),
+    },
+  };
+}
+
 /// Map rendering variants cycled by the LAYERS control.
 enum TunnelMapStyle {
   /// Grid, primary route and all access branches.
@@ -35,6 +54,81 @@ Paint _stroke(Color color, double width) => Paint()
   ..strokeWidth = width
   ..strokeCap = StrokeCap.round
   ..strokeJoin = StrokeJoin.round;
+
+void _drawDashed(
+  Canvas canvas,
+  Path path,
+  Paint paint,
+  double dash,
+  double gap, {
+  double shift = 0,
+}) {
+  final cycle = dash + gap;
+  final offset = shift % cycle;
+  for (final metric in path.computeMetrics()) {
+    var distance = -offset;
+    while (distance < metric.length) {
+      final start = math.max(distance, 0.0);
+      final end = math.min(distance + dash, metric.length);
+      if (end > start) {
+        canvas.drawPath(metric.extractPath(start, end), paint);
+      }
+      distance += cycle;
+    }
+  }
+}
+
+/// Device number centred inside its marker disc.
+void _drawDeviceNumber(
+  Canvas canvas,
+  Probe probe,
+  Offset center,
+  StrataPalette palette,
+) {
+  final painter = TextPainter(
+    text: TextSpan(
+      text: '${probe.number}',
+      style: TextStyle(
+        color: palette.ink,
+        fontSize: 10,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+    textAlign: TextAlign.center,
+    textDirection: ui.TextDirection.ltr,
+  )..layout(maxWidth: 40);
+  painter.paint(
+    canvas,
+    Offset(center.dx - painter.width / 2, center.dy - painter.height / 2),
+  );
+}
+
+void _drawLabel(
+  Canvas canvas,
+  String text,
+  Offset pos,
+  Color color, {
+  double size = 9,
+  double angle = 0,
+}) {
+  final painter = TextPainter(
+    text: TextSpan(
+      text: text,
+      style: TextStyle(
+        color: color,
+        fontSize: size,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.8,
+      ),
+    ),
+    textDirection: ui.TextDirection.ltr,
+  )..layout(maxWidth: 240);
+  canvas.save();
+  canvas.translate(pos.dx, pos.dy);
+  if (angle != 0) canvas.rotate(angle);
+  painter.paint(canvas, Offset.zero);
+  canvas.restore();
+}
 
 class TunnelMapPainter extends CustomPainter {
   TunnelMapPainter({
@@ -68,41 +162,10 @@ class TunnelMapPainter extends CustomPainter {
     double dash,
     double gap, {
     double shift = 0,
-  }) {
-    final cycle = dash + gap;
-    final offset = shift % cycle;
-    for (final metric in path.computeMetrics()) {
-      var distance = -offset;
-      while (distance < metric.length) {
-        final start = math.max(distance, 0.0);
-        final end = math.min(distance + dash, metric.length);
-        if (end > start) {
-          canvas.drawPath(metric.extractPath(start, end), paint);
-        }
-        distance += cycle;
-      }
-    }
-  }
+  }) => _drawDashed(canvas, path, paint, dash, gap, shift: shift);
 
-  /// Device number centred inside its marker disc.
-  void _number(Canvas canvas, Probe probe, Offset center) {
-    final painter = TextPainter(
-      text: TextSpan(
-        text: '${probe.number}',
-        style: TextStyle(
-          color: palette.ink,
-          fontSize: 10,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      textAlign: TextAlign.center,
-      textDirection: ui.TextDirection.ltr,
-    )..layout(maxWidth: 40);
-    painter.paint(
-      canvas,
-      Offset(center.dx - painter.width / 2, center.dy - painter.height / 2),
-    );
-  }
+  void _number(Canvas canvas, Probe probe, Offset center) =>
+      _drawDeviceNumber(canvas, probe, center, palette);
 
   void _chevron(Canvas canvas, Offset center, double angle) {
     canvas.save();
@@ -278,6 +341,235 @@ class TunnelMapPainter extends CustomPainter {
   }
 }
 
+/// Top-down mine plan: level drifts at LV 280/260/240, crosscuts, a
+/// zigzag ramp, vent raise and stope blocks. Device markers sit on
+/// their levels; the selected device's level is highlighted.
+class MinePlanPainter extends CustomPainter {
+  MinePlanPainter({
+    required this.probes,
+    required this.selectedId,
+    required this.palette,
+    required this.pulse,
+    this.style = TunnelMapStyle.standard,
+  });
+
+  final List<Probe> probes;
+  final String? selectedId;
+  final StrataPalette palette;
+  final Animation<double> pulse;
+  final TunnelMapStyle style;
+
+  static const _levels = [150.0, 290.0, 430.0];
+  static const _crosscuts = [110.0, 250.0, 330.0];
+  static const _stopes = [
+    Rect.fromLTWH(150, 114, 66, 24),
+    Rect.fromLTWH(262, 114, 58, 24),
+    Rect.fromLTWH(124, 254, 62, 24),
+    Rect.fromLTWH(296, 254, 52, 24),
+    Rect.fromLTWH(176, 394, 68, 24),
+    Rect.fromLTWH(282, 394, 52, 24),
+  ];
+  static const _rampPoints = [
+    Offset(66, 566),
+    Offset(150, 500),
+    Offset(110, 430),
+    Offset(190, 360),
+    Offset(250, 290),
+    Offset(210, 210),
+    Offset(180, 140),
+    Offset(150, 84),
+  ];
+
+  double? get _selectedLevelY => switch (selectedId) {
+    'p01' => 430.0,
+    'p02' => 290.0,
+    'p03' => 150.0,
+    _ => null,
+  };
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / tunnelPlanSize, size.height / tunnelMapHeight);
+    final t = pulse.value;
+    final selectedY = _selectedLevelY;
+    final minimal = style == TunnelMapStyle.minimal;
+    final focus = style == TunnelMapStyle.focus;
+
+    // Level boundary (dashed).
+    if (!minimal) {
+      final boundary = Path()
+        ..addRRect(
+          RRect.fromRectAndRadius(
+            const Rect.fromLTWH(28, 36, 364, 568),
+            const Radius.circular(16),
+          ),
+        );
+      _drawDashed(
+        canvas,
+        boundary,
+        _stroke(palette.mapAccessDash, 2),
+        7,
+        6,
+        shift: t * 13,
+      );
+    }
+
+    // Stope blocks above each drift.
+    if (!minimal) {
+      final fillAlpha = focus ? 0.12 : 0.24;
+      for (final rect in _stopes) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(rect, const Radius.circular(3)),
+          Paint()..color = palette.gold.withValues(alpha: fillAlpha),
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(rect, const Radius.circular(3)),
+          _stroke(palette.gold.withValues(alpha: 0.65), 1.2),
+        );
+      }
+    }
+
+    // Drifts and crosscuts as pale tunnel bands.
+    Paint tunnelPaint(double? levelY) {
+      final highlighted = levelY != null && levelY == selectedY;
+      final alpha = highlighted ? 1.0 : (focus ? 0.35 : 1.0);
+      return _stroke(palette.mapTunnel.withValues(alpha: alpha), 20);
+    }
+
+    for (final y in _levels) {
+      if (minimal && y != selectedY) continue;
+      canvas.drawLine(Offset(70, y), Offset(350, y), tunnelPaint(y));
+    }
+    for (final x in _crosscuts) {
+      canvas.drawLine(
+        Offset(x, 150),
+        Offset(x, 430),
+        _stroke(palette.mapTunnel.withValues(alpha: focus ? 0.5 : 1.0), 16),
+      );
+    }
+    // Highlight the selected device's level.
+    if (selectedY != null) {
+      canvas.drawLine(
+        Offset(70, selectedY),
+        Offset(350, selectedY),
+        _stroke(palette.accent.withValues(alpha: 0.85), 20),
+      );
+    }
+
+    // Ramp zigzag with an animated gold centreline.
+    final ramp = Path();
+    for (var i = 0; i < _rampPoints.length; i++) {
+      if (i == 0) {
+        ramp.moveTo(_rampPoints[i].dx, _rampPoints[i].dy);
+      } else {
+        ramp.lineTo(_rampPoints[i].dx, _rampPoints[i].dy);
+      }
+    }
+    canvas.drawPath(
+      ramp,
+      _stroke(palette.mapAccess.withValues(alpha: minimal ? 0.6 : 1.0), 16),
+    );
+    _drawDashed(
+      canvas,
+      ramp,
+      _stroke(palette.gold.withValues(alpha: 0.8), 2.5),
+      7,
+      6,
+      shift: t * 39,
+    );
+
+    // Vent raise on the east boundary.
+    if (!minimal) {
+      for (final x in [356.0, 368.0]) {
+        canvas.drawLine(
+          Offset(x, 86),
+          Offset(x, 430),
+          _stroke(palette.accent, 3),
+        );
+      }
+    }
+
+    // Animated gold centrelines on the drifts.
+    if (!minimal) {
+      for (final y in _levels) {
+        final line = Path()
+          ..moveTo(74, y)
+          ..lineTo(346, y);
+        _drawDashed(
+          canvas,
+          line,
+          _stroke(palette.gold.withValues(alpha: 0.55), 2),
+          7,
+          6,
+          shift: t * 26,
+        );
+      }
+    }
+
+    if (!minimal) {
+      _drawLabel(
+        canvas,
+        'LV 280',
+        const Offset(70, 130),
+        palette.muted,
+        size: 10,
+      );
+      _drawLabel(
+        canvas,
+        'LV 260',
+        const Offset(70, 270),
+        palette.muted,
+        size: 10,
+      );
+      _drawLabel(
+        canvas,
+        'LV 240',
+        const Offset(70, 410),
+        palette.muted,
+        size: 10,
+      );
+      _drawLabel(canvas, 'VENT RAISE', const Offset(248, 66), palette.muted);
+      _drawLabel(
+        canvas,
+        'RAMP',
+        const Offset(92, 522),
+        palette.gold,
+        angle: -0.62,
+      );
+      _drawLabel(canvas, 'NORTH ACCESS', const Offset(70, 588), palette.muted);
+      _drawLabel(canvas, 'EAST GALLERY', const Offset(272, 456), palette.muted);
+    }
+
+    // Device markers on their levels, selected gets the pulse ring.
+    for (final probe in probes) {
+      final point = probePointFor(probe, MapKind.minePlan);
+      if (probe.id == selectedId) {
+        canvas.drawCircle(point, 14, _stroke(palette.accentSoft, 2.5));
+        canvas.drawCircle(
+          point,
+          14 + 12 * t,
+          _stroke(palette.accentSoft.withValues(alpha: (1 - t) * 0.55), 2.5),
+        );
+      }
+      canvas.drawCircle(point, 10, Paint()..color = palette.gold);
+      canvas.drawCircle(point, 10, _stroke(palette.ink, 1.8));
+      _drawDeviceNumber(canvas, probe, point, palette);
+    }
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(MinePlanPainter oldDelegate) {
+    return oldDelegate.probes != probes ||
+        oldDelegate.selectedId != selectedId ||
+        oldDelegate.style != style ||
+        oldDelegate.pulse.value != pulse.value ||
+        oldDelegate.palette.background != palette.background;
+  }
+}
+
 /// Pannable + pinch-zoomable tunnel map with animated zoom transitions.
 ///
 /// - Drag to pan, pinch (or the +/- controls) to zoom, FIT button resets.
@@ -293,6 +585,7 @@ class InteractiveTunnelMap extends StatefulWidget {
     required this.onProbeTap,
     this.onFit,
     this.style = TunnelMapStyle.standard,
+    this.kind = MapKind.route,
     this.showControls = true,
     this.showCompass = true,
     this.focusProbe,
@@ -302,6 +595,9 @@ class InteractiveTunnelMap extends StatefulWidget {
   final String? selectedId;
   final ValueChanged<Probe> onProbeTap;
   final TunnelMapStyle style;
+
+  /// Which map geometry to render (route schematic or mine plan).
+  final MapKind kind;
 
   /// Called after a fit/reset (parent clears its focus stage).
   final VoidCallback? onFit;
@@ -314,7 +610,7 @@ class InteractiveTunnelMap extends StatefulWidget {
 }
 
 class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   final TransformationController _controller = TransformationController();
   late final AnimationController _anim = AnimationController(
     vsync: this,
@@ -326,7 +622,9 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
   );
   Animation<Matrix4>? _matrixAnim;
   Size? _viewport;
+  Size? _appliedViewport;
   bool _initialApplied = false;
+  bool _initialSettled = false;
 
   @override
   void initState() {
@@ -335,19 +633,46 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
       final anim = _matrixAnim;
       if (mounted && anim != null) _controller.value = anim.value;
     });
+    _anim.addStatusListener((status) {
+      if (status == AnimationStatus.completed) _initialSettled = true;
+    });
     _pulse.repeat();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // If the initial fit animation never ran (e.g. launched behind the
+    // lock screen), re-apply it once the app is visible again.
+    if (state == AppLifecycleState.resumed && !_initialSettled) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _viewport == null) return;
+        final focus = widget.focusProbe;
+        if (focus != null) {
+          _applyFocus(focus);
+        } else {
+          _animateTo(_fitMatrix());
+        }
+      });
+    }
   }
 
   @override
   void didUpdateWidget(InteractiveTunnelMap oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.focusProbe?.id != widget.focusProbe?.id) {
+    if (oldWidget.focusProbe?.id != widget.focusProbe?.id ||
+        oldWidget.kind != widget.kind) {
       _initialApplied = false;
     }
   }
 
+  double get _worldWidth =>
+      widget.kind == MapKind.minePlan ? tunnelPlanSize : tunnelMapSize;
+  double get _worldHeight => tunnelMapHeight;
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _pulse.dispose();
     _anim.dispose();
     _controller.dispose();
@@ -357,7 +682,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
   double get _fitScale {
     final v = _viewport;
     if (v == null || v.isEmpty) return 1;
-    return math.min(v.width / tunnelMapSize, v.height / tunnelMapHeight);
+    return math.min(v.width / _worldWidth, v.height / _worldHeight);
   }
 
   double get _currentScale {
@@ -368,8 +693,8 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
   Matrix4 _fitMatrix() {
     final v = _viewport!;
     final scale = _fitScale;
-    final tx = (v.width - tunnelMapSize * scale) / 2;
-    final ty = (v.height - tunnelMapHeight * scale) / 2;
+    final tx = (v.width - _worldWidth * scale) / 2;
+    final ty = (v.height - _worldHeight * scale) / 2;
     return Matrix4.identity()
       ..translateByDouble(tx, ty, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1);
@@ -377,9 +702,10 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
 
   Matrix4 _focusMatrix(Probe probe, double factor, {double dy = 0}) {
     final v = _viewport!;
+    final point = probePointFor(probe, widget.kind);
     final scale = (_fitScale * factor).clamp(_fitScale, 4.0);
-    final tx = v.width / 2 - probe.mapX * scale;
-    final ty = v.height / 2 + dy - probe.mapY * scale;
+    final tx = v.width / 2 - point.dx * scale;
+    final ty = v.height / 2 + dy - point.dy * scale;
     return Matrix4.identity()
       ..translateByDouble(tx, ty, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1);
@@ -434,7 +760,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
     // ~36px on screen at any zoom.
     var nearestDistance = 36.0 / _currentScale;
     for (final probe in widget.probes) {
-      final distance = (Offset(probe.mapX, probe.mapY) - pos).distance;
+      final distance = (probePointFor(probe, widget.kind) - pos).distance;
       if (distance < nearestDistance) {
         nearestDistance = distance;
         nearest = probe;
@@ -449,6 +775,13 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
     return LayoutBuilder(
       builder: (context, constraints) {
         _viewport = constraints.biggest;
+        // Viewport changed after the initial fit (e.g. launched behind
+        // the lock screen at a provisional size): fit again for real.
+        if (_initialApplied &&
+            _appliedViewport != null &&
+            constraints.biggest != _appliedViewport) {
+          _initialApplied = false;
+        }
         if (!_initialApplied) {
           _initialApplied = true;
           // Second frame: the first post-frame can run before the sheet
@@ -457,6 +790,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
           WidgetsBinding.instance.addPostFrameCallback((_) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!mounted || _viewport == null) return;
+              _appliedViewport = _viewport;
               final focus = widget.focusProbe;
               if (focus != null) {
                 _applyFocus(focus);
@@ -484,18 +818,26 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
                 behavior: HitTestBehavior.opaque,
                 onTapUp: _handleTap,
                 child: SizedBox(
-                  width: tunnelMapSize,
-                  height: tunnelMapHeight,
+                  width: _worldWidth,
+                  height: _worldHeight,
                   child: AnimatedBuilder(
                     animation: _pulse,
                     builder: (context, _) => CustomPaint(
-                      painter: TunnelMapPainter(
-                        probes: widget.probes,
-                        selectedId: widget.selectedId,
-                        palette: palette,
-                        pulse: _pulse,
-                        style: widget.style,
-                      ),
+                      painter: widget.kind == MapKind.minePlan
+                          ? MinePlanPainter(
+                              probes: widget.probes,
+                              selectedId: widget.selectedId,
+                              palette: palette,
+                              pulse: _pulse,
+                              style: widget.style,
+                            )
+                          : TunnelMapPainter(
+                              probes: widget.probes,
+                              selectedId: widget.selectedId,
+                              palette: palette,
+                              pulse: _pulse,
+                              style: widget.style,
+                            ),
                     ),
                   ),
                 ),

@@ -28,6 +28,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
   String? _focusedId;
 
   TunnelMapStyle _style = TunnelMapStyle.standard;
+  MapKind _kind = MapKind.route;
 
   void _cycleStyle() {
     setState(
@@ -77,6 +78,13 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
             ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+          child: _MapKindToggle(
+            selected: _kind,
+            onChanged: (kind) => setState(() => _kind = kind),
+          ),
+        ),
         Expanded(
           child: probesAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
@@ -94,6 +102,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                     probes: probes,
                     selectedId: selected?.id,
                     style: _style,
+                    kind: _kind,
                     onProbeTap: _onProbeTap,
                     onFit: () {
                       if (_focusedId != null) {
@@ -118,9 +127,15 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _LegendLine(color: p.accent, label: 'PRIMARY'),
-                        const SizedBox(width: 12),
-                        _LegendLine(color: p.gold, label: 'ACCESS'),
+                        if (_kind == MapKind.route) ...[
+                          _LegendLine(color: p.accent, label: 'PRIMARY'),
+                          const SizedBox(width: 12),
+                          _LegendLine(color: p.gold, label: 'ACCESS'),
+                        ] else ...[
+                          _LegendLine(color: p.mapAccess, label: 'DRIFT'),
+                          const SizedBox(width: 12),
+                          _LegendLine(color: p.gold, label: 'STOPE'),
+                        ],
                         const SizedBox(width: 10),
                         Container(width: 1, height: 14, color: p.border),
                         Tooltip(
@@ -210,6 +225,66 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Route schematic <-> mine plan switcher.
+class _MapKindToggle extends StatelessWidget {
+  const _MapKindToggle({required this.selected, required this.onChanged});
+
+  final MapKind selected;
+  final ValueChanged<MapKind> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Theme.of(context).strata;
+    Widget segment(MapKind kind, String label) {
+      final active = selected == kind;
+      return Expanded(
+        child: Semantics(
+          label: label,
+          selected: active,
+          button: true,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: () => onChanged(kind),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              padding: const EdgeInsets.symmetric(vertical: 7),
+              decoration: BoxDecoration(
+                color: active ? p.accentSoft : Colors.transparent,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                label,
+                style: TextStyle(
+                  color: active ? p.accent : p.muted,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: p.border),
+      ),
+      child: Row(
+        children: [
+          segment(MapKind.route, 'Route'),
+          segment(MapKind.minePlan, 'Mine Plan'),
+        ],
+      ),
     );
   }
 }

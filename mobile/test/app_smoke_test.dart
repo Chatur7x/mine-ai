@@ -6,6 +6,7 @@ import 'package:stratawatch/data/probe_repository.dart';
 import 'package:stratawatch/main.dart';
 import 'package:stratawatch/state/providers.dart';
 import 'package:stratawatch/theme.dart';
+import 'package:stratawatch/widgets/tunnel_map.dart';
 import 'package:stratawatch/widgets/waveform_chart.dart';
 
 void main() {
@@ -74,5 +75,24 @@ void main() {
     );
     await tester.pump();
     expect(find.text('No live prediction yet'), findsOneWidget);
+  });
+
+  testWidgets('mine plan map renders and fits', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: strataLightTheme(),
+        home: Scaffold(
+          body: InteractiveTunnelMap(
+            probes: DemoProbeSource.demoProbes,
+            selectedId: 'p02',
+            kind: MapKind.minePlan,
+            onProbeTap: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(InteractiveTunnelMap), findsOneWidget);
   });
 }

@@ -17,6 +17,7 @@ class StrataPalette extends ThemeExtension<StrataPalette> {
     required this.mapGrid,
     required this.mapAccess,
     required this.mapAccessDash,
+    required this.mapTunnel,
   });
 
   final Color background;
@@ -32,6 +33,7 @@ class StrataPalette extends ThemeExtension<StrataPalette> {
   final Color mapGrid;
   final Color mapAccess;
   final Color mapAccessDash;
+  final Color mapTunnel;
 
   static const light = StrataPalette(
     background: Color(0xFFF7F3E9),
@@ -47,6 +49,7 @@ class StrataPalette extends ThemeExtension<StrataPalette> {
     mapGrid: Color(0xFFEAE4D9),
     mapAccess: Color(0xFFCFC8BA),
     mapAccessDash: Color(0xFFB9AEC9),
+    mapTunnel: Color(0xFFEFE9DC),
   );
 
   static const dark = StrataPalette(
@@ -63,6 +66,7 @@ class StrataPalette extends ThemeExtension<StrataPalette> {
     mapGrid: Color(0xFF302D3B),
     mapAccess: Color(0xFF4A4658),
     mapAccessDash: Color(0xFF8E85A8),
+    mapTunnel: Color(0xFF333044),
   );
 
   @override
@@ -80,6 +84,7 @@ class StrataPalette extends ThemeExtension<StrataPalette> {
     Color? mapGrid,
     Color? mapAccess,
     Color? mapAccessDash,
+    Color? mapTunnel,
   }) {
     return StrataPalette(
       background: background ?? this.background,
@@ -95,6 +100,7 @@ class StrataPalette extends ThemeExtension<StrataPalette> {
       mapGrid: mapGrid ?? this.mapGrid,
       mapAccess: mapAccess ?? this.mapAccess,
       mapAccessDash: mapAccessDash ?? this.mapAccessDash,
+      mapTunnel: mapTunnel ?? this.mapTunnel,
     );
   }
 
@@ -116,6 +122,7 @@ class StrataPalette extends ThemeExtension<StrataPalette> {
       mapGrid: c(mapGrid, other.mapGrid),
       mapAccess: c(mapAccess, other.mapAccess),
       mapAccessDash: c(mapAccessDash, other.mapAccessDash),
+      mapTunnel: c(mapTunnel, other.mapTunnel),
     );
   }
 }

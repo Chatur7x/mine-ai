@@ -57,20 +57,27 @@ class WaveformChart extends StatelessWidget {
         SizedBox(
           height: height,
           width: double.infinity,
-          child: hasData
-              ? CustomPaint(
-                  painter: _WaveformPainter(
-                    series: series,
-                    gridColor: p.mapGrid,
-                    zeroColor: p.border,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: hasData
+                ? SizedBox.expand(
+                    key: const ValueKey('waveform-data'),
+                    child: CustomPaint(
+                      painter: _WaveformPainter(
+                        series: series,
+                        gridColor: p.mapGrid,
+                        zeroColor: p.border,
+                      ),
+                    ),
+                  )
+                : Center(
+                    key: const ValueKey('waveform-empty'),
+                    child: Text(
+                      'No live prediction yet',
+                      style: TextStyle(color: p.muted, fontSize: 11),
+                    ),
                   ),
-                )
-              : Center(
-                  child: Text(
-                    'No live prediction yet',
-                    style: TextStyle(color: p.muted, fontSize: 11),
-                  ),
-                ),
+          ),
         ),
       ],
     );
