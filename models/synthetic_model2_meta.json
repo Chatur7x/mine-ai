@@ -3,21 +3,21 @@
   "source": "SYNTHETIC",
   "no_real_field_data_available": true,
   "scale": [
-    0.051433730870485306,
-    0.033851828426122665,
-    0.020431840792298317
+    0.0347900465130806,
+    0.024201499298214912,
+    0.017332101240754128
   ],
-  "threshold": 0.94921875,
+  "threshold": 0.97265625,
   "selected_version": "scratch",
   "int8_validation": {
-    "threshold": 0.94921875,
+    "threshold": 0.97265625,
     "recall": 0.9,
     "true_positive_windows": 54,
     "positive_windows": 60,
     "positive_window_runs": 12,
     "positive_window_runs_caught": 12,
     "false_alarms": 0,
-    "noise_hours": 0.004166666666666667,
+    "noise_hours": 0.0175,
     "false_alarms_per_noise_hour": 0.0
   },
   "lab_datasets_used": [],

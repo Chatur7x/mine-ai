@@ -17,11 +17,11 @@ from features import bandpass
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = Path(os.environ.get(
     "MINE_AI_API_MODEL",
-    ROOT / "models" / "benchmarks" / "large" / "synthetic_model2_cnn_int8.tflite",
+    ROOT / "models" / "synthetic_model2_cnn_int8.tflite",
 ))
 META_PATH = Path(os.environ.get(
     "MINE_AI_API_META",
-    ROOT / "models" / "benchmarks" / "large" / "synthetic_model2_meta.json",
+    ROOT / "models" / "synthetic_model2_meta.json",
 ))
 DISCLAIMER = "SYNTHETIC DEMO ONLY. Not field validated. Not for safety decisions."
 
@@ -61,6 +61,7 @@ FIELD_SCALE = np.asarray(MODEL_META["scale"], dtype=np.float32)
 THRESHOLD = float(MODEL_META["threshold"])
 INTERPRETER_LOCK = Lock()
 app = FastAPI(title="Synthetic Rock Activity Model API", docs_url=None, redoc_url=None)
+LATEST_LIVE_RESULT = None
 
 
 @app.get("/health")
@@ -69,15 +70,24 @@ def health():
             "disclaimer": DISCLAIMER}
 
 
-@app.post("/v1/demo/predict")
-def predict(request: PredictRequest):
-    if request.sample_rate_hz != FS:
-        raise HTTPException(status_code=422, detail=f"sample_rate_hz must be {FS} for this demo model")
-    values = np.asarray(request.samples, dtype=np.float32)
+@app.get("/v1/live/latest")
+def live_latest():
+    if LATEST_LIVE_RESULT is None:
+        return {"status": "WAITING", "score": None, "threshold": THRESHOLD,
+                "piezo_raw": None, "piezo_reported_peak_frequency": None,
+                "data_source": "SYNTHETIC", "disclaimer": DISCLAIMER}
+    return LATEST_LIVE_RESULT
+
+
+def predict_samples(samples, sample_rate_hz=FS):
+    """Run the saved synthetic CNN on one in-memory accelerometer window."""
+    if sample_rate_hz != FS:
+        raise ValueError(f"sample_rate_hz must be {FS} for this demo model")
+    values = np.asarray(samples, dtype=np.float32)
     if values.shape != (WIN, 3):
-        raise HTTPException(status_code=422, detail=f"samples must have shape ({WIN}, 3)")
+        raise ValueError(f"samples must have shape ({WIN}, 3)")
     if not np.isfinite(values).all():
-        raise HTTPException(status_code=422, detail="samples must contain only finite numbers")
+        raise ValueError("samples must contain only finite numbers")
 
     prepared = bandpass(values - values.mean(axis=0), *BAND_ALL)
     prepared = (prepared / FIELD_SCALE).astype(np.float32)[None, ...]
@@ -99,3 +109,11 @@ def predict(request: PredictRequest):
         "data_source": "SYNTHETIC",
         "disclaimer": DISCLAIMER,
     }
+
+
+@app.post("/v1/demo/predict")
+def predict(request: PredictRequest):
+    try:
+        return predict_samples(request.samples, request.sample_rate_hz)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

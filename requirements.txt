@@ -6,3 +6,4 @@ joblib
 tensorflow
 pytest
 openpyxl
+pyserial

@@ -23,5 +23,16 @@ GOOGLE CLOUD RUN
 API ROUTES
 GET /health returns readiness, model name, synthetic source, and disclaimer.
 POST /v1/demo/predict returns score, threshold, event_like, and NORMAL/WATCH status. It rejects non-1000-Hz input, wrong shapes, and non-finite values.
+GET /v1/live/latest returns the most recent ESP32 serial prediction when the laptop runner was started with --serve.
+
+LIVE ESP32 + ANDROID DEMO (INFERENCE RUNS ON THE LAPTOP)
+1. Install the live dependencies once: .venv312\Scripts\python.exe -m pip install -r requirements-live.txt
+2. Connect the ESP32 to the laptop, close Serial Monitor, then run: .venv312\Scripts\python.exe live_esp32.py --port COM7 --serve
+3. Put the Android phone and laptop on the same Wi-Fi. Allow inbound TCP port 8080 in the laptop firewall for the private network.
+4. Find the laptop's LAN IPv4 address, then run the Android app with:
+   flutter run --dart-define=API_BASE_URL=http://LAPTOP_LAN_IP:8080
+5. Open LIVE. The phone displays the latest laptop inference; the Python process still reads COM7 and runs the model.
+
+The live serial mapping uses columns 4-6 (linAx, linAy, linAz) as the model input. Piezo and latestPeakFreq are shown as telemetry only. The ESP32 line has no device timestamp, so host serial delivery rate is only an approximation. Outputs remain synthetic-model experiments, not field detection or safety results.
 
 The service loads the model once at startup. The endpoint includes no training route and no HTML frontend. The benchmark model was trained only on generated data; field inference requires real sensor sample-rate, units, mounting, and labeled field sessions to be verified first.

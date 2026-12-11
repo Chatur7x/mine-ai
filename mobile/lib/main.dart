@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'features/nodes_screen.dart';
+import 'features/route_screen.dart';
+import 'features/live_screen.dart';
+import 'state/providers.dart';
+import 'theme.dart';
+
+void main() {
+  runApp(const ProviderScope(child: UrfsApp()));
+}
+
+class UrfsApp extends ConsumerWidget {
+  const UrfsApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp(
+      title: 'URFS Monitoring',
+      debugShowCheckedModeBanner: false,
+      theme: strataLightTheme(),
+      darkTheme: strataDarkTheme(),
+      themeMode: ref.watch(themeModeProvider),
+      home: const AppShell(),
+    );
+  }
+}
+
+/// Floating bottom navigation (Map / Devices / Live).
+/// IndexedStack keeps each screen — including the map camera —
+/// alive while switching tabs.
+class AppShell extends ConsumerWidget {
+  const AppShell({super.key});
+
+  static const _destinations = ['MAP', 'DEVICES', 'LIVE'];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = Theme.of(context).strata;
+    final index = ref.watch(navigationIndexProvider);
+
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: IndexedStack(
+          index: index,
+          children: const [RouteScreen(), NodesScreen(), LiveScreen()],
+        ),
+      ),
+      bottomNavigationBar: Container(
+        color: Colors.transparent,
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: Container(
+          decoration: BoxDecoration(
+            color: p.surface,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: p.border),
+            boxShadow: [
+              BoxShadow(
+                color: p.ink.withValues(alpha: 0.06),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              for (var i = 0; i < _destinations.length; i++)
+                Expanded(
+                  child: Semantics(
+                    label: _destinations[i].toLowerCase(),
+                    selected: i == index,
+                    button: true,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(18),
+                      onTap: () =>
+                          ref.read(navigationIndexProvider.notifier).state = i,
+                      child: Container(
+                        margin: const EdgeInsets.all(6),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        decoration: BoxDecoration(
+                          color: i == index ? p.surfaceAlt : Colors.transparent,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              _destinations[i],
+                              style: TextStyle(
+                                color: i == index ? p.accent : p.muted,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1.0,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Container(
+                              width: 5,
+                              height: 5,
+                              decoration: BoxDecoration(
+                                color: i == index ? p.gold : p.border,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

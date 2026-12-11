@@ -6,7 +6,5 @@
 !api/
 !api/app.py
 !models/
-!models/benchmarks/
-!models/benchmarks/large/
-!models/benchmarks/large/synthetic_model2_cnn_int8.tflite
-!models/benchmarks/large/synthetic_model2_meta.json
+!models/synthetic_model2_cnn_int8.tflite
+!models/synthetic_model2_meta.json
