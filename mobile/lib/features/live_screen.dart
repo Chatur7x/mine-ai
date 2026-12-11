@@ -54,9 +54,22 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
     final unixS = reading?.updatedAtUnixS;
     if (unixS == null) return 'No live prediction yet';
     final t = DateTime.fromMillisecondsSinceEpoch(unixS * 1000).toLocal();
+    final diffS = DateTime.now().difference(t).inSeconds;
+    if (diffS < 5) return 'Just now';
+    if (diffS < 60) return '$diffS seconds ago';
+    if (diffS < 3600) return '${diffS ~/ 60} minutes ago';
     String two(int v) => v.toString().padLeft(2, '0');
     return '${t.year}-${two(t.month)}-${two(t.day)} '
         '${two(t.hour)}:${two(t.minute)}:${two(t.second)}';
+  }
+
+  Color _statusColor(BuildContext context, LiveReading? reading) {
+    final p = Theme.of(context).strata;
+    return switch (reading?.status) {
+      'WATCH' => p.gold,
+      'NORMAL' => p.success,
+      _ => p.accent,
+    };
   }
 
   @override
@@ -142,7 +155,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
                         Text(
                           reading?.status ?? 'WAITING',
                           style: TextStyle(
-                            color: p.accent,
+                            color: _statusColor(context, reading),
                             fontWeight: FontWeight.w800,
                           ),
                         ),

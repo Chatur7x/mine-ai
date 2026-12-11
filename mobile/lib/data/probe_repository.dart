@@ -40,16 +40,16 @@ class DemoProbeSource implements ProbeSource {
       code: 'P-01',
       name: 'North Face',
       location: 'North access spur',
-      mapX: 46,
-      mapY: 302,
+      mapX: 48,
+      mapY: 548,
     ),
     Probe(
       id: 'p02',
       code: 'P-02',
       name: 'East Wall',
       location: 'East gallery approach',
-      mapX: 200,
-      mapY: 120,
+      mapX: 208,
+      mapY: 252,
     ),
     Probe(
       id: 'p03',
@@ -57,7 +57,7 @@ class DemoProbeSource implements ProbeSource {
       name: 'Lower Drift',
       location: 'Lower drift spur',
       mapX: 320,
-      mapY: 56,
+      mapY: 72,
     ),
   ];
 

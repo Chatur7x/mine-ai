@@ -75,7 +75,7 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
                       isExpanded: probes[i].id == _expandedId,
                       onTap: () => _toggleProbe(probes[i]),
                     ),
-                    if (i != probes.length - 1) const SizedBox(height: 10),
+                    if (i != probes.length - 1) const SizedBox(height: 12),
                   ],
                   AnimatedSize(
                     duration: const Duration(milliseconds: 280),

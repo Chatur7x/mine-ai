@@ -18,7 +18,7 @@ void main() {
       expect(probes.every((p) => p.isDemo), isTrue);
       for (final probe in probes) {
         expect(probe.mapX, inInclusiveRange(0, 360));
-        expect(probe.mapY, inInclusiveRange(0, 360));
+        expect(probe.mapY, inInclusiveRange(0, 640));
       }
     },
   );

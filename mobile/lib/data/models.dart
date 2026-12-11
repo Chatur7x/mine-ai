@@ -26,7 +26,7 @@ class Probe {
   /// Where the probe sits along the route, e.g. `North access spur`.
   final String location;
 
-  /// Position in the concept tunnel-map coordinate space (360 x 360).
+  /// Position in the concept tunnel-map coordinate space (360 x 640).
   final double mapX;
   final double mapY;
 

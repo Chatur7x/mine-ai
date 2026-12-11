@@ -6,12 +6,26 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../theme.dart';
 
-/// Tunnel-map coordinate space. All painter geometry is authored in this
-/// 360 x 360 space and scaled to fit whatever size it is painted at.
+/// Tunnel-map coordinate space: portrait 360 x 640, matching a phone
+/// viewport so the whole route fills the screen at fit zoom. All painter
+/// geometry is authored in this space and scaled to the painted size.
 const double tunnelMapSize = 360;
+const double tunnelMapHeight = 640;
 
-const Offset _junction = Offset(136, 178);
-const Offset _primaryEnd = Offset(326, 50);
+/// Map rendering variants cycled by the LAYERS control.
+enum TunnelMapStyle {
+  /// Grid, primary route and all access branches.
+  standard,
+
+  /// Primary route emphasised; access branches ghosted.
+  focus,
+
+  /// Primary route only, no grid.
+  minimal,
+}
+
+const Offset _junctionLow = Offset(138, 372);
+const Offset _junctionHigh = Offset(262, 158);
 
 Offset _pointFor(Probe probe) => Offset(probe.mapX, probe.mapY);
 
@@ -27,11 +41,18 @@ class TunnelMapPainter extends CustomPainter {
     required this.probes,
     required this.selectedId,
     required this.palette,
+    required this.pulse,
+    this.style = TunnelMapStyle.standard,
   });
 
   final List<Probe> probes;
   final String? selectedId;
   final StrataPalette palette;
+
+  /// 0..1 repeating pulse driving the selected-marker ring and dash flow.
+  /// Read in [paint] so the repaint listenable animates without rebuilds.
+  final Animation<double> pulse;
+  final TunnelMapStyle style;
 
   Probe? _byId(String id) {
     for (final probe in probes) {
@@ -40,16 +61,25 @@ class TunnelMapPainter extends CustomPainter {
     return null;
   }
 
-  void _dashed(Canvas canvas, Path path, Paint paint, double dash, double gap) {
+  void _dashed(
+    Canvas canvas,
+    Path path,
+    Paint paint,
+    double dash,
+    double gap, {
+    double shift = 0,
+  }) {
+    final cycle = dash + gap;
+    final offset = shift % cycle;
     for (final metric in path.computeMetrics()) {
-      var distance = 0.0;
+      var distance = -offset;
       while (distance < metric.length) {
-        final segment = metric.extractPath(
-          distance,
-          math.min(distance + dash, metric.length),
-        );
-        canvas.drawPath(segment, paint);
-        distance += dash + gap;
+        final start = math.max(distance, 0.0);
+        final end = math.min(distance + dash, metric.length);
+        if (end > start) {
+          canvas.drawPath(metric.extractPath(start, end), paint);
+        }
+        distance += cycle;
       }
     }
   }
@@ -89,82 +119,146 @@ class TunnelMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(size.width / tunnelMapSize, size.height / tunnelMapSize);
+    canvas.scale(size.width / tunnelMapSize, size.height / tunnelMapHeight);
+    final t = pulse.value;
 
-    // Faint survey grid.
-    final gridPaint = _stroke(palette.mapGrid, 1);
-    for (var i = 0; i <= 360; i += 36) {
-      canvas.drawLine(
-        Offset(i.toDouble(), 0),
-        Offset(i.toDouble(), tunnelMapSize),
-        gridPaint,
+    // Faint survey grid (hidden in minimal style).
+    if (style != TunnelMapStyle.minimal) {
+      final gridAlpha = style == TunnelMapStyle.focus ? 0.5 : 1.0;
+      final gridPaint = _stroke(
+        palette.mapGrid.withValues(alpha: gridAlpha),
+        1,
       );
-      canvas.drawLine(
-        Offset(0, i.toDouble()),
-        Offset(tunnelMapSize, i.toDouble()),
-        gridPaint,
-      );
+      for (var x = 0; x <= tunnelMapSize; x += 36) {
+        canvas.drawLine(
+          Offset(x.toDouble(), 0),
+          Offset(x.toDouble(), tunnelMapHeight),
+          gridPaint,
+        );
+      }
+      for (var y = 0; y <= tunnelMapHeight; y += 36) {
+        canvas.drawLine(
+          Offset(0, y.toDouble()),
+          Offset(tunnelMapSize, y.toDouble()),
+          gridPaint,
+        );
+      }
     }
 
     final p01 = _byId('p01');
     final p02 = _byId('p02');
     final p03 = _byId('p03');
-    final start = p01 == null ? const Offset(46, 302) : _pointFor(p01);
-    final mid = p02 == null ? const Offset(200, 120) : _pointFor(p02);
-    final endMarker = p03 == null ? const Offset(320, 56) : _pointFor(p03);
+    final start = p01 == null ? const Offset(48, 548) : _pointFor(p01);
+    final mid = p02 == null ? const Offset(208, 252) : _pointFor(p02);
+    final endMarker = p03 == null ? const Offset(320, 72) : _pointFor(p03);
     // The drawn primary continues a touch past the last marker.
-    final primaryEnd = endMarker + (_primaryEnd - const Offset(320, 56));
+    final primaryEnd = endMarker + const Offset(6, -22);
 
-    // Grey access branches (underlay).
-    final westBranch = Path()
-      ..moveTo(34, 210)
-      ..quadraticBezierTo(82, 234, 126, 260);
-    canvas.drawPath(westBranch, _stroke(palette.mapAccess, 7));
-    final southWestBranch = Path()
-      ..moveTo(88, 266)
-      ..quadraticBezierTo(106, 284, 124, 300);
-    canvas.drawPath(southWestBranch, _stroke(palette.mapAccess, 6));
-    final eastBranch = Path()
-      ..moveTo(mid.dx, mid.dy)
-      ..quadraticBezierTo(mid.dx + 52, mid.dy + 44, 316, 158);
-    canvas.drawPath(eastBranch, _stroke(palette.mapAccess, 7));
+    // Access branches, ghosted in focus style, hidden in minimal style.
+    final accessAlpha = switch (style) {
+      TunnelMapStyle.standard => 1.0,
+      TunnelMapStyle.focus => 0.35,
+      TunnelMapStyle.minimal => 0.0,
+    };
+    if (accessAlpha > 0) {
+      final accessPaint = _stroke(
+        palette.mapAccess.withValues(alpha: accessAlpha),
+        7,
+      );
+      // West spur crossing the lower primary.
+      final westBranch = Path()
+        ..moveTo(34, 452)
+        ..quadraticBezierTo(84, 482, 126, 512);
+      canvas.drawPath(westBranch, accessPaint);
+      // Short south stub below the west spur.
+      final southStub = Path()
+        ..moveTo(122, 586)
+        ..quadraticBezierTo(92, 606, 58, 618);
+      canvas.drawPath(
+        southStub,
+        _stroke(palette.mapAccess, 6)
+          ..color = palette.mapAccess.withValues(alpha: accessAlpha),
+      );
+      // East gallery branch off device 2.
+      final eastBranch = Path()
+        ..moveTo(mid.dx, mid.dy)
+        ..quadraticBezierTo(mid.dx + 60, mid.dy + 48, 330, 318);
+      canvas.drawPath(eastBranch, accessPaint);
+      // East service loop: high junction down to the east branch end,
+      // closing a loop with the primary (2 -> high junction).
+      final eastLoop = Path()
+        ..moveTo(_junctionHigh.dx, _junctionHigh.dy)
+        ..quadraticBezierTo(328, 205, 336, 300)
+        ..quadraticBezierTo(338, 312, 330, 318);
+      canvas.drawPath(eastLoop, accessPaint);
+    }
 
-    // Dashed south-east access path with a small gold marker part-way.
-    final southEast = Path()
-      ..moveTo(_junction.dx, _junction.dy)
-      ..quadraticBezierTo(212, 214, 262, 250)
-      ..quadraticBezierTo(298, 278, 338, 308);
-    _dashed(canvas, southEast, _stroke(palette.mapAccessDash, 5), 7, 6);
-    canvas.drawCircle(const Offset(262, 250), 4, Paint()..color = palette.gold);
+    // Dashed lower-drift path (animated flow) with a gold marker part-way.
+    if (style != TunnelMapStyle.minimal) {
+      final dashAlpha = style == TunnelMapStyle.focus ? 0.5 : 1.0;
+      final southEast = Path()
+        ..moveTo(_junctionLow.dx, _junctionLow.dy)
+        ..quadraticBezierTo(205, 425, 255, 470)
+        ..quadraticBezierTo(300, 515, 338, 560);
+      _dashed(
+        canvas,
+        southEast,
+        _stroke(palette.mapAccessDash.withValues(alpha: dashAlpha), 5),
+        9,
+        7,
+        shift: t * 32,
+      );
+      canvas.drawCircle(
+        const Offset(255, 470),
+        4,
+        Paint()..color = palette.gold.withValues(alpha: dashAlpha),
+      );
 
-    // Primary route.
+      // Gold dashed north spur dropping into the low junction.
+      final spur = Path()
+        ..moveTo(150, 118)
+        ..quadraticBezierTo(134, 240, _junctionLow.dx, _junctionLow.dy);
+      _dashed(
+        canvas,
+        spur,
+        _stroke(palette.gold.withValues(alpha: dashAlpha), 3.5),
+        7,
+        6,
+        shift: -t * 26,
+      );
+    }
+
+    // Primary route: device 1 -> low junction -> device 2 -> high
+    // junction -> device 3.
     final primary = Path()
       ..moveTo(start.dx, start.dy)
-      ..quadraticBezierTo(92, 228, _junction.dx, _junction.dy)
-      ..quadraticBezierTo(168, 140, mid.dx, mid.dy)
-      ..quadraticBezierTo(262, 86, primaryEnd.dx, primaryEnd.dy);
+      ..quadraticBezierTo(92, 452, _junctionLow.dx, _junctionLow.dy)
+      ..quadraticBezierTo(172, 305, mid.dx, mid.dy)
+      ..quadraticBezierTo(238, 200, _junctionHigh.dx, _junctionHigh.dy)
+      ..quadraticBezierTo(292, 110, primaryEnd.dx, primaryEnd.dy);
     canvas.drawPath(primary, _stroke(palette.accent, 5));
 
-    // Gold dashed access spur dropping into the junction.
-    final spur = Path()
-      ..moveTo(150, 80)
-      ..quadraticBezierTo(140, 128, _junction.dx, _junction.dy);
-    _dashed(canvas, spur, _stroke(palette.gold, 3.5), 6, 5);
-
     // Direction ticks along the primary alignment.
-    _chevron(canvas, const Offset(196, 116), -0.7);
-    _chevron(canvas, const Offset(166, 168), -0.7);
+    _chevron(canvas, const Offset(196, 148), -0.7);
+    _chevron(canvas, const Offset(168, 312), -0.7);
 
-    // Junction node.
-    canvas.drawCircle(_junction, 5.5, Paint()..color = palette.surface);
-    canvas.drawCircle(_junction, 5.5, _stroke(palette.accent, 2));
-    canvas.drawCircle(_junction, 2, Paint()..color = palette.accent);
+    // Junction nodes.
+    for (final junction in [_junctionLow, _junctionHigh]) {
+      canvas.drawCircle(junction, 5.5, Paint()..color = palette.surface);
+      canvas.drawCircle(junction, 5.5, _stroke(palette.accent, 2));
+      canvas.drawCircle(junction, 2, Paint()..color = palette.accent);
+    }
 
-    // Numbered device markers (1, 2, 3).
+    // Numbered device markers (1, 2, 3); selected gets a pulse ring.
     for (final probe in probes) {
       final point = _pointFor(probe);
       if (probe.id == selectedId) {
         canvas.drawCircle(point, 14, _stroke(palette.accentSoft, 2.5));
+        canvas.drawCircle(
+          point,
+          14 + 12 * t,
+          _stroke(palette.accentSoft.withValues(alpha: (1 - t) * 0.55), 2.5),
+        );
       }
       canvas.drawCircle(point, 10, Paint()..color = palette.gold);
       canvas.drawCircle(point, 10, _stroke(palette.ink, 1.8));
@@ -178,6 +272,8 @@ class TunnelMapPainter extends CustomPainter {
   bool shouldRepaint(TunnelMapPainter oldDelegate) {
     return oldDelegate.probes != probes ||
         oldDelegate.selectedId != selectedId ||
+        oldDelegate.style != style ||
+        oldDelegate.pulse.value != pulse.value ||
         oldDelegate.palette.background != palette.background;
   }
 }
@@ -196,6 +292,7 @@ class InteractiveTunnelMap extends StatefulWidget {
     required this.selectedId,
     required this.onProbeTap,
     this.onFit,
+    this.style = TunnelMapStyle.standard,
     this.showControls = true,
     this.showCompass = true,
     this.focusProbe,
@@ -204,6 +301,7 @@ class InteractiveTunnelMap extends StatefulWidget {
   final List<Probe> probes;
   final String? selectedId;
   final ValueChanged<Probe> onProbeTap;
+  final TunnelMapStyle style;
 
   /// Called after a fit/reset (parent clears its focus stage).
   final VoidCallback? onFit;
@@ -216,11 +314,15 @@ class InteractiveTunnelMap extends StatefulWidget {
 }
 
 class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final TransformationController _controller = TransformationController();
   late final AnimationController _anim = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 350),
+  );
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
   );
   Animation<Matrix4>? _matrixAnim;
   Size? _viewport;
@@ -233,6 +335,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
       final anim = _matrixAnim;
       if (mounted && anim != null) _controller.value = anim.value;
     });
+    _pulse.repeat();
   }
 
   @override
@@ -245,6 +348,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
 
   @override
   void dispose() {
+    _pulse.dispose();
     _anim.dispose();
     _controller.dispose();
     super.dispose();
@@ -253,7 +357,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
   double get _fitScale {
     final v = _viewport;
     if (v == null || v.isEmpty) return 1;
-    return math.min(v.width / tunnelMapSize, v.height / tunnelMapSize);
+    return math.min(v.width / tunnelMapSize, v.height / tunnelMapHeight);
   }
 
   double get _currentScale {
@@ -265,7 +369,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
     final v = _viewport!;
     final scale = _fitScale;
     final tx = (v.width - tunnelMapSize * scale) / 2;
-    final ty = (v.height - tunnelMapSize * scale) / 2;
+    final ty = (v.height - tunnelMapHeight * scale) / 2;
     return Matrix4.identity()
       ..translateByDouble(tx, ty, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1);
@@ -381,12 +485,17 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
                 onTapUp: _handleTap,
                 child: SizedBox(
                   width: tunnelMapSize,
-                  height: tunnelMapSize,
-                  child: CustomPaint(
-                    painter: TunnelMapPainter(
-                      probes: widget.probes,
-                      selectedId: widget.selectedId,
-                      palette: palette,
+                  height: tunnelMapHeight,
+                  child: AnimatedBuilder(
+                    animation: _pulse,
+                    builder: (context, _) => CustomPaint(
+                      painter: TunnelMapPainter(
+                        probes: widget.probes,
+                        selectedId: widget.selectedId,
+                        palette: palette,
+                        pulse: _pulse,
+                        style: widget.style,
+                      ),
                     ),
                   ),
                 ),
