@@ -4,11 +4,11 @@
   "synthetic_sample_rate_hz": 1000,
   "piezo_units": "arbitrary generated signal units; ESP32 ADC conversion is unverified",
   "label_target": "event window vs explicitly generated synthetic noise window",
-  "paired_sessions": 10,
+  "paired_sessions": 48,
   "window_counts": {
-    "train": 936,
-    "validation": 312,
-    "test": 312
+    "train": 2688,
+    "validation": 960,
+    "test": 960
   },
   "input_features": {
     "accelerometer_only": 16,
@@ -16,70 +16,179 @@
   },
   "split_sessions": {
     "train": [
-      "s01",
-      "s02",
-      "s03",
-      "s04",
-      "s05",
-      "s06"
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "x01",
+      "x02",
+      "x03",
+      "x04",
+      "x05",
+      "x06",
+      "x07",
+      "x08",
+      "x09",
+      "x10",
+      "x11",
+      "x12",
+      "x13",
+      "x14"
     ],
     "validation": [
-      "s07",
-      "s08"
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "x15",
+      "x16",
+      "x17",
+      "x18",
+      "x19"
     ],
     "test": [
-      "s09",
-      "s10"
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "h24",
+      "x20",
+      "x21",
+      "x22",
+      "x23",
+      "x24"
     ]
   },
   "selected_by_validation": "accelerometer_plus_piezo",
-  "deployed_model": "accelerometer_plus_piezo RF; synthetic experimental artifact",
+  "deployed_model": "HARD+EXTREME synthetic paired RF; explicitly promoted by user request",
   "validation": {
-    "accelerometer_only": {
-      "threshold": 0.6797431794990788,
-      "recall": 0.9,
-      "true_positive_windows": 54,
-      "positive_windows": 60,
-      "positive_window_runs": 12,
-      "positive_window_runs_caught": 12,
-      "false_alarms": 1,
-      "noise_hours": 0.0175,
-      "false_alarms_per_noise_hour": 57.14285714285714
-    },
     "accelerometer_plus_piezo": {
-      "threshold": 0.9327903652968959,
-      "recall": 0.9,
-      "true_positive_windows": 54,
-      "positive_windows": 60,
-      "positive_window_runs": 12,
-      "positive_window_runs_caught": 12,
-      "false_alarms": 0,
-      "noise_hours": 0.0175,
-      "false_alarms_per_noise_hour": 0.0
+      "threshold": 0.14726503578398006,
+      "recall": 0.9035087719298246,
+      "true_positive_windows": 206,
+      "positive_windows": 228,
+      "positive_window_runs": 50,
+      "positive_window_runs_caught": 50,
+      "false_alarms": 94,
+      "noise_hours": 0.050833333333333335,
+      "false_alarms_per_noise_hour": 1849.1803278688524
     }
   },
   "test": {
-    "accelerometer_only": {
-      "threshold": 0.6797431794990788,
-      "recall": 0.9,
-      "true_positive_windows": 54,
-      "positive_windows": 60,
-      "positive_window_runs": 12,
-      "positive_window_runs_caught": 12,
-      "false_alarms": 0,
-      "noise_hours": 0.0175,
-      "false_alarms_per_noise_hour": 0.0
+    "hard": {
+      "threshold": 0.14726503578398006,
+      "recall": 0.9310344827586207,
+      "true_positive_windows": 108,
+      "positive_windows": 116,
+      "positive_window_runs": 25,
+      "positive_window_runs_caught": 25,
+      "false_alarms": 17,
+      "noise_hours": 0.02527777777777778,
+      "false_alarms_per_noise_hour": 672.5274725274725,
+      "accuracy": 0.9020833333333333,
+      "balanced_accuracy": 0.9119458128078818,
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          325,
+          39
+        ],
+        [
+          8,
+          108
+        ]
+      ],
+      "classification_report": {
+        "NOISE": {
+          "precision": 0.975975975975976,
+          "recall": 0.8928571428571429,
+          "f1-score": 0.9325681492109039,
+          "support": 364.0
+        },
+        "EVENT": {
+          "precision": 0.7346938775510204,
+          "recall": 0.9310344827586207,
+          "f1-score": 0.8212927756653993,
+          "support": 116.0
+        },
+        "accuracy": 0.9020833333333333,
+        "macro avg": {
+          "precision": 0.8553349267634982,
+          "recall": 0.9119458128078818,
+          "f1-score": 0.8769304624381515,
+          "support": 480.0
+        },
+        "weighted avg": {
+          "precision": 0.9176661355232784,
+          "recall": 0.9020833333333333,
+          "f1-score": 0.9056766006040736,
+          "support": 480.0
+        }
+      }
     },
-    "accelerometer_plus_piezo": {
-      "threshold": 0.9327903652968959,
-      "recall": 0.8333333333333334,
-      "true_positive_windows": 50,
-      "positive_windows": 60,
-      "positive_window_runs": 12,
-      "positive_window_runs_caught": 12,
-      "false_alarms": 0,
-      "noise_hours": 0.0175,
-      "false_alarms_per_noise_hour": 0.0
+    "extreme": {
+      "threshold": 0.14726503578398006,
+      "recall": 0.963963963963964,
+      "true_positive_windows": 107,
+      "positive_windows": 111,
+      "positive_window_runs": 25,
+      "positive_window_runs_caught": 25,
+      "false_alarms": 55,
+      "noise_hours": 0.025625000000000002,
+      "false_alarms_per_noise_hour": 2146.341463414634,
+      "accuracy": 0.3,
+      "balanced_accuracy": 0.5321174833369956,
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          37,
+          332
+        ],
+        [
+          4,
+          107
+        ]
+      ],
+      "classification_report": {
+        "NOISE": {
+          "precision": 0.9024390243902439,
+          "recall": 0.1002710027100271,
+          "f1-score": 0.18048780487804877,
+          "support": 369.0
+        },
+        "EVENT": {
+          "precision": 0.2437357630979499,
+          "recall": 0.963963963963964,
+          "f1-score": 0.3890909090909091,
+          "support": 111.0
+        },
+        "accuracy": 0.3,
+        "macro avg": {
+          "precision": 0.5730873937440969,
+          "recall": 0.5321174833369956,
+          "f1-score": 0.28478935698447894,
+          "support": 480.0
+        },
+        "weighted avg": {
+          "precision": 0.7501138952164009,
+          "recall": 0.3,
+          "f1-score": 0.22872727272727272,
+          "support": 480.0
+        }
+      }
     }
-  }
+  },
+  "active_model_version": "synthetic_multimodal_hard_extreme_rf",
+  "promotion_note": "User requested this newer artifact as active. Before promotion, validation selected the prior model because it had fewer false alarms. The candidate had very high false alarms on the synthetic EXTREME holdout.",
+  "stress_report": "outputs/synthetic_stress/stress_test_report.json",
+  "rollback_model": "models/synthetic_multimodal_rf_pre_stress.joblib"
 }

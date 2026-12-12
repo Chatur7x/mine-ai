@@ -1,0 +1,85 @@
+{
+  "disclaimer": "SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.",
+  "source": "SYNTHETIC",
+  "synthetic_sample_rate_hz": 1000,
+  "piezo_units": "arbitrary generated signal units; ESP32 ADC conversion is unverified",
+  "label_target": "event window vs explicitly generated synthetic noise window",
+  "paired_sessions": 10,
+  "window_counts": {
+    "train": 936,
+    "validation": 312,
+    "test": 312
+  },
+  "input_features": {
+    "accelerometer_only": 16,
+    "accelerometer_plus_piezo": 25
+  },
+  "split_sessions": {
+    "train": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06"
+    ],
+    "validation": [
+      "s07",
+      "s08"
+    ],
+    "test": [
+      "s09",
+      "s10"
+    ]
+  },
+  "selected_by_validation": "accelerometer_plus_piezo",
+  "deployed_model": "accelerometer_plus_piezo RF; synthetic experimental artifact",
+  "validation": {
+    "accelerometer_only": {
+      "threshold": 0.6797431794990788,
+      "recall": 0.9,
+      "true_positive_windows": 54,
+      "positive_windows": 60,
+      "positive_window_runs": 12,
+      "positive_window_runs_caught": 12,
+      "false_alarms": 1,
+      "noise_hours": 0.0175,
+      "false_alarms_per_noise_hour": 57.14285714285714
+    },
+    "accelerometer_plus_piezo": {
+      "threshold": 0.9327903652968959,
+      "recall": 0.9,
+      "true_positive_windows": 54,
+      "positive_windows": 60,
+      "positive_window_runs": 12,
+      "positive_window_runs_caught": 12,
+      "false_alarms": 0,
+      "noise_hours": 0.0175,
+      "false_alarms_per_noise_hour": 0.0
+    }
+  },
+  "test": {
+    "accelerometer_only": {
+      "threshold": 0.6797431794990788,
+      "recall": 0.9,
+      "true_positive_windows": 54,
+      "positive_windows": 60,
+      "positive_window_runs": 12,
+      "positive_window_runs_caught": 12,
+      "false_alarms": 0,
+      "noise_hours": 0.0175,
+      "false_alarms_per_noise_hour": 0.0
+    },
+    "accelerometer_plus_piezo": {
+      "threshold": 0.9327903652968959,
+      "recall": 0.8333333333333334,
+      "true_positive_windows": 50,
+      "positive_windows": 60,
+      "positive_window_runs": 12,
+      "positive_window_runs_caught": 12,
+      "false_alarms": 0,
+      "noise_hours": 0.0175,
+      "false_alarms_per_noise_hour": 0.0
+    }
+  }
+}

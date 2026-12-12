@@ -1,0 +1,107 @@
+{
+  "disclaimer": "SYNTHETIC DEMO. No real field data. No accuracy claim.",
+  "source": "SYNTHETIC ONLY",
+  "data_files": 16,
+  "recording_duration_seconds_per_file": 120,
+  "generated_sample_rate_hz": 1000,
+  "generated_rows_per_file": 120000,
+  "labeled_windows": 1920,
+  "classes": [
+    "NORMAL",
+    "WARNING",
+    "CRITICAL"
+  ],
+  "split_sessions": {
+    "train": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s08",
+      "s09",
+      "s10"
+    ],
+    "validation": [
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "test": [
+      "s14",
+      "s15",
+      "s16"
+    ]
+  },
+  "split_window_counts": {
+    "train": 1200,
+    "validation": 360,
+    "test": 360
+  },
+  "validation_balanced_accuracy": {
+    "random_forest": 0.9805555555555556,
+    "extra_trees": 0.9916666666666667
+  },
+  "selected_by_validation": "extra_trees",
+  "test_accuracy": 0.9944444444444445,
+  "test_balanced_accuracy": 0.9944444444444445,
+  "test_classification_report": {
+    "NORMAL": {
+      "precision": 0.9836065573770492,
+      "recall": 1.0,
+      "f1-score": 0.9917355371900827,
+      "support": 120.0
+    },
+    "WARNING": {
+      "precision": 1.0,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9915966386554622,
+      "support": 120.0
+    },
+    "CRITICAL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "accuracy": 0.9944444444444445,
+    "macro avg": {
+      "precision": 0.9945355191256832,
+      "recall": 0.9944444444444445,
+      "f1-score": 0.9944440586151817,
+      "support": 360.0
+    },
+    "weighted avg": {
+      "precision": 0.994535519125683,
+      "recall": 0.9944444444444445,
+      "f1-score": 0.9944440586151817,
+      "support": 360.0
+    }
+  },
+  "test_confusion_matrix_rows_true_cols_pred": [
+    [
+      120,
+      0,
+      0
+    ],
+    [
+      2,
+      118,
+      0
+    ],
+    [
+      0,
+      0,
+      120
+    ]
+  ],
+  "test_class_order": [
+    "NORMAL",
+    "WARNING",
+    "CRITICAL"
+  ],
+  "field_accuracy_claim": false,
+  "note": "Synthetic labels are generated signal scenarios, not verified mine events or field recordings."
+}

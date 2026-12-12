@@ -1,0 +1,316 @@
+{
+  "disclaimer": "SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.",
+  "source": "SYNTHETIC ONLY",
+  "target": "binary EVENT-like vs documented synthetic NOISE",
+  "feature_contract": "same 16 accelerometer + 9 piezo features as live paired RF; arbitrary synthetic units",
+  "difficulty_definitions": {
+    "HARD": "mixed nuisance tones and burst transients, including machine-like rumble, loose-mount-like motion, and piezo-only spikes",
+    "EXTREME": "higher noise, stronger mixtures, randomized axis gain/orientation, baseline drift, nuisance bursts, clipping, attenuated events, and occasional weak piezo response"
+  },
+  "recordings": 48,
+  "sessions_per_difficulty": 24,
+  "duration_seconds_per_session": 25,
+  "generated_sample_rate_hz": 1000,
+  "window_rows": 4608,
+  "split_sessions": {
+    "train": [
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "x01",
+      "x02",
+      "x03",
+      "x04",
+      "x05",
+      "x06",
+      "x07",
+      "x08",
+      "x09",
+      "x10",
+      "x11",
+      "x12",
+      "x13",
+      "x14"
+    ],
+    "validation": [
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "x15",
+      "x16",
+      "x17",
+      "x18",
+      "x19"
+    ],
+    "hard_test": [
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "h24"
+    ],
+    "extreme_test": [
+      "x20",
+      "x21",
+      "x22",
+      "x23",
+      "x24"
+    ]
+  },
+  "split_window_counts": {
+    "train": 2688,
+    "validation": 960,
+    "hard_test": 480,
+    "extreme_test": 480
+  },
+  "validation": {
+    "current_model": {
+      "threshold": 0.5558714098060962,
+      "recall": 0.9035087719298246,
+      "true_positive_windows": 206,
+      "positive_windows": 228,
+      "positive_window_runs": 50,
+      "positive_window_runs_caught": 49,
+      "false_alarms": 84,
+      "noise_hours": 0.050833333333333335,
+      "false_alarms_per_noise_hour": 1652.4590163934427
+    },
+    "hard_extreme_candidate": {
+      "threshold": 0.14726503578398006,
+      "recall": 0.9035087719298246,
+      "true_positive_windows": 206,
+      "positive_windows": 228,
+      "positive_window_runs": 50,
+      "positive_window_runs_caught": 50,
+      "false_alarms": 94,
+      "noise_hours": 0.050833333333333335,
+      "false_alarms_per_noise_hour": 1849.1803278688524
+    }
+  },
+  "selected_by_validation": "current_model",
+  "test_evaluated_once_after_selection": {
+    "current_model": {
+      "hard": {
+        "threshold": 0.5558714098060962,
+        "recall": 0.896551724137931,
+        "true_positive_windows": 104,
+        "positive_windows": 116,
+        "positive_window_runs": 25,
+        "positive_window_runs_caught": 25,
+        "false_alarms": 28,
+        "noise_hours": 0.02527777777777778,
+        "false_alarms_per_noise_hour": 1107.6923076923076,
+        "accuracy": 0.85625,
+        "balanced_accuracy": 0.8699791587722623,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            307,
+            57
+          ],
+          [
+            12,
+            104
+          ]
+        ],
+        "classification_report": {
+          "NOISE": {
+            "precision": 0.9623824451410659,
+            "recall": 0.8434065934065934,
+            "f1-score": 0.8989751098096632,
+            "support": 364.0
+          },
+          "EVENT": {
+            "precision": 0.6459627329192547,
+            "recall": 0.896551724137931,
+            "f1-score": 0.7509025270758123,
+            "support": 116.0
+          },
+          "accuracy": 0.85625,
+          "macro avg": {
+            "precision": 0.8041725890301603,
+            "recall": 0.8699791587722623,
+            "f1-score": 0.8249388184427378,
+            "support": 480.0
+          },
+          "weighted avg": {
+            "precision": 0.8859143480207947,
+            "recall": 0.85625,
+            "f1-score": 0.8631909023156492,
+            "support": 480.0
+          }
+        }
+      },
+      "extreme": {
+        "threshold": 0.5558714098060962,
+        "recall": 0.7297297297297297,
+        "true_positive_windows": 81,
+        "positive_windows": 111,
+        "positive_window_runs": 25,
+        "positive_window_runs_caught": 24,
+        "false_alarms": 61,
+        "noise_hours": 0.025625000000000002,
+        "false_alarms_per_noise_hour": 2380.487804878049,
+        "accuracy": 0.5104166666666666,
+        "balanced_accuracy": 0.587087087087087,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            164,
+            205
+          ],
+          [
+            30,
+            81
+          ]
+        ],
+        "classification_report": {
+          "NOISE": {
+            "precision": 0.845360824742268,
+            "recall": 0.4444444444444444,
+            "f1-score": 0.5825932504440497,
+            "support": 369.0
+          },
+          "EVENT": {
+            "precision": 0.28321678321678323,
+            "recall": 0.7297297297297297,
+            "f1-score": 0.4080604534005038,
+            "support": 111.0
+          },
+          "accuracy": 0.5104166666666666,
+          "macro avg": {
+            "precision": 0.5642888039795256,
+            "recall": 0.587087087087087,
+            "f1-score": 0.49532685192227677,
+            "support": 480.0
+          },
+          "weighted avg": {
+            "precision": 0.7153650151394996,
+            "recall": 0.5104166666666666,
+            "f1-score": 0.5422325411277297,
+            "support": 480.0
+          }
+        }
+      }
+    },
+    "hard_extreme_candidate": {
+      "hard": {
+        "threshold": 0.14726503578398006,
+        "recall": 0.9310344827586207,
+        "true_positive_windows": 108,
+        "positive_windows": 116,
+        "positive_window_runs": 25,
+        "positive_window_runs_caught": 25,
+        "false_alarms": 17,
+        "noise_hours": 0.02527777777777778,
+        "false_alarms_per_noise_hour": 672.5274725274725,
+        "accuracy": 0.9020833333333333,
+        "balanced_accuracy": 0.9119458128078818,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            325,
+            39
+          ],
+          [
+            8,
+            108
+          ]
+        ],
+        "classification_report": {
+          "NOISE": {
+            "precision": 0.975975975975976,
+            "recall": 0.8928571428571429,
+            "f1-score": 0.9325681492109039,
+            "support": 364.0
+          },
+          "EVENT": {
+            "precision": 0.7346938775510204,
+            "recall": 0.9310344827586207,
+            "f1-score": 0.8212927756653993,
+            "support": 116.0
+          },
+          "accuracy": 0.9020833333333333,
+          "macro avg": {
+            "precision": 0.8553349267634982,
+            "recall": 0.9119458128078818,
+            "f1-score": 0.8769304624381515,
+            "support": 480.0
+          },
+          "weighted avg": {
+            "precision": 0.9176661355232784,
+            "recall": 0.9020833333333333,
+            "f1-score": 0.9056766006040736,
+            "support": 480.0
+          }
+        }
+      },
+      "extreme": {
+        "threshold": 0.14726503578398006,
+        "recall": 0.963963963963964,
+        "true_positive_windows": 107,
+        "positive_windows": 111,
+        "positive_window_runs": 25,
+        "positive_window_runs_caught": 25,
+        "false_alarms": 55,
+        "noise_hours": 0.025625000000000002,
+        "false_alarms_per_noise_hour": 2146.341463414634,
+        "accuracy": 0.3,
+        "balanced_accuracy": 0.5321174833369956,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            37,
+            332
+          ],
+          [
+            4,
+            107
+          ]
+        ],
+        "classification_report": {
+          "NOISE": {
+            "precision": 0.9024390243902439,
+            "recall": 0.1002710027100271,
+            "f1-score": 0.18048780487804877,
+            "support": 369.0
+          },
+          "EVENT": {
+            "precision": 0.2437357630979499,
+            "recall": 0.963963963963964,
+            "f1-score": 0.3890909090909091,
+            "support": 111.0
+          },
+          "accuracy": 0.3,
+          "macro avg": {
+            "precision": 0.5730873937440969,
+            "recall": 0.5321174833369956,
+            "f1-score": 0.28478935698447894,
+            "support": 480.0
+          },
+          "weighted avg": {
+            "precision": 0.7501138952164009,
+            "recall": 0.3,
+            "f1-score": 0.22872727272727272,
+            "support": 480.0
+          }
+        }
+      }
+    }
+  },
+  "field_accuracy_claim": false,
+  "limitations": [
+    "All signals, class intervals, and challenge distortions are generated; they are not field measurements.",
+    "The new dataset cannot establish MPU6050 units, piezo ADC calibration, real noise rates, or mine safety performance.",
+    "The live model remains binary event-like scoring; WARNING/CRITICAL severity is not inferred by this model."
+  ]
+}

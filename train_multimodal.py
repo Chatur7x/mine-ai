@@ -206,7 +206,8 @@ def predict_multimodal(accel_window, piezo_window):
     probability = float(model.predict_proba(sample)[0, 1])
     threshold = float(metadata["validation"]["accelerometer_plus_piezo"]["threshold"])
     event_like = probability >= threshold
-    return {"model": "synthetic accelerometer + piezo Random Forest",
+    model_name = metadata.get("active_model_version", "synthetic_multimodal_rf")
+    return {"model": model_name,
             "score": probability, "threshold": threshold,
             "event_like": bool(event_like), "status": "WATCH" if event_like else "NORMAL",
             "data_source": "SYNTHETIC",

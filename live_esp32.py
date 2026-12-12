@@ -167,6 +167,10 @@ def main():
 
     print(f"Connected at {args.port}, {args.baud} baud. Expected stream: {FS} rows/s.")
     print("Inputs: linear acceleration columns 4–6 and piezoVal column 13; latestPeakFreq is telemetry only.")
+    from train_multimodal import _load_deployed_model
+    _active_model, active_metadata = _load_deployed_model()
+    print(f"Active model: {active_metadata.get('active_model_version', 'synthetic_multimodal_rf')} "
+          f"(source={active_metadata.get('source', 'UNKNOWN')}, synthetic only).")
     print("The paired model was trained on synthetic signals; live results are unvalidated and not for safety.")
     if args.supabase:
         print(f"Supabase: posting latest reading to '{args.supabase_table}' at {supabase_url} "
@@ -286,7 +290,7 @@ def main():
                                "updated_at_unix_s": time.time()})
                 if args.serve:
                     live_state["latest"] = result
-                print(f"model=multimodal_synthetic_RF score={result['score']:.4f} threshold={result['threshold']:.4f} "
+                print(f"model={result['model']} score={result['score']:.4f} threshold={result['threshold']:.4f} "
                       f"status={result['status']} piezoVal={piezo_value:g} "
                       f"piezo_reported_peak_frequency={row[13]:g} malformed_lines={malformed}")
     except KeyboardInterrupt:

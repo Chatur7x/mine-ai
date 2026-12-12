@@ -25,8 +25,10 @@ DATA = ROOT / "data" / "synthetic_stress"
 OUT = ROOT / "outputs" / "synthetic_stress"
 LATEST_MODEL = ROOT / "models" / "synthetic_multimodal_rf.joblib"
 LATEST_META = ROOT / "models" / "synthetic_multimodal_meta.json"
-VERSION_MODEL = ROOT / "models" / "synthetic_multimodal_hard_extreme_rf.joblib"
-VERSION_META = ROOT / "models" / "synthetic_multimodal_hard_extreme_meta.json"
+VERSION_MODEL = ROOT / "models" / "synthetic_stress" / "hard_extreme_fusion_rf.joblib"
+VERSION_META = ROOT / "models" / "synthetic_stress" / "hard_extreme_fusion_meta.json"
+BACKUP_MODEL = ROOT / "models" / "synthetic_multimodal_rf_pre_stress.joblib"
+BACKUP_META = ROOT / "models" / "synthetic_multimodal_meta_pre_stress.json"
 DISCLAIMER = "SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS."
 PREVIOUS_DISCLAIMER = "SYNTHETIC DEMO. No real field data. No accuracy claim."
 FS = 1000
@@ -342,6 +344,7 @@ def train_and_test() -> None:
         "Run: .venv312\\Scripts\\python.exe tools\\stress_multimodal.py generate\n"
         "Rebuild generated files: .venv312\\Scripts\\python.exe tools\\stress_multimodal.py generate --regenerate\n"
         "Train and evaluate: .venv312\\Scripts\\python.exe tools\\stress_multimodal.py train\n"
+        "Explicitly make the stress-trained candidate active: .venv312\\Scripts\\python.exe tools\\stress_multimodal.py promote\n"
         "Read stress_test_report.json for metrics. All units and outcomes are synthetic and not safety evidence.\n",
         encoding="utf-8")
     print(f"Validation selection: {selection}; current recall={baseline_val['recall']:.3f}, candidate recall={candidate_val['recall']:.3f}.")
@@ -355,14 +358,95 @@ def train_and_test() -> None:
     print("SYNTHETIC ONLY; not field validation or a safety result.")
 
 
+def promote_latest() -> None:
+    """Make the separately trained stress candidate the live runner's active artifact."""
+    if not VERSION_MODEL.is_file() or not VERSION_META.is_file():
+        raise FileNotFoundError("Train the HARD+EXTREME candidate first; its model artifact is missing.")
+    if not LATEST_MODEL.is_file() or not LATEST_META.is_file():
+        raise FileNotFoundError("The current live-compatible model pair is incomplete.")
+    report_path = OUT / "stress_test_report.json"
+    if not report_path.is_file():
+        raise FileNotFoundError(f"Stress report not found: {report_path}")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    candidate_meta = json.loads(VERSION_META.read_text(encoding="utf-8"))
+    if report.get("source") != "SYNTHETIC ONLY" or candidate_meta.get("source") != "SYNTHETIC ONLY":
+        raise ValueError("Refusing to promote an artifact without its synthetic-only provenance.")
+    if report.get("feature_contract", "").find("16 accelerometer + 9 piezo") < 0:
+        raise ValueError("Candidate feature contract does not match the paired live runner.")
+    if report.get("selected_by_validation") != "current_model":
+        raise ValueError("This explicit promotion path is reserved for the candidate previously rejected by validation.")
+
+    current_meta = json.loads(LATEST_META.read_text(encoding="utf-8"))
+    if current_meta.get("input_features", {}).get("accelerometer_plus_piezo") != 25:
+        raise ValueError("Current live model metadata does not confirm the 25-feature paired input contract.")
+    if not BACKUP_MODEL.exists():
+        shutil.copy2(LATEST_MODEL, BACKUP_MODEL)
+    if not BACKUP_META.exists():
+        shutil.copy2(LATEST_META, BACKUP_META)
+
+    threshold = float(report["validation"]["hard_extreme_candidate"]["threshold"])
+    val_metrics = report["validation"]["hard_extreme_candidate"]
+    candidate = joblib.load(VERSION_MODEL)
+    if getattr(candidate, "n_features_in_", None) != 25 or set(getattr(candidate, "classes_", [])) != {0, 1}:
+        raise ValueError("Candidate is not a binary 25-feature model compatible with live inference.")
+
+    promoted_meta = dict(current_meta)
+    promoted_meta.update({
+        "disclaimer": "SYNTHETIC DEMO - NOT FOR ACCURACY CLAIMS.",
+        "source": "SYNTHETIC",
+        "synthetic_sample_rate_hz": FS,
+        "piezo_units": "arbitrary generated signal units; ESP32 ADC conversion is unverified",
+        "paired_sessions": int(report["recordings"]),
+        "window_counts": {
+            "train": report["split_window_counts"]["train"],
+            "validation": report["split_window_counts"]["validation"],
+            "test": report["split_window_counts"]["hard_test"] + report["split_window_counts"]["extreme_test"],
+        },
+        "split_sessions": {
+            "train": report["split_sessions"]["train"],
+            "validation": report["split_sessions"]["validation"],
+            "test": sorted(report["split_sessions"]["hard_test"] + report["split_sessions"]["extreme_test"]),
+        },
+        "selected_by_validation": "accelerometer_plus_piezo",
+        "deployed_model": "HARD+EXTREME synthetic paired RF; explicitly promoted by user request",
+        "active_model_version": "synthetic_multimodal_hard_extreme_rf",
+        "validation": {"accelerometer_plus_piezo": {"threshold": threshold, **val_metrics}},
+        "test": report["test_evaluated_once_after_selection"]["hard_extreme_candidate"],
+        "promotion_note": (
+            "User requested this newer artifact as active. Before promotion, validation selected the prior model "
+            "because it had fewer false alarms. The candidate had very high false alarms on the synthetic EXTREME holdout."
+        ),
+        "stress_report": "outputs/synthetic_stress/stress_test_report.json",
+        "rollback_model": "models/synthetic_multimodal_rf_pre_stress.joblib",
+    })
+
+    # Replace both active files only after all compatibility/provenance checks pass.
+    temp_model = LATEST_MODEL.with_suffix(".joblib.tmp")
+    temp_meta = LATEST_META.with_suffix(".json.tmp")
+    joblib.dump(candidate, temp_model)
+    temp_meta.write_text(json.dumps(promoted_meta, indent=2), encoding="utf-8")
+    temp_model.replace(LATEST_MODEL)
+    temp_meta.replace(LATEST_META)
+    report["promoted_to_live_compatible_artifact"] = True
+    report["promotion_reason"] = promoted_meta["promotion_note"]
+    report["active_model_version"] = "synthetic_multimodal_hard_extreme_rf"
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"Active live runner model: {LATEST_MODEL.relative_to(ROOT)}")
+    print(f"Active threshold from validation: {threshold:.6f}")
+    print(f"Prior artifact backup: {BACKUP_MODEL.relative_to(ROOT)}")
+    print("This is a synthetic demo model, not field validated or suitable for safety decisions.")
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("generate", "train"))
+    parser.add_argument("action", choices=("generate", "train", "promote"))
     parser.add_argument("--regenerate", action="store_true",
                         help="rebuild only marked synthetic files in this experiment's data folder")
     args = parser.parse_args()
     if args.action == "generate":
         generate(regenerate=args.regenerate)
-    else:
+    elif args.action == "train":
         train_and_test()
+    else:
+        promote_latest()
