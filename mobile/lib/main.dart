@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'data/live_repository.dart';
 import 'features/nodes_screen.dart';
 import 'features/route_screen.dart';
-import 'features/live_screen.dart';
 import 'state/providers.dart';
 import 'theme.dart';
 import 'widgets/status_alert.dart';
@@ -31,7 +30,8 @@ class UrfsApp extends ConsumerWidget {
   }
 }
 
-/// Floating bottom navigation (Map / Devices / Live).
+/// Floating bottom navigation (Map / Devices). The live stream and
+/// theme are under Advanced, opened from the top-right menu.
 /// IndexedStack keeps each screen — including the map camera —
 /// alive while switching tabs.
 class AppShell extends ConsumerStatefulWidget {
@@ -43,7 +43,7 @@ class AppShell extends ConsumerStatefulWidget {
 
 class _AppShellState extends ConsumerState<AppShell>
     with WidgetsBindingObserver {
-  static const _destinations = ['MAP', 'DEVICES', 'LIVE'];
+  static const _destinations = ['MAP', 'DEVICES'];
 
   late final LiveNotifier _liveNotifier;
 
@@ -110,7 +110,7 @@ class _AppShellState extends ConsumerState<AppShell>
         bottom: false,
         child: IndexedStack(
           index: index,
-          children: const [RouteScreen(), NodesScreen(), LiveScreen()],
+          children: const [RouteScreen(), NodesScreen()],
         ),
       ),
       bottomNavigationBar: Container(

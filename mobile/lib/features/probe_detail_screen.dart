@@ -44,6 +44,7 @@ class ProbeDetailScreen extends ConsumerWidget {
                     selectedId: probe.id,
                     focusProbe: probe,
                     showCompass: false,
+                    controlsBottomInset: 284,
                     onProbeTap: (tapped) {
                       ref.read(selectedProbeIdProvider.notifier).state =
                           tapped.id;
@@ -78,7 +79,6 @@ class ProbeDetailScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  const DemoChip(),
                   const SizedBox(width: 12),
                 ],
               ),

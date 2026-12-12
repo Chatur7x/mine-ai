@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/live_repository.dart';
 import '../data/models.dart';
+import '../features/advanced_screen.dart';
 import '../features/probe_detail_screen.dart';
 import '../state/providers.dart';
 import '../theme.dart';
@@ -64,6 +65,35 @@ void openProbeDetail(BuildContext context, Probe probe) {
       builder: (_) => ProbeDetailScreen(probeId: probe.id),
     ),
   );
+}
+
+/// Top-right overflow menu (⋮) opening the Advanced screen.
+class AdvancedMenuButton extends StatelessWidget {
+  const AdvancedMenuButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Theme.of(context).strata;
+    return PopupMenuButton<String>(
+      icon: Icon(Icons.more_vert, color: p.ink),
+      tooltip: 'More',
+      onSelected: (_) => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const AdvancedScreen())),
+      itemBuilder: (_) => [
+        PopupMenuItem<String>(
+          value: 'advanced',
+          child: Row(
+            children: [
+              Icon(Icons.tune, size: 18, color: p.accent),
+              const SizedBox(width: 10),
+              const Text('Advanced'),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// Gold numbered disc, matching the map markers.

@@ -124,7 +124,7 @@ class LiveNotifier extends StateNotifier<LiveState> {
     state = state.copyWith(
       endpoint: endpoint,
       error: endpoint.isEmpty && _supabaseSource == null
-          ? 'Enter the laptop API address.'
+          ? 'No live data source configured.'
           : null,
     );
     if (_active && (endpoint.isNotEmpty || _supabaseSource != null)) {
@@ -137,18 +137,30 @@ class LiveNotifier extends StateNotifier<LiveState> {
     if (state.alert != null) state = state.copyWith(clearAlert: true);
   }
 
+  /// Fire a demo Warning alert immediately (Advanced tab button).
+  /// Only drives the alert UI/sound; it does not fake a reading.
+  void showDemoAlert() {
+    state = state.copyWith(
+      alert: LiveAlert(
+        health: LiveHealth.warning,
+        statusCode: 2,
+        occurredAt: DateTime.now(),
+      ),
+    );
+  }
+
   String _errorMessage(Object error) {
     if (error is FormatException) return error.message;
     if (error is LiveApiException) return error.message;
     return _supabaseSource != null
-        ? 'Could not reach the laptop API or Supabase.'
-        : 'Could not reach the laptop API.';
+        ? 'Could not reach live data sources.'
+        : 'Could not reach the live API.';
   }
 
   Future<void> pollNow() async {
     if (_inFlight || !_active) return;
     if (state.endpoint.isEmpty && _supabaseSource == null) {
-      state = state.copyWith(error: 'Enter the laptop API address.');
+      state = state.copyWith(error: 'No live data source configured.');
       return;
     }
     _inFlight = true;
@@ -174,7 +186,7 @@ class LiveNotifier extends StateNotifier<LiveState> {
         if (mounted) {
           state = state.copyWith(
             error: firstError == null
-                ? 'Could not reach the laptop API.'
+                ? 'Could not reach the live API.'
                 : _errorMessage(firstError),
           );
         }

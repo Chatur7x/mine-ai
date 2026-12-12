@@ -591,6 +591,7 @@ class InteractiveTunnelMap extends StatefulWidget {
     this.style = TunnelMapStyle.standard,
     this.kind = MapKind.route,
     this.topInset = 0,
+    this.controlsBottomInset = 12,
     this.showControls = true,
     this.showCompass = true,
     this.focusProbe,
@@ -607,6 +608,10 @@ class InteractiveTunnelMap extends StatefulWidget {
   /// Logical pixels reserved at the top (glass header overlay) when
   /// fitting/centring, so content is not hidden beneath it.
   final double topInset;
+
+  /// Distance of the zoom-control cluster from the bottom edge
+  /// (raised above overlay cards that cover the bottom-right corner).
+  final double controlsBottomInset;
 
   /// Called after a fit/reset (parent clears its focus stage).
   final VoidCallback? onFit;
@@ -889,7 +894,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
             if (widget.showControls)
               Positioned(
                 right: 10,
-                top: _viewport == null ? 120 : _viewport!.height / 2 - 72,
+                bottom: widget.controlsBottomInset,
                 child: Container(
                   decoration: BoxDecoration(
                     color: palette.surface,

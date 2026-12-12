@@ -10,7 +10,10 @@ const MethodChannel _alertChannel = MethodChannel('urfs/alert');
 
 Future<void> playAlertSound() async {
   try {
-    await _alertChannel.invokeMethod<void>('playAlert');
+    // Timeout guard: a hung channel must never delay the visual alert.
+    await _alertChannel
+        .invokeMethod<void>('playAlert')
+        .timeout(const Duration(milliseconds: 800), onTimeout: () {});
   } on PlatformException {
     // Sound is best-effort; the visual alert still shows.
   } on MissingPluginException {
@@ -20,7 +23,9 @@ Future<void> playAlertSound() async {
 
 Future<void> stopAlertSound() async {
   try {
-    await _alertChannel.invokeMethod<void>('stopAlert');
+    await _alertChannel
+        .invokeMethod<void>('stopAlert')
+        .timeout(const Duration(milliseconds: 800), onTimeout: () {});
   } on PlatformException {
     // Ignore: nothing to stop if playback never started.
   } on MissingPluginException {
@@ -86,7 +91,7 @@ class StatusAlertDialog extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   'Live stream changed to ${alert.health.label}$codeText. '
-                  'Check the LIVE tab.',
+                  'Check the Advanced screen.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: p.muted, fontSize: 14, height: 1.4),
                 ),

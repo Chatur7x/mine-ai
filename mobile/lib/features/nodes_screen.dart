@@ -6,7 +6,6 @@ import '../data/models.dart';
 import '../state/providers.dart';
 import '../theme.dart';
 import '../widgets/probe_widgets.dart';
-import '../widgets/strata_widgets.dart';
 
 /// Device list: tap a row → larger box → tap it → full-page detail.
 class NodesScreen extends ConsumerStatefulWidget {
@@ -58,8 +57,7 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
                   ],
                 ),
               ),
-              const DemoChip(),
-              const ThemeToggle(),
+              const AdvancedMenuButton(),
             ],
           ),
         ),
@@ -73,10 +71,6 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
               ),
             ),
             data: (probes) {
-              Probe? expanded;
-              for (final probe in probes) {
-                if (probe.id == _expandedId) expanded = probe;
-              }
               return ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 children: [
@@ -89,20 +83,21 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
                         onTap: () => _toggleProbe(probes[i]),
                       ),
                     ),
+                    // Expanded detail opens directly under its own row.
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 280),
+                      curve: Curves.easeInOut,
+                      alignment: Alignment.topCenter,
+                      child: probes[i].id == _expandedId
+                          ? Padding(
+                              key: ValueKey(probes[i].id),
+                              padding: const EdgeInsets.only(top: 12),
+                              child: ProbeExpandedCard(probe: probes[i]),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
                     if (i != probes.length - 1) const SizedBox(height: 12),
                   ],
-                  AnimatedSize(
-                    duration: const Duration(milliseconds: 280),
-                    curve: Curves.easeInOut,
-                    alignment: Alignment.topCenter,
-                    child: expanded == null
-                        ? const SizedBox.shrink()
-                        : Padding(
-                            key: ValueKey(expanded.id),
-                            padding: const EdgeInsets.only(top: 12),
-                            child: ProbeExpandedCard(probe: expanded),
-                          ),
-                  ),
                 ],
               );
             },

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stratawatch/data/live_repository.dart';
@@ -11,6 +12,20 @@ import 'package:stratawatch/widgets/tunnel_map.dart';
 import 'package:stratawatch/widgets/waveform_chart.dart';
 
 void main() {
+  setUp(() {
+    // Native ringtone channel: no-op in tests so alerts show instantly.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('urfs/alert'),
+          (call) async => null,
+        );
+  });
+
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('urfs/alert'), null);
+  });
+
   testWidgets('shows map first, then devices list on tab tap', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -26,7 +41,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('URFS Monitoring'), findsOneWidget);
-    expect(find.text('SYNTHETIC DEMO ONLY'), findsWidgets);
+    expect(find.text('SYNTHETIC DEMO ONLY'), findsNothing);
 
     await tester.tap(find.text('DEVICES'));
     await tester.pump();
@@ -36,12 +51,28 @@ void main() {
     expect(find.text('1 · North Face'), findsWidgets);
     expect(find.text('3 · Lower Drift'), findsWidgets);
 
-    await tester.tap(find.text('LIVE'));
+    // LIVE tab is gone: Advanced opens from the top-right menu.
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Advanced'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('Live demo'), findsOneWidget);
-    expect(find.text('Laptop API address'), findsOneWidget);
+    expect(find.text('Advanced'), findsWidgets);
+    expect(find.text('Show demo alert'), findsOneWidget);
+    expect(find.text('Laptop API address'), findsNothing);
+
+    await tester.tap(find.text('Show demo alert'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Warning'), findsOneWidget);
+
+    await tester.tap(find.text('Dismiss'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Warning'), findsNothing);
   });
 
   testWidgets('waveform chart renders legend and empty state', (tester) async {

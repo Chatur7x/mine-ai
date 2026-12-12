@@ -41,33 +41,6 @@ class StrataCard extends StatelessWidget {
   }
 }
 
-/// The single demo label for a screen (synthetic data only).
-class DemoChip extends StatelessWidget {
-  const DemoChip({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Theme.of(context).strata;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        color: p.surfaceAlt,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: p.gold.withValues(alpha: 0.55)),
-      ),
-      child: Text(
-        'SYNTHETIC DEMO ONLY',
-        style: TextStyle(
-          color: p.gold,
-          fontSize: 9,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 1.0,
-        ),
-      ),
-    );
-  }
-}
-
 /// Light/dark toggle (icon button, labelled for accessibility).
 class ThemeToggle extends ConsumerWidget {
   const ThemeToggle({super.key});

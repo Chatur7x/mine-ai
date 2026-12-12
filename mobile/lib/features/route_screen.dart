@@ -30,15 +30,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
   /// Stage state: null = whole-route stage, otherwise the zoomed device id.
   String? _focusedId;
 
-  TunnelMapStyle _style = TunnelMapStyle.standard;
   MapKind _kind = MapKind.route;
-
-  void _cycleStyle() {
-    setState(
-      () => _style = TunnelMapStyle
-          .values[(_style.index + 1) % TunnelMapStyle.values.length],
-    );
-  }
 
   void _selectMine(String mineId) {
     ref.read(selectedMineProvider.notifier).state = mineId;
@@ -85,8 +77,8 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                     key: _mapKey,
                     probes: probes,
                     selectedId: selected?.id,
-                    style: _style,
                     kind: _kind,
+                    controlsBottomInset: showCompact ? 128 : 16,
                     topInset: 176,
                     onProbeTap: _onProbeTap,
                     onFit: () {
@@ -121,26 +113,6 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                           const SizedBox(width: 12),
                           _LegendLine(color: p.gold, label: 'STOPE'),
                         ],
-                        const SizedBox(width: 10),
-                        Container(width: 1, height: 14, color: p.border),
-                        Tooltip(
-                          message: 'Map style: ${_style.name}',
-                          child: InkWell(
-                            onTap: _cycleStyle,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                              ),
-                              child: Icon(
-                                Icons.tune,
-                                size: 16,
-                                color: _style == TunnelMapStyle.standard
-                                    ? p.muted
-                                    : p.accent,
-                              ),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -238,8 +210,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                                 ),
                               ),
                             ),
-                            const DemoChip(),
-                            const ThemeToggle(),
+                            const AdvancedMenuButton(),
                           ],
                         ),
                       ),

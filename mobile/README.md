@@ -3,12 +3,13 @@
 Built from the StrataWatch Figma design (`design/figma-ready/`,
 Figma file `a8r3BHjdNmfzzna08bLEt8`), in light and dark themes.
 
-The map and device data are **synthetic demo data** (labelled
-"SYNTHETIC DEMO ONLY" in the app): there is no verified live sensor
-protocol, route-geometry API or field-validated model in this repository.
-The LIVE tab polls the demo API's experimental latest-result endpoint
-(see below); its scores come from a synthetic-trained model and are not
-validated for real mine conditions or safety decisions.
+The map and device data are **synthetic demo data**: there is no
+verified live sensor protocol, route-geometry API or field-validated
+model in this repository. Live polling (backend + Supabase, see below)
+runs at app level while foregrounded and feeds the status pills,
+graphs and Warning/Critical alerts on every screen; its scores come
+from a synthetic-trained model and are not validated for real mine
+conditions or safety decisions.
 
 ## Screens
 
@@ -18,39 +19,46 @@ validated for real mine conditions or safety decisions.
   route, junctions, access branches, numbered devices 1–3) and
   **Mine Plan** (level drifts LV 280/260/240, ramp, vent raise, stope
   blocks; selected device's level highlighted). Drag to pan, pinch to
-  zoom, `+`/`−`/FIT controls, compass, legend, and a LAYERS cycle
-  (Standard / Focus / Minimal). Tap a marker → animated zoom + compact
-  card with live status pill; tap again → full device page with
-  LIVE STREAM status (OK/WARNING/CRITICAL) and ax/ay/az waveform graph.
-  The live stream itself is the single shared backend/Supabase feed.
-- **Devices** — device list: tap a row → larger box → tap it → full page.
-- **Live** — latest experimental window result from the demo API
-  (`GET /v1/live/latest`, refreshed every second when `API_BASE_URL` is
-  set); synthetic-trained model, not field validated.
+  zoom, `+`/`−`/FIT controls at the bottom-right, compass and legend.
+  Tap a marker → animated zoom + compact card with live status pill;
+  tap again → full device page with LIVE STREAM status
+  (OK/WARNING/CRITICAL) and ax/ay/az waveform graph. The live stream
+  itself is the single shared backend/Supabase feed.
+- **Devices** — device list: tap a row → larger box opens directly
+  beneath that row → tap it → full page.
+- **Advanced** (⋮ menu, top-right) — latest experimental window result
+  (`GET /v1/live/latest` and/or Supabase `node1`, polished every 2s
+  while foregrounded), waveform graph, theme toggle, and a
+  **Show demo alert** button that instantly fires a Warning alert.
+  Endpoints are build-time dart-defines only; there is no address field.
 - **Device detail (full page)** — full-bleed map centred on the device
   (still pannable/pinch-zoomable), location + connected state.
 
-There are deliberately **no** alert/history screens, quick actions,
-emergency warnings or rock-activity charts (removed from the design).
+There are deliberately **no** history screens, quick actions or
+rock-activity charts. Status changes into Warning/Critical raise an
+iOS-style alert popup with alarm sound (also over the lock screen)
+until dismissed.
 
 ## Architecture
 
 - Flutter / Dart, Material 3 customised to the Figma palette
   (cream `#F7F3E9`, purple `#7056A8`, gold `#C79B45`; dark `#171521` /
-  `#B8A0E6`). Light/dark toggle is the icon button in each screen header.
+  `#B8A0E6`). Light/dark toggle lives on the Advanced screen.
 - Riverpod for state (theme, navigation, selected probe, probe cache).
 - Drift over SQLite caches **probe metadata + latest status only**
   (`lib/data/database.dart`). Raw high-rate sensor streams are never
   stored in SQLite.
 - Data boundaries: `ProbeSource` (`lib/data/probe_repository.dart`) for
   map/devices demo data, and `LiveSource` (`lib/data/live_repository.dart`)
-  + `LiveNotifier` polling for the LIVE tab. Widgets never do raw HTTP.
-  Polling runs only while the LIVE tab is active. A real gateway
-  implements these interfaces later; the UI does not change.
-- API base URL: `--dart-define=API_BASE_URL=...` (see below), or type the
-  laptop address on the LIVE tab. Map/devices data comes from
-  `DemoProbeSource` only. The LIVE tab polls `GET /v1/live/latest`;
-  `POST /v1/demo/predict` is never called by the app.
+  + `LiveNotifier` polling for live data. Widgets never do raw HTTP.
+  Polling runs at app level while foregrounded (paused in background),
+  feeding status pills, graphs and alerts on every screen. A real
+  gateway implements these interfaces later; the UI does not change.
+- Endpoints are build-time only: `--dart-define=API_BASE_URL=...` for the
+  laptop backend and/or `--dart-define=SUPABASE_URL=...` +
+  `--dart-define=SUPABASE_ANON_KEY=...` for Supabase `node1` (see
+  `--dart-define-from-file`). Map/devices data comes from
+  `DemoProbeSource` only; `POST /v1/demo/predict` is never called.
 - Application ID: `com.urfs.monitoring`.
 
 ## Prerequisites
@@ -81,7 +89,7 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080
 
 ## Live server (repo root, Python)
 
-The LIVE tab expects one server on port 8080 serving
+The Advanced screen expects one server on port 8080 serving
 `GET /v1/live/latest` (experimental, synthetic-trained model):
 
 ```powershell
@@ -96,8 +104,10 @@ pip install -r requirements-api.txt
 uvicorn api.app:app --host 0.0.0.0 --port 8080
 ```
 
-Run only one of them at a time (same port). The phone and laptop must be
-on the same Wi-Fi/LAN; enter `http://<laptop-LAN-IP>:8080` on the LIVE tab.
+Run only one of them at a time (same port). For the laptop backend, the
+phone and laptop must be on the same Wi-Fi/LAN and the build must be
+configured with `--dart-define=API_BASE_URL=http://<laptop-LAN-IP>:8080`
+(or use Supabase `node1`, which needs no LAN).
 
 ## Release signing
 

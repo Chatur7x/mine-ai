@@ -1,6 +1,6 @@
 /// Mine sites shown by the app. Geometry and probe positions are
-/// concept/demo data (see the SYNTHETIC DEMO ONLY label in the UI);
-/// the live stream itself is the single shared backend/Supabase feed.
+/// concept/demo data; the live stream itself is the single shared
+/// backend/Supabase feed.
 class MineSite {
   const MineSite({
     required this.id,
