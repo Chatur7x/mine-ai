@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'data/live_repository.dart';
 import 'features/nodes_screen.dart';
 import 'features/route_screen.dart';
 import 'features/live_screen.dart';
 import 'state/providers.dart';
 import 'theme.dart';
+import 'widgets/status_alert.dart';
 
 void main() {
   runApp(const ProviderScope(child: UrfsApp()));
@@ -72,8 +76,32 @@ class _AppShellState extends ConsumerState<AppShell>
     super.dispose();
   }
 
+  bool _alertOpen = false;
+
+  Future<void> _showAlert(LiveAlert alert) async {
+    if (_alertOpen) return;
+    _alertOpen = true;
+    await playAlertSound();
+    if (mounted) {
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => StatusAlertDialog(alert: alert),
+      );
+    }
+    await stopAlertSound();
+    _alertOpen = false;
+    if (mounted) _liveNotifier.ackAlert();
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen<LiveState>(liveProvider, (previous, next) {
+      final alert = next.alert;
+      if (alert != null && alert != previous?.alert) {
+        unawaited(_showAlert(alert));
+      }
+    });
     final p = Theme.of(context).strata;
     final index = ref.watch(navigationIndexProvider);
 

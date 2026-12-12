@@ -35,6 +35,13 @@ void main() {
       expect(reading.waveformAz, isNull);
     });
 
+    test('parses supabase status code', () {
+      final reading = LiveReading.fromJson({'status': 2, 'score': null});
+      expect(reading.statusCode, 2);
+      final invalid = LiveReading.fromJson({'status': 9});
+      expect(invalid.statusCode, isNull);
+    });
+
     test('parses numeric fields and timestamp', () {
       final reading = LiveReading.fromJson({
         'status': 'NORMAL',
@@ -69,6 +76,68 @@ void main() {
         LiveHealth.unknown,
       );
       expect(healthForReading(null), LiveHealth.unknown);
+    });
+  });
+
+  group('readingFromSupabaseRows', () {
+    test('waveform is chronological, latest row drives fields', () {
+      final reading = readingFromSupabaseRows([
+        {
+          'ax': 3.0,
+          'ay': 6.0,
+          'az': 9.0,
+          'piezo': 30.0,
+          'status': 2,
+          'created_at': '2026-12-12T00:00:03Z',
+        },
+        {
+          'ax': 2.0,
+          'ay': 5.0,
+          'az': 8.0,
+          'piezo': 20.0,
+          'status': 1,
+          'created_at': '2026-12-12T00:00:02Z',
+        },
+        {
+          'ax': 1.0,
+          'ay': 4.0,
+          'az': 7.0,
+          'piezo': 10.0,
+          'status': 1,
+          'created_at': '2026-12-12T00:00:01Z',
+        },
+      ]);
+      expect(reading.waveformAx, [1.0, 2.0, 3.0]);
+      expect(reading.waveformAy, [4.0, 5.0, 6.0]);
+      expect(reading.piezoRaw, 30.0);
+      expect(reading.statusCode, 2);
+      expect(reading.status, 'WATCH');
+      expect(healthForReading(reading), LiveHealth.warning);
+    });
+
+    test('empty rows give WAITING with no waveform', () {
+      final reading = readingFromSupabaseRows([]);
+      expect(reading.status, 'WAITING');
+      expect(reading.waveformAx, isNull);
+    });
+  });
+
+  group('mergeReadings', () {
+    test('supabase supplies waveform/status, backend supplies score', () {
+      final merged = mergeReadings(
+        const LiveReading(status: 'NORMAL', score: 0.1, threshold: 0.9),
+        const LiveReading(
+          status: 'WATCH',
+          statusCode: 2,
+          waveformAx: [1.0, 2.0],
+        ),
+      );
+      expect(merged.score, 0.1);
+      expect(merged.threshold, 0.9);
+      expect(merged.waveformAx, [1.0, 2.0]);
+      expect(merged.statusCode, 2);
+      // Score bands take precedence over the status code.
+      expect(healthForReading(merged), LiveHealth.ok);
     });
   });
 

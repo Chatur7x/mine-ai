@@ -6,6 +6,7 @@ import 'package:stratawatch/data/probe_repository.dart';
 import 'package:stratawatch/main.dart';
 import 'package:stratawatch/state/providers.dart';
 import 'package:stratawatch/theme.dart';
+import 'package:stratawatch/widgets/status_alert.dart';
 import 'package:stratawatch/widgets/tunnel_map.dart';
 import 'package:stratawatch/widgets/waveform_chart.dart';
 
@@ -94,5 +95,26 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.byType(InteractiveTunnelMap), findsOneWidget);
+  });
+
+  testWidgets('status alert dialog shows warning and dismiss', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: strataLightTheme(),
+        home: Scaffold(
+          body: StatusAlertDialog(
+            alert: LiveAlert(
+              health: LiveHealth.warning,
+              statusCode: 2,
+              occurredAt: DateTime(2026, 12, 12),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Warning'), findsOneWidget);
+    expect(find.textContaining('status 2'), findsOneWidget);
+    expect(find.text('Dismiss'), findsOneWidget);
   });
 }

@@ -51,17 +51,32 @@ final navigationIndexProvider = StateProvider<int>((ref) => 0);
 final liveSourceProvider = Provider<LiveSource>((ref) => HttpLiveSource());
 
 class LiveState {
-  const LiveState({required this.endpoint, this.reading, this.error});
+  const LiveState({
+    required this.endpoint,
+    this.reading,
+    this.error,
+    this.alert,
+  });
 
   final String endpoint;
   final LiveReading? reading;
   final String? error;
 
-  LiveState copyWith({String? endpoint, LiveReading? reading, String? error}) {
+  /// Set when health transitions into WARNING/CRITICAL; cleared on ack.
+  final LiveAlert? alert;
+
+  LiveState copyWith({
+    String? endpoint,
+    LiveReading? reading,
+    String? error,
+    LiveAlert? alert,
+    bool clearAlert = false,
+  }) {
     return LiveState(
       endpoint: endpoint ?? this.endpoint,
       reading: reading ?? this.reading,
       error: error,
+      alert: clearAlert ? null : (alert ?? this.alert),
     );
   }
 }
@@ -70,10 +85,11 @@ class LiveState {
 /// (started/stopped by AppShell lifecycle), so map/detail status
 /// pills and graphs stay current on every tab.
 class LiveNotifier extends StateNotifier<LiveState> {
-  LiveNotifier(this._source, String initialEndpoint)
+  LiveNotifier(this._source, this._supabaseSource, String initialEndpoint)
     : super(LiveState(endpoint: initialEndpoint));
 
   final LiveSource _source;
+  final LiveSource? _supabaseSource;
   Timer? _timer;
   bool _active = false;
   bool _inFlight = false;
@@ -82,7 +98,7 @@ class LiveNotifier extends StateNotifier<LiveState> {
 
   void _startTimer() {
     _timer?.cancel();
-    if (state.endpoint.isEmpty) return;
+    if (state.endpoint.isEmpty && _supabaseSource == null) return;
     _timer = Timer.periodic(_interval, (_) => unawaited(pollNow()));
   }
 
@@ -103,31 +119,78 @@ class LiveNotifier extends StateNotifier<LiveState> {
     final endpoint = raw.trim().replaceAll(RegExp(r'/+$'), '');
     state = state.copyWith(
       endpoint: endpoint,
-      error: endpoint.isEmpty ? 'Enter the laptop API address.' : null,
+      error: endpoint.isEmpty && _supabaseSource == null
+          ? 'Enter the laptop API address.'
+          : null,
     );
-    if (endpoint.isNotEmpty && _active) {
+    if (_active && (endpoint.isNotEmpty || _supabaseSource != null)) {
       _startTimer();
       unawaited(pollNow());
     }
   }
 
+  void ackAlert() {
+    if (state.alert != null) state = state.copyWith(clearAlert: true);
+  }
+
+  String _errorMessage(Object error) {
+    if (error is FormatException) return error.message;
+    if (error is LiveApiException) return error.message;
+    return _supabaseSource != null
+        ? 'Could not reach the laptop API or Supabase.'
+        : 'Could not reach the laptop API.';
+  }
+
   Future<void> pollNow() async {
     if (_inFlight || !_active) return;
-    if (state.endpoint.isEmpty) {
+    if (state.endpoint.isEmpty && _supabaseSource == null) {
       state = state.copyWith(error: 'Enter the laptop API address.');
       return;
     }
     _inFlight = true;
     try {
-      final reading = await _source.fetchLatest(state.endpoint);
-      if (mounted) state = state.copyWith(reading: reading, error: null);
-    } on FormatException catch (e) {
-      if (mounted) state = state.copyWith(error: e.message);
-    } on LiveApiException catch (e) {
-      if (mounted) state = state.copyWith(error: e.message);
-    } catch (_) {
+      LiveReading? backend;
+      LiveReading? supabase;
+      Object? firstError;
+      if (state.endpoint.isNotEmpty) {
+        try {
+          backend = await _source.fetchLatest(state.endpoint);
+        } catch (e) {
+          firstError ??= e;
+        }
+      }
+      if (_supabaseSource != null) {
+        try {
+          supabase = await _supabaseSource.fetchLatest(state.endpoint);
+        } catch (e) {
+          firstError ??= e;
+        }
+      }
+      if (backend == null && supabase == null) {
+        if (mounted) {
+          state = state.copyWith(
+            error: firstError == null
+                ? 'Could not reach the laptop API.'
+                : _errorMessage(firstError),
+          );
+        }
+        return;
+      }
+      final merged = mergeReadings(backend, supabase);
+      final previousHealth = healthForReading(state.reading);
+      final newHealth = healthForReading(merged);
+      var alert = state.alert;
+      if ((newHealth == LiveHealth.warning ||
+              newHealth == LiveHealth.critical) &&
+          newHealth != previousHealth) {
+        alert = LiveAlert(
+          health: newHealth,
+          statusCode: merged.statusCode,
+          occurredAt: DateTime.now(),
+        );
+      }
       if (mounted) {
-        state = state.copyWith(error: 'Could not reach the laptop API.');
+        state = state.copyWith(reading: merged, error: null, alert: alert);
       }
     } finally {
       _inFlight = false;
@@ -141,6 +204,15 @@ class LiveNotifier extends StateNotifier<LiveState> {
   }
 }
 
+const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const _supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
 final liveProvider = StateNotifierProvider<LiveNotifier, LiveState>(
-  (ref) => LiveNotifier(ref.watch(liveSourceProvider), apiBaseUrl),
+  (ref) => LiveNotifier(
+    ref.watch(liveSourceProvider),
+    (_supabaseUrl.isNotEmpty && _supabaseAnonKey.isNotEmpty)
+        ? SupabaseLiveSource(_supabaseUrl, _supabaseAnonKey)
+        : null,
+    apiBaseUrl,
+  ),
 );
