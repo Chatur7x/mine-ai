@@ -41,7 +41,10 @@ class MainActivity : FlutterActivity() {
 
     private fun playAlertSound() {
         stopAlertSound()
-        val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+        // Use the phone's default ringtone (not the alarm sound), looping
+        // until the alert is dismissed. Fall back to the notification
+        // sound if no ringtone is configured.
+        val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
         ringtone = RingtoneManager.getRingtone(applicationContext, uri)?.apply {
             isLooping = true

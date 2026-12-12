@@ -35,7 +35,7 @@ Future<void> stopAlertSound() async {
 
 /// iOS-style system alert: frosted glass card, centred text, single
 /// dismiss action. Shown over the lock screen (see MainActivity flags)
-/// with the alarm ringtone looped until dismissed.
+/// with the phone's default ringtone looped until dismissed.
 class StatusAlertDialog extends StatelessWidget {
   const StatusAlertDialog({super.key, required this.alert});
 
