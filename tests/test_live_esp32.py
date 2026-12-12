@@ -84,7 +84,7 @@ def test_post_to_supabase_posts_json_with_auth_headers(monkeypatch):
 
     monkeypatch.setattr(live_esp32.urlrequest, "urlopen", fake_urlopen)
     assert post_to_supabase({"pitch": 1.0}, url="https://example.supabase.co/", key="anon-key") is True
-    assert captured["url"] == "https://example.supabase.co/rest/v1/sensor_readings"
+    assert captured["url"] == "https://example.supabase.co/rest/v1/node1"
     assert captured["method"] == "POST" and captured["data"] == {"pitch": 1.0}
     assert captured["apikey"] == "anon-key" and captured["auth"] == "Bearer anon-key"
 

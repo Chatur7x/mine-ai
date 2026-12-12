@@ -112,7 +112,7 @@ int? _statusCode(Object? value) {
   return (code != null && code >= 1 && code <= 3) ? code : null;
 }
 
-/// Build a reading from Supabase `sensor_readings` rows ordered newest
+/// Build a reading from Supabase `node1` rows ordered newest
 /// first (as returned by PostgREST `order=created_at.desc`).
 LiveReading readingFromSupabaseRows(List<dynamic> rowsJson) {
   double? numValue(Object? value) => value is num
@@ -270,7 +270,7 @@ class SupabaseLiveSource implements LiveSource {
   @override
   Future<LiveReading> fetchLatest(String ignored) async {
     final uri = Uri.parse(
-      '${baseUrl.replaceAll(RegExp(r'/+$'), '')}/rest/v1/sensor_readings'
+      '${baseUrl.replaceAll(RegExp(r'/+$'), '')}/rest/v1/node1'
       '?select=pitch,roll,yaw,ax,ay,az,piezo,status,created_at'
       '&order=created_at.desc&limit=120',
     );

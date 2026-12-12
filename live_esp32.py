@@ -25,7 +25,7 @@ FIELD_COUNT = 14
 RATE_CHECK_S = 2.0
 RATE_TOLERANCE = 0.05
 SUPABASE_POST_INTERVAL_S = 5.0
-SUPABASE_DEFAULT_TABLE = "sensor_readings"
+SUPABASE_DEFAULT_TABLE = "node1"
 DISCLAIMER = "SYNTHETIC DEMO ONLY. Not field validated. Not for safety decisions."
 
 
@@ -144,7 +144,7 @@ def main():
     parser.add_argument("--supabase-interval", type=float, default=SUPABASE_POST_INTERVAL_S,
                         help="seconds between Supabase posts (default: 5)")
     parser.add_argument("--supabase-table", default=os.environ.get("SUPABASE_TABLE", SUPABASE_DEFAULT_TABLE),
-                        help="Supabase table to insert into (default: sensor_readings)")
+                        help="Supabase table to insert into (default: node1)")
     args = parser.parse_args()
     if args.baud <= 0 or args.http_port <= 0:
         parser.error("--baud and --http-port must be positive")
