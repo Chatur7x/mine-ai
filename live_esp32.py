@@ -56,14 +56,28 @@ def downsample_waveform(samples, max_points=120):
     }
 
 
-def build_supabase_payload(row):
+def health_status_code(score, threshold, event_like):
+    """Map a prediction to the app status code: 1=OK, 2=Warning, 3=Critical.
+
+    Display bands over the binary model output: Critical at score
+    reaching 1.5x the model threshold, Warning when event-like.
+    """
+    if score is not None and threshold is not None and score >= threshold * 1.5:
+        return 3
+    return 2 if event_like else 1
+
+
+def build_supabase_payload(row, status=1):
     """Map one ESP32 row onto the existing Supabase table columns.
 
     Column assignment: linAx->ax, linAy->ay, linAz->az, pitch->pitch,
-    roll->roll, yaw->yaw, piezoRaw->piezo. Only these columns are sent, so
-    the insert fails neither on unknown columns nor on NOT NULL columns
-    that have database defaults (e.g. id/created_at).
+    roll->roll, yaw->yaw, piezoRaw->piezo, status->status (1/2/3).
+    Only these columns are sent, so the insert fails neither on unknown
+    columns nor on NOT NULL columns that have database defaults
+    (e.g. id/created_at).
     """
+    if status not in (1, 2, 3):
+        raise ValueError(f"status must be 1, 2 or 3, got {status!r}")
     return {
         "pitch": float(row[0]),
         "roll": float(row[1]),
@@ -72,6 +86,7 @@ def build_supabase_payload(row):
         "ay": float(row[4]),    # linAy
         "az": float(row[5]),    # linAz
         "piezo": float(row[12]),  # piezoVal / piezoRaw
+        "status": int(status),
     }
 
 
@@ -144,6 +159,7 @@ def main():
     piezo_samples = deque(maxlen=WIN)
     arrivals = deque()
     live_state = {"latest": None}
+    last_health_status = 1
     last_supabase_post = None
     since_prediction = valid_total = malformed = empty_reads = nonempty_total = 0
     last_status = last_rate_warning = time.monotonic()
@@ -219,7 +235,7 @@ def main():
                 if args.supabase and (last_supabase_post is None
                                        or now - last_supabase_post >= args.supabase_interval):
                     # Post in a thread so a slow network never stalls serial reads at FS rows/s.
-                    payload = build_supabase_payload(row)
+                    payload = build_supabase_payload(row, status=last_health_status)
                     Thread(target=post_to_supabase,
                            kwargs={"payload": payload, "url": supabase_url, "key": supabase_key,
                                    "table": args.supabase_table},
@@ -258,6 +274,9 @@ def main():
 
                 result = predict_multimodal(np.asarray(accel_samples, dtype=np.float32),
                                             np.asarray(piezo_samples, dtype=np.float32))
+                last_health_status = health_status_code(
+                    result.get("score"), result.get("threshold"),
+                    bool(result.get("event_like")))
                 piezo_value = float(row[12])
                 result.update({"piezo_raw": piezo_value,
                                "piezo_reported_peak_frequency": peak_frequency,

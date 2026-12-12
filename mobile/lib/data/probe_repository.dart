@@ -34,35 +34,174 @@ class DemoProbeSource implements ProbeSource {
 
   final String baseUrl;
 
-  static const demoProbes = <Probe>[
-    Probe(
-      id: 'p01',
-      code: 'P-01',
-      name: 'North Face',
-      location: 'North access spur',
-      mapX: 48,
-      mapY: 548,
-    ),
-    Probe(
-      id: 'p02',
-      code: 'P-02',
-      name: 'East Wall',
-      location: 'East gallery approach',
-      mapX: 208,
-      mapY: 252,
-    ),
-    Probe(
-      id: 'p03',
-      code: 'P-03',
-      name: 'Lower Drift',
-      location: 'Lower drift spur',
-      mapX: 320,
-      mapY: 72,
-    ),
-  ];
+  /// Probes per mine (ids are `<mineId>-p0<n>`), in route order.
+  static const probesByMine = <String, List<Probe>>{
+    'm07': [
+      Probe(
+        id: 'm07-p01',
+        code: 'P-01',
+        name: 'North Face',
+        location: 'North access spur',
+        mapX: 48,
+        mapY: 548,
+      ),
+      Probe(
+        id: 'm07-p02',
+        code: 'P-02',
+        name: 'East Wall',
+        location: 'East gallery approach',
+        mapX: 208,
+        mapY: 252,
+      ),
+      Probe(
+        id: 'm07-p03',
+        code: 'P-03',
+        name: 'Lower Drift',
+        location: 'Lower drift spur',
+        mapX: 320,
+        mapY: 72,
+      ),
+    ],
+    'm04': [
+      Probe(
+        id: 'm04-p01',
+        code: 'P-01',
+        name: 'Portal Face',
+        location: 'Portal access',
+        mapX: 58,
+        mapY: 532,
+      ),
+      Probe(
+        id: 'm04-p02',
+        code: 'P-02',
+        name: 'Haulage Wall',
+        location: 'East haulage',
+        mapX: 190,
+        mapY: 300,
+      ),
+      Probe(
+        id: 'm04-p03',
+        code: 'P-03',
+        name: 'Vent Rise',
+        location: 'Return airway',
+        mapX: 305,
+        mapY: 95,
+      ),
+    ],
+    'm11': [
+      Probe(
+        id: 'm11-p01',
+        code: 'P-01',
+        name: 'Deep Face',
+        location: 'Main winze',
+        mapX: 42,
+        mapY: 560,
+      ),
+      Probe(
+        id: 'm11-p02',
+        code: 'P-02',
+        name: 'Sump Wall',
+        location: 'Sump drift',
+        mapX: 198,
+        mapY: 235,
+      ),
+      Probe(
+        id: 'm11-p03',
+        code: 'P-03',
+        name: 'Bottom Level',
+        location: 'Deep exploration',
+        mapX: 312,
+        mapY: 60,
+      ),
+    ],
+    'm02': [
+      Probe(
+        id: 'm02-p01',
+        code: 'P-01',
+        name: 'West Face',
+        location: 'West access',
+        mapX: 62,
+        mapY: 525,
+      ),
+      Probe(
+        id: 'm02-p02',
+        code: 'P-02',
+        name: 'Ore Pass',
+        location: 'Ore pass 2',
+        mapX: 215,
+        mapY: 270,
+      ),
+      Probe(
+        id: 'm02-p03',
+        code: 'P-03',
+        name: 'Top Level',
+        location: 'Top exploration',
+        mapX: 315,
+        mapY: 88,
+      ),
+    ],
+    'm09': [
+      Probe(
+        id: 'm09-p01',
+        code: 'P-01',
+        name: 'Stope Crown',
+        location: 'Upper stope',
+        mapX: 44,
+        mapY: 555,
+      ),
+      Probe(
+        id: 'm09-p02',
+        code: 'P-02',
+        name: 'Stope Wall',
+        location: 'Working stope',
+        mapX: 202,
+        mapY: 242,
+      ),
+      Probe(
+        id: 'm09-p03',
+        code: 'P-03',
+        name: 'Crown Pillar',
+        location: 'Crown access',
+        mapX: 326,
+        mapY: 66,
+      ),
+    ],
+    'm05': [
+      Probe(
+        id: 'm05-p01',
+        code: 'P-01',
+        name: 'Deep Face',
+        location: 'Main shaft',
+        mapX: 52,
+        mapY: 542,
+      ),
+      Probe(
+        id: 'm05-p02',
+        code: 'P-02',
+        name: 'Pump Wall',
+        location: 'Pump chamber',
+        mapX: 200,
+        mapY: 262,
+      ),
+      Probe(
+        id: 'm05-p03',
+        code: 'P-03',
+        name: 'Bottom Sump',
+        location: 'Bottom level',
+        mapX: 318,
+        mapY: 78,
+      ),
+    ],
+  };
+
+  /// Mine 07 probes (default mine, kept for existing callers/tests).
+  static List<Probe> get demoProbes => probesByMine['m07']!;
+
+  static List<Probe> get allProbes =>
+      probesByMine.values.expand((probes) => probes).toList();
 
   @override
-  Future<List<Probe>> fetchProbes() async => demoProbes;
+  Future<List<Probe>> fetchProbes() async => allProbes;
 
   @override
   Future<bool> checkApiHealth() async {
@@ -117,11 +256,13 @@ class ProbeRepository {
     }
   }
 
-  Stream<List<Probe>> watchProbes() {
+  /// Probes for one mine, ordered by code (P-01, P-02, P-03).
+  Stream<List<Probe>> watchProbesForMine(String mineId) {
     final query = _db.select(_db.probes)
       ..orderBy([(t) => OrderingTerm.asc(t.code)]);
     return query.watch().map(
       (rows) => rows
+          .where((row) => row.id.startsWith('$mineId-'))
           .map(
             (row) => Probe(
               id: row.id,

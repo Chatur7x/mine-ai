@@ -3,6 +3,7 @@ import json
 from urllib.error import URLError
 
 import numpy as np
+import pytest
 from fastapi.testclient import TestClient
 
 import live_esp32
@@ -37,8 +38,11 @@ def test_build_supabase_payload_maps_to_existing_table_columns():
     payload = build_supabase_payload(row)
     # linAx/linAy/linAz -> ax/ay/az (not the raw ax/ay/az columns 7-9), piezoVal -> piezo.
     assert payload == {"pitch": 1.0, "roll": 2.0, "yaw": 3.0,
-                       "ax": 4.0, "ay": 5.0, "az": 6.0, "piezo": 13.0}
-    assert set(payload) == {"pitch", "roll", "yaw", "ax", "ay", "az", "piezo"}
+                       "ax": 4.0, "ay": 5.0, "az": 6.0, "piezo": 13.0,
+                       "status": 1}
+    assert build_supabase_payload(row, status=3)["status"] == 3
+    with pytest.raises(ValueError):
+        build_supabase_payload(row, status=9)
     json.dumps(payload)  # must be JSON-serializable for the REST POST
 
 

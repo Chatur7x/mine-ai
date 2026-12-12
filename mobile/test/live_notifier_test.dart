@@ -54,4 +54,38 @@ void main() {
     await notifier.pollNow();
     expect(notifier.state.alert?.health, LiveHealth.critical);
   });
+
+  test('stress: 200 alternating polls keep alert state consistent', () async {
+    const ok = LiveReading(status: 'NORMAL', score: 0.1, threshold: 0.9);
+    const warn = LiveReading(status: 'WATCH', score: 0.95, threshold: 0.9);
+    final readings = List.generate(
+      200,
+      (i) => i.isEven ? ok : warn,
+    );
+    final notifier = LiveNotifier(
+      _QueueSource(readings),
+      null,
+      'http://127.0.0.1:8080',
+    );
+    addTearDown(notifier.dispose);
+
+    notifier.setActive(true);
+    await _flush(); // consumes readings[0] (ok)
+    var alertsSeen = 0;
+    LiveAlert? previous;
+    for (var i = 1; i < 200; i++) {
+      await notifier.pollNow();
+      final alert = notifier.state.alert;
+      if (alert != null && alert != previous) alertsSeen++;
+      previous = alert;
+      if (i.isOdd) {
+        expect(alert?.health, LiveHealth.warning, reason: 'poll $i');
+      } else {
+        expect(alert?.health, LiveHealth.warning, reason: 'poll $i');
+        notifier.ackAlert();
+      }
+    }
+    // One warning transition per ok->warn cycle after the first.
+    expect(alertsSeen, greaterThan(50));
+  });
 }

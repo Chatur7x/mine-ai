@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/mines.dart';
 import '../data/models.dart';
 import '../state/providers.dart';
 import '../theme.dart';
@@ -29,6 +30,7 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
   Widget build(BuildContext context) {
     final p = Theme.of(context).strata;
     final probesAsync = ref.watch(probesProvider);
+    final mine = mineById(ref.watch(selectedMineProvider));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -38,13 +40,22 @@ class _NodesScreenState extends ConsumerState<NodesScreen> {
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  'Devices',
-                  style: TextStyle(
-                    color: p.ink,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      mine.name,
+                      style: TextStyle(
+                        color: p.ink,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      '${mine.region} · ${mine.levelLabel}',
+                      style: TextStyle(color: p.muted, fontSize: 11),
+                    ),
+                  ],
                 ),
               ),
               const DemoChip(),

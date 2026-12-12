@@ -25,14 +25,18 @@ final probeRepositoryProvider = Provider<ProbeRepository>(
   ),
 );
 
-/// Probes from the local Drift cache, seeded from the source on first watch.
+final selectedMineProvider = StateProvider<String>((ref) => 'm07');
+
+/// Probes for the selected mine, from the local Drift cache, seeded
+/// from the source on first watch.
 final probesProvider = StreamProvider<List<Probe>>((ref) async* {
   final repo = ref.watch(probeRepositoryProvider);
+  final mineId = ref.watch(selectedMineProvider);
   await repo.refreshFromSource();
-  yield* repo.watchProbes();
+  yield* repo.watchProbesForMine(mineId);
 });
 
-final selectedProbeIdProvider = StateProvider<String>((ref) => 'p02');
+final selectedProbeIdProvider = StateProvider<String>((ref) => 'm07-p02');
 
 final selectedProbeProvider = Provider<Probe?>((ref) {
   final probes = ref.watch(probesProvider).valueOrNull;

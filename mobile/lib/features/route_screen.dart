@@ -1,6 +1,9 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/mines.dart';
 import '../data/models.dart';
 import '../state/providers.dart';
 import '../theme.dart';
@@ -8,7 +11,7 @@ import '../widgets/probe_widgets.dart';
 import '../widgets/strata_widgets.dart';
 import '../widgets/tunnel_map.dart';
 
-/// Main screen: full-screen tunnel map.
+/// Main screen: full-screen tunnel map under a frosted-glass header.
 ///
 /// Tap a marker → animated zoom to that device + compact detail overlay.
 /// Tap the focused marker (or the compact card) again → full-page detail.
@@ -37,6 +40,13 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
     );
   }
 
+  void _selectMine(String mineId) {
+    ref.read(selectedMineProvider.notifier).state = mineId;
+    ref.read(selectedProbeIdProvider.notifier).state = '$mineId-p02';
+    setState(() => _focusedId = null);
+    _mapKey.currentState?.fitToView();
+  }
+
   void _onProbeTap(Probe probe) {
     ref.read(selectedProbeIdProvider.notifier).state = probe.id;
     if (_focusedId != probe.id) {
@@ -53,39 +63,13 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
     final p = Theme.of(context).strata;
     final probesAsync = ref.watch(probesProvider);
     final selected = ref.watch(selectedProbeProvider);
+    final selectedMine = mineById(ref.watch(selectedMineProvider));
     final showCompact =
         selected != null && _focusedId != null && selected.id == _focusedId;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Stack(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'URFS Monitoring',
-                  style: TextStyle(
-                    color: p.ink,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              const DemoChip(),
-              const ThemeToggle(),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-          child: _MapKindToggle(
-            selected: _kind,
-            onChanged: (kind) => setState(() => _kind = kind),
-          ),
-        ),
-        Expanded(
+        Positioned.fill(
           child: probesAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (error, _) => Center(
@@ -103,6 +87,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                     selectedId: selected?.id,
                     style: _style,
                     kind: _kind,
+                    topInset: 176,
                     onProbeTap: _onProbeTap,
                     onFit: () {
                       if (_focusedId != null) {
@@ -113,7 +98,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                 ),
                 Positioned(
                   left: 12,
-                  top: 12,
+                  top: 186,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
@@ -224,7 +209,128 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
             ),
           ),
         ),
+        // Frosted-glass header floating over the map.
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: ClipRect(
+            child: BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+              child: Container(
+                color: p.surface.withValues(alpha: 0.55),
+                child: SafeArea(
+                  bottom: false,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 10, 8, 6),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'URFS Monitoring',
+                                style: TextStyle(
+                                  color: p.ink,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            const DemoChip(),
+                            const ThemeToggle(),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        height: 36,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          children: [
+                            for (final mine in demoMines) ...[
+                              _MineChip(
+                                mine: mine,
+                                selected: mine.id == selectedMine.id,
+                                onTap: () => _selectMine(mine.id),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                        child: _MapKindToggle(
+                          selected: _kind,
+                          onChanged: (kind) => setState(() => _kind = kind),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ],
+    );
+  }
+}
+
+class _MineChip extends StatelessWidget {
+  const _MineChip({
+    required this.mine,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final MineSite mine;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Theme.of(context).strata;
+    return Semantics(
+      label: mine.name,
+      selected: selected,
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(999),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            color: selected ? p.accentSoft : p.surface,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: selected ? p.accent : p.border),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (selected) ...[
+                Icon(Icons.check, size: 13, color: p.accent),
+                const SizedBox(width: 4),
+              ],
+              Text(
+                mine.name,
+                style: TextStyle(
+                  color: selected ? p.accent : p.ink,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                mine.levelLabel,
+                style: TextStyle(color: p.muted, fontSize: 10),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

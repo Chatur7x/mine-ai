@@ -12,14 +12,17 @@ validated for real mine conditions or safety decisions.
 
 ## Screens
 
-- **Map** (main screen) — full-screen custom-painted tunnel map with two
-  views: **Route** (portrait schematic: primary route, junctions, access
-  branches, numbered devices 1–3) and **Mine Plan** (level drifts
-  LV 280/260/240, ramp, vent raise, stope blocks; selected device's level
-  highlighted). Drag to pan, pinch to zoom, `+`/`−`/FIT controls, compass,
-  legend, and a LAYERS cycle (Standard / Focus / Minimal). Tap a marker →
-  animated zoom + compact card with live status pill; tap again → full
-  device page with LIVE STREAM status and ax/ay/az waveform graph.
+- **Map** (main screen) — full-screen custom-painted tunnel map under a
+  frosted-glass header with a mine selector (6 sites, each with its own
+  three probes) and two views: **Route** (portrait schematic: primary
+  route, junctions, access branches, numbered devices 1–3) and
+  **Mine Plan** (level drifts LV 280/260/240, ramp, vent raise, stope
+  blocks; selected device's level highlighted). Drag to pan, pinch to
+  zoom, `+`/`−`/FIT controls, compass, legend, and a LAYERS cycle
+  (Standard / Focus / Minimal). Tap a marker → animated zoom + compact
+  card with live status pill; tap again → full device page with
+  LIVE STREAM status (OK/WARNING/CRITICAL) and ax/ay/az waveform graph.
+  The live stream itself is the single shared backend/Supabase feed.
 - **Devices** — device list: tap a row → larger box → tap it → full page.
 - **Live** — latest experimental window result from the demo API
   (`GET /v1/live/latest`, refreshed every second when `API_BASE_URL` is
@@ -82,8 +85,10 @@ The LIVE tab expects one server on port 8080 serving
 `GET /v1/live/latest` (experimental, synthetic-trained model):
 
 ```powershell
-# With the ESP32 on USB serial (serves latest predictions over LAN):
-python live_esp32.py --port COM7 --serve --http-port 8080
+# With the ESP32 on USB serial (serves latest predictions over LAN;
+# --supabase also posts each reading with status 1=OK/2=Warning/3=Critical
+# derived from the latest prediction):
+python live_esp32.py --port COM7 --serve --supabase --http-port 8080
 
 # Or the model-only demo API (health + /v1/demo/predict; its
 # /v1/live/latest stays in WAITING state):

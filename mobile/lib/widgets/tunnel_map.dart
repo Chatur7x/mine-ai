@@ -22,10 +22,10 @@ const double tunnelPlanSize = 420;
 Offset probePointFor(Probe probe, MapKind kind) {
   return switch (kind) {
     MapKind.route => Offset(probe.mapX, probe.mapY),
-    MapKind.minePlan => switch (probe.id) {
-      'p01' => const Offset(105, 430),
-      'p02' => const Offset(250, 290),
-      'p03' => const Offset(330, 150),
+    MapKind.minePlan => switch (probe.number) {
+      1 => const Offset(105, 430),
+      2 => const Offset(250, 290),
+      3 => const Offset(330, 150),
       _ => const Offset(210, 320),
     },
   };
@@ -148,13 +148,6 @@ class TunnelMapPainter extends CustomPainter {
   final Animation<double> pulse;
   final TunnelMapStyle style;
 
-  Probe? _byId(String id) {
-    for (final probe in probes) {
-      if (probe.id == id) return probe;
-    }
-    return null;
-  }
-
   void _dashed(
     Canvas canvas,
     Path path,
@@ -208,12 +201,16 @@ class TunnelMapPainter extends CustomPainter {
       }
     }
 
-    final p01 = _byId('p01');
-    final p02 = _byId('p02');
-    final p03 = _byId('p03');
-    final start = p01 == null ? const Offset(48, 548) : _pointFor(p01);
-    final mid = p02 == null ? const Offset(208, 252) : _pointFor(p02);
-    final endMarker = p03 == null ? const Offset(320, 72) : _pointFor(p03);
+    // Probes are ordered P-01, P-02, P-03 for the selected mine.
+    final start = probes.isNotEmpty
+        ? _pointFor(probes[0])
+        : const Offset(48, 548);
+    final mid = probes.length > 1
+        ? _pointFor(probes[1])
+        : const Offset(208, 252);
+    final endMarker = probes.length > 2
+        ? _pointFor(probes[2])
+        : const Offset(320, 72);
     // The drawn primary continues a touch past the last marker.
     final primaryEnd = endMarker + const Offset(6, -22);
 
@@ -380,12 +377,19 @@ class MinePlanPainter extends CustomPainter {
     Offset(150, 84),
   ];
 
-  double? get _selectedLevelY => switch (selectedId) {
-    'p01' => 430.0,
-    'p02' => 290.0,
-    'p03' => 150.0,
-    _ => null,
-  };
+  double? get _selectedLevelY {
+    for (final probe in probes) {
+      if (probe.id == selectedId) {
+        return switch (probe.number) {
+          1 => 430.0,
+          2 => 290.0,
+          3 => 150.0,
+          _ => null,
+        };
+      }
+    }
+    return null;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -586,6 +590,7 @@ class InteractiveTunnelMap extends StatefulWidget {
     this.onFit,
     this.style = TunnelMapStyle.standard,
     this.kind = MapKind.route,
+    this.topInset = 0,
     this.showControls = true,
     this.showCompass = true,
     this.focusProbe,
@@ -598,6 +603,10 @@ class InteractiveTunnelMap extends StatefulWidget {
 
   /// Which map geometry to render (route schematic or mine plan).
   final MapKind kind;
+
+  /// Logical pixels reserved at the top (glass header overlay) when
+  /// fitting/centring, so content is not hidden beneath it.
+  final double topInset;
 
   /// Called after a fit/reset (parent clears its focus stage).
   final VoidCallback? onFit;
@@ -679,10 +688,16 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
     super.dispose();
   }
 
+  double get _availableHeight {
+    final v = _viewport;
+    if (v == null) return 0;
+    return math.max(0.0, v.height - widget.topInset);
+  }
+
   double get _fitScale {
     final v = _viewport;
-    if (v == null || v.isEmpty) return 1;
-    return math.min(v.width / _worldWidth, v.height / _worldHeight);
+    if (v == null || v.isEmpty || _availableHeight <= 0) return 1;
+    return math.min(v.width / _worldWidth, _availableHeight / _worldHeight);
   }
 
   double get _currentScale {
@@ -694,7 +709,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
     final v = _viewport!;
     final scale = _fitScale;
     final tx = (v.width - _worldWidth * scale) / 2;
-    final ty = (v.height - _worldHeight * scale) / 2;
+    final ty = widget.topInset + (_availableHeight - _worldHeight * scale) / 2;
     return Matrix4.identity()
       ..translateByDouble(tx, ty, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1);
@@ -705,7 +720,7 @@ class InteractiveTunnelMapState extends State<InteractiveTunnelMap>
     final point = probePointFor(probe, widget.kind);
     final scale = (_fitScale * factor).clamp(_fitScale, 4.0);
     final tx = v.width / 2 - point.dx * scale;
-    final ty = v.height / 2 + dy - point.dy * scale;
+    final ty = widget.topInset + _availableHeight / 2 + dy - point.dy * scale;
     return Matrix4.identity()
       ..translateByDouble(tx, ty, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1);

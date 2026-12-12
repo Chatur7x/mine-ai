@@ -32,7 +32,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('Devices'), findsOneWidget);
+    expect(find.text('Mine 07'), findsWidgets);
     expect(find.text('1 · North Face'), findsWidgets);
     expect(find.text('3 · Lower Drift'), findsWidgets);
 
